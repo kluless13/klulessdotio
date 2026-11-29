@@ -3,10 +3,11 @@ import { fetchAll } from "./fred"
 import { fetchFomcDays } from "./fomc"
 import { parseQuery, type CurveQuery, type QueryParams } from "./query"
 import { buildSnapshot, latestCurveDay } from "./snapshot"
+import { timeframes, type Timeframe } from "./timeframes"
 import { curveDays } from "./snapshot/context"
 import type { CurveSnapshot } from "./types"
 
-export type Loaded = { snapshot: CurveSnapshot; copy: CurveCopy; query: CurveQuery }
+export type Loaded = { snapshot: CurveSnapshot; timeframes: Timeframe[]; copy: CurveCopy; query: CurveQuery }
 
 /** Fetches (cached for a day under the "curve" tag by the fetchers), validates the query and builds the page data. Never throws. */
 export async function loadSnapshot(params: QueryParams): Promise<Loaded | { error: true }> {
@@ -14,7 +15,7 @@ export async function loadSnapshot(params: QueryParams): Promise<Loaded | { erro
     const [data, meetings] = await Promise.all([fetchAll(fetch), fetchFomcDays(fetch)])
     const query = parseQuery(params, latestCurveDay(data), curveDays(data))
     const snapshot = buildSnapshot(data, meetings, query.asof, query.vs)
-    return { snapshot, copy: copy(snapshot), query }
+    return { snapshot, timeframes: timeframes(data, snapshot.asof), copy: copy(snapshot), query }
   } catch (error) {
     console.error("Curve snapshot failed:", error)
     return { error: true }

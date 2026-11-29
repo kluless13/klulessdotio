@@ -5,6 +5,10 @@ import { useEffect, useState } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
 import { toQuery, type CurveQuery, type Fe } from "@/lib/curve/query"
 import type { CurveSnapshot } from "@/lib/curve/types"
+import { CurveMove } from "./CurveMove"
+import { MethodFooter } from "./MethodFooter"
+import { Timeframes } from "./Timeframes"
+import type { Timeframe } from "@/lib/curve/timeframes"
 import { AnyForward } from "./AnyForward"
 import { BlocksCard } from "./BlocksCard"
 import { RichCheap } from "./belly/RichCheap"
@@ -16,7 +20,7 @@ import { SegmentSwitcher } from "./SegmentSwitcher"
 import { SignalStrip } from "./SignalStrip"
 import { readFor, segmentInfo, signalFor } from "@/lib/curve/segments"
 
-type Props = { snapshot: CurveSnapshot; copy: CurveCopy; query: CurveQuery }
+type Props = { snapshot: CurveSnapshot; copy: CurveCopy; query: CurveQuery; timeframes?: readonly Timeframe[] }
 
 const PATH = "/curve"
 
@@ -30,7 +34,7 @@ export function curveHref(state: CurveQuery, latest: string): string {
  * The client root. Dates go through the router so the server rebuilds the snapshot;
  * cuts, preset, segment and the 2Y chart range stay on the client and only rewrite the URL, like CategoryFilter.
  */
-export function CurveView({ snapshot, copy, query }: Props) {
+export function CurveView({ snapshot, copy, query, timeframes = [] }: Props) {
   const router = useRouter()
   const [state, setState] = useState(query)
   useEffect(() => setState(query), [query])
@@ -58,7 +62,10 @@ export function CurveView({ snapshot, copy, query }: Props) {
           {state.seg === "belly" ? <RichCheap snapshot={snapshot} /> : null}
           {state.seg === "long" ? <LongEnd snapshot={snapshot} copy={copy} /> : null}
         </Section>
+        <CurveMove snapshot={snapshot} copy={copy} />
+        <Timeframes timeframes={timeframes} now={snapshot.curve} asof={snapshot.asof} vs={state.vs} onPick={(vs) => navigate({ vs })} />
       </div>
+      <MethodFooter latest={snapshot.latest} />
     </main>
   )
 }

@@ -88,7 +88,7 @@ export function blockName(a: number, b: number): string {
   return a === 0 ? part(b) : `${part(a)}${part(b - a)}`
 }
 
-function segmentOf(end: number): Segment {
+export function segmentOf(end: number): Segment {
   return end <= 2 + EPS ? "front" : end <= 10 + EPS ? "belly" : "long"
 }
 

@@ -17,7 +17,7 @@ export default async function CurvePage({ searchParams }: { searchParams: QueryP
       {"error" in loaded ? (
         <p className="curve-note">Something went wrong on my end. Try again in a minute.</p>
       ) : (
-        <CurveView snapshot={loaded.snapshot} copy={loaded.copy} query={loaded.query} />
+        <CurveView snapshot={loaded.snapshot} copy={loaded.copy} query={loaded.query} timeframes={loaded.timeframes} />
       )}
     </ToneShell>
   )
