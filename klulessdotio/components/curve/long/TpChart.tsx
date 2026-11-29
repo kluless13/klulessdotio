@@ -1,0 +1,54 @@
+import { addDays } from "@/lib/curve/dates"
+import type { ChartNote } from "@/lib/curve/front/annotations"
+import { timeTicks } from "@/lib/curve/front/ticks"
+import { dayNumber, downsampleWeekly, type DayRange } from "@/lib/curve/front/window"
+import type { Point as DayPoint } from "@/lib/curve/types"
+import { LinePath } from "../charts/LinePath"
+import { Marker } from "../charts/Marker"
+import { linear, niceDomain, type Point } from "../charts/scale"
+import { NoteMarks } from "../front/NoteMarks"
+import { BottomLabels, RightAxis, steps } from "../front/parts"
+
+type Props = { tp: readonly DayPoint[]; notes: readonly ChartNote[]; shade: DayRange | null; shadeText: string | null }
+
+const W = 640
+const H = 270
+const PLOT = { left: 4, right: 570, top: 12, bottom: 236 } as const
+const STEP = 0.5
+const TICK_SLACK_DAYS = 7
+const NO_DAYS: ReadonlySet<string> = new Set()
+
+/** The 10Y term premium over the window, with the fixed teaching window shaded and each Fed move in view marked. */
+export function TpChart({ tp, notes, shade, shadeText }: Props) {
+  if (tp.length < 2) return <p className="curve-front-empty">No term premium data in this range.</p>
+  const first = tp[0][0]
+  const last = tp[tp.length - 1][0]
+  const domain = niceDomain([0, ...tp.map((p) => p[1])], STEP)
+  const xd = linear([dayNumber(first), dayNumber(last)], [PLOT.left, PLOT.right])
+  const x = (day: string) => xd(dayNumber(day))
+  const y = linear(domain, [PLOT.bottom, PLOT.top])
+  const keep = new Set(notes.map((n) => n.day))
+  const line: Point[] = downsampleWeekly(tp, keep).map(([d, v]) => [x(d), y(v)])
+  const [endX, endY] = line[line.length - 1]
+  const left = shade ? Math.max(PLOT.left, x(shade.from)) : 0
+  const right = shade ? Math.min(PLOT.right, x(shade.to)) : 0
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="curve-chart-svg curve-tp-chart" role="img" aria-label="The 10-year term premium, with the fixed 2024 window shaded">
+      <RightAxis ticks={steps(domain, STEP).map((t) => ({ pos: y(t), label: `${t.toFixed(2)}%` }))} left={PLOT.left} right={PLOT.right} labelX={PLOT.right + 10} zero={y(0)} />
+      {shade ? (
+        <g aria-hidden="true">
+          <rect className="curve-shade" x={left} y={PLOT.top} width={Math.max(0, right - left)} height={PLOT.bottom - PLOT.top} />
+          {shadeText ? (
+            <text className="curve-chart-label" x={left + 6} y={PLOT.bottom - 8}>
+              {shadeText}
+            </text>
+          ) : null}
+        </g>
+      ) : null}
+      <NoteMarks notes={notes} x={x} top={PLOT.top} bottom={PLOT.bottom} right={PLOT.right} />
+      <LinePath points={line} color="var(--curve-long)" />
+      <Marker cx={endX} cy={endY} color="var(--curve-long)" r={4.5} />
+      <BottomLabels ticks={timeTicks(addDays(first, -TICK_SLACK_DAYS), last).map((t) => ({ pos: Math.max(PLOT.left, x(t.day)), label: t.label }))} y={H - 8} edges={{ left: PLOT.left, right: PLOT.right }} />
+    </svg>
+  )
+}

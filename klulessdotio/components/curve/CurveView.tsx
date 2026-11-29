@@ -7,8 +7,10 @@ import { toQuery, type CurveQuery, type Fe } from "@/lib/curve/query"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { AnyForward } from "./AnyForward"
 import { BlocksCard } from "./BlocksCard"
+import { RichCheap } from "./belly/RichCheap"
 import { FrontEnd } from "./front/FrontEnd"
 import { Header } from "./Header"
+import { LongEnd } from "./long/LongEnd"
 import { Section } from "./Section"
 import { SegmentSwitcher } from "./SegmentSwitcher"
 import { SignalStrip } from "./SignalStrip"
@@ -53,6 +55,8 @@ export function CurveView({ snapshot, copy, query }: Props) {
         <Section id={state.seg}>
           <SignalStrip info={info} signal={signalFor(snapshot, state.seg)} read={readFor(copy, state.seg)} asof={snapshot.asof} />
           {state.seg === "front" ? <FrontEnd snapshot={snapshot} copy={copy} fe={state.fe} onFe={(fe: Fe) => replace({ fe })} /> : null}
+          {state.seg === "belly" ? <RichCheap snapshot={snapshot} /> : null}
+          {state.seg === "long" ? <LongEnd snapshot={snapshot} copy={copy} /> : null}
         </Section>
       </div>
     </main>

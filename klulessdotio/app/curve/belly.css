@@ -1,0 +1,120 @@
+/* Belly section card, matched to the Paper board "v2 / belly open". Colours come from the curve tokens, so day and night both hold AA. */
+
+.curve .curve-eyebrow .curve-swatch--belly {
+  background: var(--curve-belly);
+}
+
+.curve .curve-belly-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+}
+.curve .curve-belly-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.curve .curve-belly-chart-head .curve-num {
+  font-size: 22px;
+  line-height: 28px;
+}
+.curve .curve-belly-panel {
+  flex: 0 1 460px;
+  min-width: 280px;
+  gap: 22px;
+}
+
+/* The formula */
+.curve .curve-formula {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--curve-well);
+}
+.curve .curve-formula .curve-num {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* Who is pulling it */
+.curve .curve-pull {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.curve .curve-pull-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.curve .curve-pull-bar {
+  display: flex;
+  gap: 2px;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--curve-track);
+}
+.curve .curve-pull-fill {
+  display: block;
+  height: 100%;
+}
+.curve .curve-pull-fill--front,
+.curve .curve-pull-key--front {
+  background: var(--curve-front);
+}
+.curve .curve-pull-fill--long,
+.curve .curve-pull-key--long {
+  background: var(--curve-long);
+}
+.curve .curve-pull-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-pull-legend p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.curve .curve-pull-legend .curve-num {
+  color: var(--curve-ink);
+  font-weight: 600;
+}
+.curve .curve-pull-key {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* The trade note, shared with the steepener watch */
+.curve .curve-trade {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--curve-soft);
+}
+.curve .curve-trade strong {
+  font-weight: 600;
+  color: var(--curve-ink);
+}
+
+@media (max-width: 860px) {
+  .curve .curve-belly-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .curve .curve-belly-panel {
+    flex: none;
+  }
+}

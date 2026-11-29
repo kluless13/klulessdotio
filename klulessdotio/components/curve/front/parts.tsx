@@ -1,15 +1,15 @@
 import type { ReactNode } from "react"
 import type { Tick } from "../charts/Axis"
 
-type HeadProps = { eyebrow: string; title: string; sub: string; children?: ReactNode }
+type HeadProps = { eyebrow: string; title: string; sub: string; tone?: "front" | "belly" | "long"; children?: ReactNode }
 
 /** A front end card's swatch line, title and one-line sub, with room on the right for controls. */
-export function CardHead({ eyebrow, title, sub, children }: HeadProps) {
+export function CardHead({ eyebrow, title, sub, tone = "front", children }: HeadProps) {
   return (
     <div className="curve-card-head curve-front-head">
       <div>
         <p className="curve-eyebrow">
-          <span className="curve-swatch curve-swatch--front" aria-hidden="true" />
+          <span className={`curve-swatch curve-swatch--${tone}`} aria-hidden="true" />
           {eyebrow}
         </p>
         <h2>{title}</h2>

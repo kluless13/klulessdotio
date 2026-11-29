@@ -1,5 +1,5 @@
 import { addDays } from "@/lib/curve/dates"
-import { placeLabels, type ChartNote } from "@/lib/curve/front/annotations"
+import type { ChartNote } from "@/lib/curve/front/annotations"
 import { timeTicks } from "@/lib/curve/front/ticks"
 import { dayNumber, downsampleWeekly, stepPoints } from "@/lib/curve/front/window"
 import type { Point as DayPoint } from "@/lib/curve/types"
@@ -7,6 +7,7 @@ import { Band } from "../charts/Band"
 import { LinePath } from "../charts/LinePath"
 import { Marker } from "../charts/Marker"
 import { linear, niceDomain, type Point } from "../charts/scale"
+import { NoteMarks } from "./NoteMarks"
 import { BottomLabels, RightAxis, steps } from "./parts"
 
 type Props = { twoY: readonly DayPoint[]; upper: readonly DayPoint[]; lower: readonly DayPoint[]; notes: readonly ChartNote[]; motionKey: string }
@@ -14,7 +15,6 @@ type Props = { twoY: readonly DayPoint[]; upper: readonly DayPoint[]; lower: rea
 const W = 760
 const H = 300
 const PLOT = { left: 8, right: 700, top: 24, bottom: 266 } as const
-const ROW_H = 16
 // A window that opens on 2 Jan still gets its "Jan" label.
 const TICK_SLACK_DAYS = 7
 
@@ -38,28 +38,6 @@ function frame({ twoY, upper, lower }: Props): Frame {
 }
 
 const toXY = (points: readonly DayPoint[], f: Frame): Point[] => points.map(([d, v]) => [f.x(d), f.y(v)])
-
-function Notes({ notes, f }: { notes: readonly ChartNote[]; f: Frame }) {
-  const xs = notes.map((n) => f.x(n.day))
-  const placed = placeLabels(notes.map((n, i) => ({ x: xs[i], text: n.text })), PLOT.right)
-  return (
-    <g className="curve-mark" aria-hidden="true">
-      {notes.map((n, i) => {
-        const p = placed[i]
-        return (
-          <g key={`${n.kind}-${n.day}`}>
-            <line className="curve-mark-line" x1={xs[i]} x2={xs[i]} y1={PLOT.top} y2={PLOT.bottom} />
-            {p ? (
-              <text className="curve-mark-text" x={xs[i] + (p.anchor === "start" ? 6 : -6)} y={PLOT.top + 12 + p.row * ROW_H} textAnchor={p.anchor}>
-                {n.text}
-              </text>
-            ) : null}
-          </g>
-        )
-      })}
-    </g>
-  )
-}
 
 /** "Fed target range", centred inside the band where the line is least likely to cross it. */
 function FedLabel({ lower }: { lower: readonly Point[] }) {
@@ -92,7 +70,7 @@ export function TwoYearChart(props: Props) {
           <FedLabel lower={lower} />
         </g>
       ) : null}
-      <Notes notes={props.notes} f={f} />
+      <NoteMarks notes={props.notes} x={f.x} top={PLOT.top} bottom={PLOT.bottom} right={PLOT.right} />
       <LinePath key={props.motionKey} points={line} color="var(--curve-front)" />
       <Marker cx={endX} cy={endY} color="var(--curve-front)" r={4.5} />
       <BottomLabels ticks={timeTicks(addDays(first, -TICK_SLACK_DAYS), last).map((t) => ({ pos: Math.max(PLOT.left, f.x(t.day)), label: t.label }))} y={H - 10} edges={{ left: PLOT.left, right: PLOT.right }} />

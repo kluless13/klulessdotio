@@ -1,0 +1,164 @@
+/* Long end section cards, matched to the Paper board "v2 / long end open". Colours come from the curve tokens, so day and night both hold AA. */
+
+.curve .curve-eyebrow .curve-swatch--long {
+  background: var(--curve-long);
+}
+
+/* Inside the 10Y */
+.curve .curve-long-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+.curve .curve-long-left {
+  display: flex;
+  flex: 0 1 540px;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 280px;
+}
+.curve .curve-split {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.curve .curve-split-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--curve-soft);
+}
+.curve .curve-split-total {
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 48px;
+  color: var(--curve-ink);
+}
+.curve .curve-split-bar {
+  display: flex;
+  gap: 2px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--curve-track);
+}
+.curve .curve-split-fill {
+  display: block;
+  height: 100%;
+}
+.curve .curve-split-fill--real {
+  background: var(--curve-long);
+}
+.curve .curve-split-fill--breakeven {
+  background: color-mix(in srgb, var(--curve-long) 50%, transparent);
+}
+.curve .curve-split-legend {
+  display: flex;
+  gap: 32px;
+  font-size: 15px;
+  line-height: 20px;
+}
+.curve .curve-split-legend > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.curve .curve-split-value {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.curve .curve-split-id {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-split-facts {
+  display: flex;
+  flex-direction: column;
+}
+.curve .curve-split-facts p {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-top: 1px solid var(--curve-line);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+/* The term premium chart's shaded teaching window */
+.curve .curve-shade {
+  fill: var(--curve-long);
+  fill-opacity: 0.16;
+}
+
+/* Steepener watch */
+.curve .curve-steep-table th:last-child,
+.curve .curve-steep-table td:last-child {
+  text-align: right;
+}
+.curve .curve-steep-table td {
+  padding: 14px 0;
+}
+.curve .curve-steep-table td:not(:first-child):not(:last-child) {
+  font-size: 16px;
+  padding-right: 20px;
+}
+.curve .curve-steep-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.curve .curve-steep-dates {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-read-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--curve-well);
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--curve-ink);
+}
+.curve .curve-read-chip.is-warning {
+  background: color-mix(in srgb, var(--curve-long) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--curve-long) 45%, transparent);
+  font-weight: 600;
+}
+.curve .curve-warn-icon {
+  flex: none;
+  color: var(--curve-ink);
+}
+.curve .curve-steep-trade {
+  margin-right: 64px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--curve-well);
+}
+
+@media (max-width: 860px) {
+  .curve .curve-long-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .curve .curve-long-left {
+    flex: none;
+  }
+  .curve .curve-steep-table {
+    display: block;
+    overflow-x: auto;
+  }
+  .curve .curve-steep-trade {
+    margin-right: 0;
+    margin-bottom: 44px;
+  }
+}
