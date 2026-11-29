@@ -1,8 +1,9 @@
+import { GeistMono } from "geist/font/mono"
 import type { ReactNode } from "react"
 import "../writing/writing.css"
 import "./curve.css"
 
-/** The curve page's own styles. The top bar and footer share the writing pages' chrome. */
+/** The curve page's own styles. The top bar and footer share the writing pages' chrome. Numbers use Geist Mono, loaded for this route only. */
 export default function CurveLayout({ children }: { children: ReactNode }) {
-  return <>{children}</>
+  return <div className={GeistMono.variable}>{children}</div>
 }

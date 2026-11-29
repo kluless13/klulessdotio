@@ -9,3 +9,55 @@
   margin: 0 auto;
   padding: 96px 24px 64px;
 }
+
+/* Chart colours follow the sky: night by default, day when the tone says so. Axis text is kept at 0.66 or more so it passes AA on the tiles. */
+.curve {
+  --curve-ink: #fff;
+  --curve-grid: rgba(255, 255, 255, 0.1);
+  --curve-axis: rgba(255, 255, 255, 0.66);
+  --curve-surface: #10162a;
+  --curve-tip-bg: #1d2845;
+  --curve-tip-ink: #fff;
+  --curve-tip-border: rgba(255, 255, 255, 0.16);
+}
+:root.day .curve:not([data-tone]),
+.curve[data-tone="day"] {
+  --curve-ink: #101a2e;
+  --curve-grid: rgba(16, 26, 46, 0.08);
+  --curve-axis: rgba(16, 26, 46, 0.66);
+  --curve-surface: #fff;
+  --curve-tip-bg: #101a2e;
+  --curve-tip-ink: #fff;
+  --curve-tip-border: transparent;
+}
+
+/* Numbers are the one place the site uses a mono face */
+.curve .curve-num {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.curve .curve-grid {
+  stroke: var(--curve-grid);
+  stroke-width: 1;
+}
+.curve .curve-axis-text {
+  fill: var(--curve-axis);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.curve .curve-tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 6px 10px;
+  border: 1px solid var(--curve-tip-border);
+  border-radius: 8px;
+  background: var(--curve-tip-bg);
+  color: var(--curve-tip-ink);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
