@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { useState, type ReactNode } from "react"
+import { useRef, useState, type ReactNode } from "react"
 import { spotAt, yearPercentile } from "@/lib/curve/blockView"
 import { fmtDay } from "@/lib/curve/copy/format"
 import { blocks, type Block } from "@/lib/curve/math"
@@ -9,11 +9,12 @@ import type { Preset } from "@/lib/curve/query"
 import { chipCuts, presetCuts, sameYears, withCut } from "@/lib/curve/tenor"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { GROW } from "@/lib/motion"
-import { AddCut } from "./AddCut"
+import { ADD_CUT_ID, AddCut } from "./AddCut"
 import { BlockDetail } from "./BlockDetail"
 import { BlockList, YearlySummary } from "./BlockSide"
 import { BlocksChart } from "./BlocksChart"
 import { CutsRow } from "./CutsRow"
+import { useReturnFocus } from "./useReturnFocus"
 
 type Props = {
   snapshot: CurveSnapshot
@@ -57,6 +58,8 @@ function useBlocks(snapshot: CurveSnapshot, preset: Preset, cuts: readonly numbe
     spot: spotAt(snapshot.curve, plan.smooth),
     percentile: chosen ? yearPercentile(snapshot.history.curves, plan.cuts, plan.smooth, chosen) : null,
     emphasis: hovered ?? resting ?? null,
+    // Only a real selection is announced as pressed; hover and keyboard focus are visual only.
+    pressed: detailed ? (chosen?.name ?? null) : selected,
     motionKey: `${preset}:${plan.cuts.join(",")}`,
   }
 }
@@ -96,6 +99,8 @@ function CardHead({ compareLabel }: { compareLabel: string }) {
 function useCutEdits(preset: Preset, cuts: readonly number[], onChange: Props["onChange"]) {
   const [adding, setAdding] = useState(false)
   const [guide, setGuide] = useState<number | null>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  useReturnFocus(adding, toggleRef)
   const base = chipCuts(preset === "custom" ? "custom" : "classic", cuts)
   const close = () => {
     setAdding(false)
@@ -103,6 +108,7 @@ function useCutEdits(preset: Preset, cuts: readonly number[], onChange: Props["o
   }
   return {
     adding,
+    toggleRef,
     guide,
     base,
     setGuide,
@@ -182,6 +188,7 @@ export function BlocksCard({ snapshot, preset, cuts, onChange, share }: Props) {
           curveThen={snapshot.curveThen}
           spot={view.spot}
           emphasis={view.emphasis}
+          pressed={view.pressed}
           labels={preset === "yearly" ? "top" : view.now.length <= MAX_LABELLED ? "all" : "none"}
           dots={preset !== "yearly"}
           guide={edit.adding ? edit.guide : null}
@@ -200,6 +207,8 @@ export function BlocksCard({ snapshot, preset, cuts, onChange, share }: Props) {
         preset={preset}
         chips={view.detailed ? chipCuts(preset, cuts) : []}
         adding={edit.adding}
+        addRef={edit.toggleRef}
+        addId={ADD_CUT_ID}
         showCustom={preset === "custom" || cuts.length > 0}
         onToggleAdd={edit.toggle}
         onRemove={edit.remove}

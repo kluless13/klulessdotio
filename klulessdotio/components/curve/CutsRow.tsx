@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import type { ReactNode, RefObject } from "react"
 import type { Preset } from "@/lib/curve/query"
 import { tenorLabel } from "@/lib/curve/tenor"
 
@@ -7,6 +7,10 @@ type Props = {
   /** Cuts shown as chips; empty for presets that cut everywhere. */
   chips: readonly number[]
   adding: boolean
+  /** The add-a-cut button, so focus can come back to it when the picker closes. */
+  addRef: RefObject<HTMLButtonElement>
+  /** The picker's id, for aria-controls while it is open. */
+  addId: string
   showCustom: boolean
   onToggleAdd: () => void
   onRemove: (cut: number) => void
@@ -23,7 +27,7 @@ const PRESETS: readonly { id: Preset; label: string }[] = [
 ]
 
 /** Where the curve is cut: removable chips, the add-a-cut toggle and the preset switch. */
-export function CutsRow({ preset, chips, adding, showCustom, onToggleAdd, onRemove, onPreset, share }: Props) {
+export function CutsRow({ preset, chips, adding, addRef, addId, showCustom, onToggleAdd, onRemove, onPreset, share }: Props) {
   const removable = chips.length > 1
   return (
     <div className="curve-cuts">
@@ -39,7 +43,15 @@ export function CutsRow({ preset, chips, adding, showCustom, onToggleAdd, onRemo
             )}
           </span>
         ))}
-        <button type="button" className="curve-addcut-toggle" aria-expanded={adding} onClick={onToggleAdd}>
+        <button
+          ref={addRef}
+          type="button"
+          className="curve-addcut-toggle"
+          aria-haspopup="dialog"
+          aria-expanded={adding}
+          aria-controls={adding ? addId : undefined}
+          onClick={onToggleAdd}
+        >
           + Add a cut
         </button>
       </div>

@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest"
 import { anyForward, describeBlock, spanText, spotAt, splitPreview, tooltipText, yearPercentile } from "@/lib/curve/blockView"
 import { monthGrid, monthTitle, shiftMonth } from "@/lib/curve/calendar"
 import { blocks } from "@/lib/curve/math"
-import { chipCuts, presetCuts, withCut } from "@/lib/curve/tenor"
+import { CUT_RANGE, MAX_CUT, MIN_CUT, chipCuts, parseTenor, presetCuts, withCut } from "@/lib/curve/tenor"
+import { parseQuery } from "@/lib/curve/query"
 import { fixtureSnapshot } from "./curve-fixture"
 
 const curve = fixtureSnapshot.curve
@@ -32,6 +33,12 @@ describe("cuts", () => {
     expect(preview?.split.name).toBe("5Y5Y")
     expect(preview?.parts.map((b) => b.name)).toEqual(["5Y2Y", "7Y3Y"])
     expect(splitPreview(curve, [1, 2, 5, 10, 30], 5)).toBeNull()
+  })
+
+  it("shares one pair of bounds between the picker, its copy and the URL", () => {
+    expect(CUT_RANGE).toBe("1M to 29Y")
+    expect(parseTenor("40")).toEqual({ ok: false, error: `Pick a tenor from ${CUT_RANGE}.` })
+    expect(parseQuery({ cut: `${MIN_CUT},${MAX_CUT},${MAX_CUT + 1}` }, "2026-11-25").cuts).toEqual([MIN_CUT, MAX_CUT])
   })
 
   it("maps presets to cuts and keeps chips sorted", () => {

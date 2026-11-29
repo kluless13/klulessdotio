@@ -69,6 +69,20 @@ describe("blocks chart", () => {
     expect(screen.queryByRole("tooltip")).toBeNull()
   })
 
+  it("announces only the selected block as pressed, not the hovered or focused one", () => {
+    render(<CurveView {...viewProps()} />)
+    const first = screen.getByRole("button", { name: "1Y, 4.56%" })
+    const chosen = screen.getByRole("button", { name: "5Y5Y, 5.05%" })
+    fireEvent.focusIn(first)
+    fireEvent.mouseEnter(first)
+    expect(first.getAttribute("aria-pressed")).toBe("false")
+    expect(chosen.getAttribute("aria-pressed")).toBe("true")
+    expect(first.getAttribute("class")).toContain("is-strong")
+    fireEvent.click(first)
+    expect(first.getAttribute("aria-pressed")).toBe("true")
+    expect(chosen.getAttribute("aria-pressed")).toBe("false")
+  })
+
   it("keeps the tooltip inside the card", () => {
     expect(clampTip(10, 600, 100)).toBe(100)
     expect(clampTip(590, 600, 100)).toBe(500)
@@ -81,7 +95,7 @@ describe("cuts", () => {
   it("adds a 7Y cut through the picker and removes it with its ×", () => {
     render(<CurveView {...viewProps()} />)
     fireEvent.click(screen.getByRole("button", { name: "+ Add a cut" }))
-    const picker = within(screen.getByRole("region", { name: "Add a cut" }))
+    const picker = within(screen.getByRole("dialog", { name: "Add a cut" }))
     fireEvent.click(picker.getByRole("button", { name: "7Y" }))
     expect(picker.getByText("Splits 5Y5Y into")).toBeTruthy()
     expect(picker.getByText("5Y2Y 4.97%")).toBeTruthy()
@@ -89,7 +103,7 @@ describe("cuts", () => {
     fireEvent.click(picker.getByRole("button", { name: "Add cut" }))
 
     expect(blockNames()).toEqual(["1Y", "1Y1Y", "2Y3Y", "5Y2Y", "7Y3Y", "10Y20Y"])
-    expect(screen.queryByRole("region", { name: "Add a cut" })).toBeNull()
+    expect(screen.queryByRole("dialog", { name: "Add a cut" })).toBeNull()
     expect(screen.getByRole("button", { name: "Custom" }).getAttribute("aria-pressed")).toBe("true")
     expect(window.location.search).toBe("?preset=custom&cut=1,2,5,7,10")
     expect(push).not.toHaveBeenCalled()
@@ -100,10 +114,30 @@ describe("cuts", () => {
     expect(window.location.search).toBe("?preset=custom&cut=1,2,5,10")
   })
 
+  it("focuses the tenor input on open and gives focus back to the toggle on Escape and on Add", () => {
+    render(<CurveView {...viewProps()} />)
+    const toggle = screen.getByRole("button", { name: "+ Add a cut" })
+    expect(toggle.getAttribute("aria-haspopup")).toBe("dialog")
+    fireEvent.click(toggle)
+    const dialog = screen.getByRole("dialog", { name: "Add a cut" })
+    expect(toggle.getAttribute("aria-controls")).toBe(dialog.id)
+    const input = within(dialog).getByRole("textbox", { name: "Tenor" })
+    expect(document.activeElement).toBe(input)
+    fireEvent.keyDown(input, { key: "Escape" })
+    expect(screen.queryByRole("dialog", { name: "Add a cut" })).toBeNull()
+    expect(document.activeElement).toBe(toggle)
+
+    fireEvent.click(toggle)
+    const picker = within(screen.getByRole("dialog", { name: "Add a cut" }))
+    fireEvent.click(picker.getByRole("button", { name: "7Y" }))
+    fireEvent.click(picker.getByRole("button", { name: "Add cut" }))
+    expect(document.activeElement).toBe(toggle)
+  })
+
   it("takes a typed tenor and refuses ones it can't cut at", () => {
     render(<CurveView {...viewProps()} />)
     fireEvent.click(screen.getByRole("button", { name: "+ Add a cut" }))
-    const picker = within(screen.getByRole("region", { name: "Add a cut" }))
+    const picker = within(screen.getByRole("dialog", { name: "Add a cut" }))
     const input = picker.getByRole("textbox", { name: "Tenor" })
     const add = picker.getByRole("button", { name: "Add cut" }) as HTMLButtonElement
 
@@ -125,6 +159,7 @@ describe("cuts", () => {
     fireEvent.click(screen.getByRole("button", { name: "Yearly" }))
     expect(blockNames()).toHaveLength(30)
     expect(blockNames()[15]).toBe("15Y1Y")
+    expect(screen.getByText("30 blocks, one per year. Each is the 1-year rate locked in for that year.")).toBeTruthy()
     expect(screen.getByText("Highest · 15Y1Y")).toBeTruthy()
     expect(screen.getByText("5.95%")).toBeTruthy()
     expect(window.location.search).toBe("?preset=yearly")

@@ -3,7 +3,7 @@
 import { useState, type FormEvent, type KeyboardEvent } from "react"
 import { splitPreview } from "@/lib/curve/blockView"
 import type { Block } from "@/lib/curve/math"
-import { parseTenor, sameYears, tenorLabel, TENOR_CUTS } from "@/lib/curve/tenor"
+import { CUT_RANGE, parseTenor, sameYears, tenorLabel, TENOR_CUTS } from "@/lib/curve/tenor"
 import type { Curve } from "@/lib/curve/types"
 
 type Props = {
@@ -17,6 +17,7 @@ type Props = {
 }
 
 const LAST = 30
+export const ADD_CUT_ID = "curve-addcut"
 const SUGGEST = TENOR_CUTS.filter((t) => t > 1 / 12 && t < LAST)
 
 type Check = { years: number | null; error: string | null }
@@ -90,10 +91,10 @@ export function AddCut({ curve, base, onAdd, onClose, onPreview }: Props) {
   }
 
   return (
-    <section className="curve-panel curve-pop curve-addcut" aria-label="Add a cut" onKeyDown={onKey}>
+    <section id={ADD_CUT_ID} className="curve-panel curve-pop curve-addcut" role="dialog" aria-label="Add a cut" onKeyDown={onKey}>
       <form onSubmit={submit}>
         <p className="curve-addcut-title">
-          Add a cut <span>· any tenor from 1M to 29Y</span>
+          Add a cut <span>{`· any tenor from ${CUT_RANGE}`}</span>
         </p>
         <TenorField text={text} error={error} onType={type} />
         <div className="curve-addcut-suggest">

@@ -36,7 +36,7 @@ export function YearlySummary({ blocks }: { blocks: readonly Block[] }) {
   const average = tail.reduce((s, b) => s + b.rate, 0) / Math.max(tail.length, 1)
   return (
     <section className="curve-panel curve-yearly" aria-label="Yearly blocks">
-      <p className="curve-yearly-lead">Thirty blocks, one per year. Each is the 1-year rate locked in for that year.</p>
+      <p className="curve-yearly-lead">{`${blocks.length} blocks, one per year. Each is the 1-year rate locked in for that year.`}</p>
       <dl className="curve-rows">
         <div className="curve-row">
           <dt>{`Highest · ${high.name}`}</dt>

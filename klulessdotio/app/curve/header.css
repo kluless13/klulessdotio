@@ -81,6 +81,7 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 18px;
+  white-space: nowrap;
 }
 .curve .curve-asof[aria-expanded="true"] {
   box-shadow: var(--curve-ring);

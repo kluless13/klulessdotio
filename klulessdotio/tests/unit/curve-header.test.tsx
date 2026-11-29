@@ -89,6 +89,46 @@ describe("as-of picker", () => {
   })
 })
 
+describe("popover focus", () => {
+  it("moves focus to the chosen day and back to the as-of button on Escape", () => {
+    render(<CurveView {...viewProps()} />)
+    const trigger = screen.getByRole("button", { name: /^As of/ })
+    expect(trigger.getAttribute("aria-haspopup")).toBe("dialog")
+    fireEvent.click(trigger)
+    const dialog = screen.getByRole("dialog", { name: "As-of day" })
+    expect(trigger.getAttribute("aria-controls")).toBe(dialog.id)
+    expect(document.activeElement).toBe(day("25 Nov 2026"))
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" })
+    expect(screen.queryByRole("dialog")).toBeNull()
+    expect(document.activeElement).toBe(trigger)
+  })
+
+  it("returns focus to the trigger after a day is picked", () => {
+    render(<CurveView {...viewProps()} />)
+    const trigger = screen.getByRole("button", { name: /^As of/ })
+    fireEvent.click(trigger)
+    fireEvent.click(day("24 Nov 2026"))
+    expect(document.activeElement).toBe(trigger)
+  })
+
+  it("does the same for Pick a date, focusing the compare day", () => {
+    render(<CurveView {...viewProps()} />)
+    const trigger = screen.getByRole("button", { name: "Pick a date" })
+    expect(trigger.getAttribute("aria-haspopup")).toBe("dialog")
+    fireEvent.click(trigger)
+    expect(document.activeElement).toBe(day("26 Aug 2026"))
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" })
+    expect(screen.queryByRole("dialog")).toBeNull()
+    expect(document.activeElement).toBe(trigger)
+  })
+
+  it("falls back to the first day that can be picked", () => {
+    render(<CurveView {...viewProps({ vs: "2026-11-21" })} />)
+    fireEvent.click(screen.getByRole("button", { name: "Pick a date" }))
+    expect(document.activeElement).toBe(day("2 Nov 2026"))
+  })
+})
+
 describe("pick a compare date", () => {
   it("offers only data days before the as-of day", () => {
     render(<CurveView {...viewProps()} />)

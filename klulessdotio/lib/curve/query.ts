@@ -1,5 +1,6 @@
 import { addDays } from "./dates"
 import { floorIndex } from "./snapshot/context"
+import { MAX_CUT, MIN_CUT } from "./tenor"
 import type { Vs } from "./types"
 
 export type Preset = "classic" | "tenor" | "yearly" | "custom"
@@ -12,8 +13,6 @@ const NAMED_VS = ["1w", "1m", "3m", "ytd", "1y", "5y"] as const
 const PRESETS: readonly Preset[] = ["classic", "tenor", "yearly", "custom"]
 const SEGS: readonly Seg[] = ["front", "belly", "long"]
 const FES = ["3m", "ytd", "2y", "10y"] as const
-const MIN_CUT = 1 / 12
-const MAX_CUT = 29
 const EPS = 1e-9
 
 const first = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[0] : v)

@@ -2,6 +2,7 @@ import { z } from "zod"
 import { blockName, TENOR_YEARS } from "./math"
 import type { Preset } from "./query"
 
+/** The shortest and longest cut: any tenor from 1M to 29Y. The URL parser uses the same bounds. */
 export const MIN_CUT = 1 / 12
 export const MAX_CUT = 29
 const LAST = 30
@@ -18,7 +19,9 @@ export const tenorLabel = (years: number): string => blockName(0, years)
 
 export type ParsedTenor = { ok: true; years: number } | { ok: false; error: string }
 
-const RANGE_ERROR = "Pick a tenor from 1M to 29Y."
+/** "1M to 29Y", built from the bounds. */
+export const CUT_RANGE = `${tenorLabel(MIN_CUT)} to ${tenorLabel(MAX_CUT)}`
+const RANGE_ERROR = `Pick a tenor from ${CUT_RANGE}.`
 const FORMAT_ERROR = "Type a tenor such as 7 or 18M."
 const PATTERN = /^(\d+(?:\.\d+)?)\s*(m|mo|months?|y|yrs?|years?)?$/
 const yearsSchema = z.number().finite().min(MIN_CUT - EPS).max(MAX_CUT + EPS)

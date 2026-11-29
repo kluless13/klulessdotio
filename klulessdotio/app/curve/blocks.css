@@ -143,8 +143,9 @@
   stroke-width: 3;
 }
 .curve .curve-block:focus-visible .curve-block-fill {
-  stroke: var(--curve-ink);
-  stroke-width: 1.5;
+  fill-opacity: 0.24;
+  stroke: var(--seg);
+  stroke-width: 2;
 }
 .curve .curve-block-then {
   stroke: var(--seg);

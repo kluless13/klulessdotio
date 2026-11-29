@@ -18,7 +18,10 @@ export type BlocksChartProps = {
   curve: Curve
   curveThen: Curve
   spot: (t: number) => number
+  /** Drawn stronger: the hovered or focused block, else the resting one. Visual only. */
   emphasis: string | null
+  /** The block that is actually selected, announced as pressed. */
+  pressed: string | null
   /** Which blocks carry a name and rate above them. */
   labels: "all" | "top" | "none"
   dots: boolean
@@ -42,12 +45,12 @@ function blockPath(x0: number, x1: number, top: number): string {
   return `M${x0},${PLOT.bottom}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x1 - r}Q${x1},${top} ${x1},${top + r}V${PLOT.bottom}Z`
 }
 
-type BlockProps = { block: Block; then?: Block; index: number; f: ChartFrame; strong: boolean; label: boolean } & Pick<
+type BlockProps = { block: Block; then?: Block; index: number; f: ChartFrame; strong: boolean; pressed: boolean; label: boolean } & Pick<
   BlocksChartProps,
   "onSelect" | "onHover"
 >
 
-function BlockShape({ block, then, index, f, strong, label, onSelect, onHover }: BlockProps) {
+function BlockShape({ block, then, index, f, strong, pressed, label, onSelect, onHover }: BlockProps) {
   const reduced = useReducedMotion()
   const x0 = f.x(block.from) + 1
   const x1 = f.x(block.to) - 1
@@ -65,7 +68,7 @@ function BlockShape({ block, then, index, f, strong, label, onSelect, onHover }:
       role="button"
       tabIndex={0}
       aria-label={`${block.name}, ${rate}`}
-      aria-pressed={strong}
+      aria-pressed={pressed}
       onClick={() => onSelect(block.name)}
       onKeyDown={onKey}
       onMouseEnter={() => onHover(block.name)}
@@ -152,7 +155,7 @@ function BlockTip({ block, f, width, spot }: TipProps) {
 
 /** The spot curve with its forward blocks underneath, today's solid and the compare day's dashed. */
 export function BlocksChart(props: BlocksChartProps) {
-  const { now, then, spot, emphasis, labels, dots, guide, motionKey, onSelect, onHover } = props
+  const { now, then, spot, emphasis, pressed, labels, dots, guide, motionKey, onSelect, onHover } = props
   const f = chartFrame(props.curve, props.curveThen, [...now, ...then].map((b) => b.rate))
   const box = useRef<HTMLDivElement>(null)
   const [tip, setTip] = useState<{ name: string; width: number } | null>(null)
@@ -176,6 +179,7 @@ export function BlocksChart(props: BlocksChartProps) {
                 index={i}
                 f={f}
                 strong={b.name === emphasis}
+                pressed={b.name === pressed}
                 label={labels === "all" && f.x(b.to) - f.x(b.from) >= 40}
                 onSelect={onSelect}
                 onHover={hover}

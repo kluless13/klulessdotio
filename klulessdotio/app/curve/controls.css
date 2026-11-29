@@ -107,10 +107,8 @@
   line-height: 20px;
   color: var(--curve-ink);
 }
-.curve .curve-addcut-field:focus-within {
-  box-shadow: var(--curve-ring);
-  outline: 2px solid var(--curve-ink);
-  outline-offset: 2px;
+.curve .curve-addcut-field:has(input:focus-visible) {
+  box-shadow: var(--curve-focus);
 }
 .curve .curve-addcut-error {
   margin-top: -8px;
@@ -281,4 +279,10 @@
     padding-left: 0;
     border-left: 0;
   }
+}
+
+/* Keyboard focus is a soft ring, never the site's ink outline. Last in the cascade so it shows over selected states too. */
+.curve :is(button, select, .curve-datepicker):focus-visible {
+  outline: none;
+  box-shadow: var(--curve-focus);
 }

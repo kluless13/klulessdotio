@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type RefObject } from "react"
 import { fmtFullDay } from "@/lib/curve/copy/format"
 import { addDays } from "@/lib/curve/dates"
 import type { CurveSnapshot, Vs } from "@/lib/curve/types"
 import { DatePicker } from "./DatePicker"
+import { useReturnFocus } from "./useReturnFocus"
 
 type Props = {
   snapshot: CurveSnapshot
@@ -15,6 +16,9 @@ type Props = {
 }
 
 type Open = "asof" | "vs" | null
+
+const ASOF_ID = "curve-asof-picker"
+const VS_ID = "curve-vs-picker"
 
 const TIMEFRAMES: readonly { id: Exclude<Vs, { date: string }>; label: string }[] = [
   { id: "1w", label: "1W" },
@@ -54,9 +58,15 @@ function useDismiss(open: Open, setOpen: (next: Open) => void) {
   return ref
 }
 
-type TimeframeProps = { vs: Vs; picking: boolean; onPick: (vs: Vs) => void; onPickDate: () => void }
+type TimeframeProps = {
+  vs: Vs
+  picking: boolean
+  pickRef: RefObject<HTMLButtonElement>
+  onPick: (vs: Vs) => void
+  onPickDate: () => void
+}
 
-function Timeframes({ vs, picking, onPick, onPickDate }: TimeframeProps) {
+function Timeframes({ vs, picking, pickRef, onPick, onPickDate }: TimeframeProps) {
   return (
     <div className="curve-segmented" role="group" aria-label="Compare with">
       {TIMEFRAMES.map((t) => (
@@ -64,17 +74,56 @@ function Timeframes({ vs, picking, onPick, onPickDate }: TimeframeProps) {
           {t.label}
         </button>
       ))}
-      <button type="button" className="curve-segment" aria-pressed={typeof vs === "object"} aria-expanded={picking} onClick={onPickDate}>
+      <button
+        ref={pickRef}
+        type="button"
+        className="curve-segment"
+        aria-pressed={typeof vs === "object"}
+        aria-haspopup="dialog"
+        aria-expanded={picking}
+        aria-controls={picking ? VS_ID : undefined}
+        onClick={onPickDate}
+      >
         Pick a date
       </button>
     </div>
   )
 }
 
-/** Title, the as-of day, the compare window and the caption that says what the dashed lines are. */
-export function Header({ snapshot, caption, asof, vs, onNavigate }: Props) {
+/** Which popover is open, closing it on Escape or an outside click and handing focus back to the button that opened it. */
+function usePopovers() {
   const [open, setOpen] = useState<Open>(null)
   const ref = useDismiss(open, setOpen)
+  const asofButton = useRef<HTMLButtonElement>(null)
+  const vsButton = useRef<HTMLButtonElement>(null)
+  useReturnFocus(open === "asof", asofButton)
+  useReturnFocus(open === "vs", vsButton)
+  return { open, setOpen, ref, asofButton, vsButton }
+}
+
+type AsOfProps = { asof: string; open: boolean; buttonRef: RefObject<HTMLButtonElement>; onToggle: () => void }
+
+function AsOfButton({ asof, open, buttonRef, onToggle }: AsOfProps) {
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      className="curve-asof"
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      aria-controls={open ? ASOF_ID : undefined}
+      onClick={onToggle}
+    >
+      <span className="curve-asof-label">As of</span>
+      <span className="curve-num">{fmtFullDay(asof)}</span>
+      <Chevron up={open} />
+    </button>
+  )
+}
+
+/** Title, the as-of day, the compare window and the caption that says what the dashed lines are. */
+export function Header({ snapshot, caption, asof, vs, onNavigate }: Props) {
+  const { open, setOpen, ref, asofButton, vsButton } = usePopovers()
   const picked = typeof vs === "object"
   const go = (next: { asof?: string; vs?: Vs }) => {
     setOpen(null)
@@ -91,18 +140,15 @@ export function Header({ snapshot, caption, asof, vs, onNavigate }: Props) {
       </div>
       <div className="curve-dates" ref={ref}>
         <div className="curve-dates-row">
-          <button type="button" className="curve-asof" aria-haspopup="dialog" aria-expanded={open === "asof"} onClick={() => toggle("asof")}>
-            <span className="curve-asof-label">As of</span>
-            <span className="curve-num">{fmtFullDay(asof)}</span>
-            <Chevron up={open === "asof"} />
-          </button>
-          <Timeframes vs={vs} picking={open === "vs"} onPick={(t) => go({ vs: t })} onPickDate={() => toggle("vs")} />
+          <AsOfButton asof={asof} open={open === "asof"} buttonRef={asofButton} onToggle={() => toggle("asof")} />
+          <Timeframes vs={vs} picking={open === "vs"} pickRef={vsButton} onPick={(t) => go({ vs: t })} onPickDate={() => toggle("vs")} />
         </div>
         {open === "asof" && (
-          <DatePicker label="As-of day" value={asof} max={snapshot.latest} days={snapshot.days} episodes={snapshot.episodes} onPick={(d) => go({ asof: d })} />
+          <DatePicker id={ASOF_ID} label="As-of day" value={asof} max={snapshot.latest} days={snapshot.days} episodes={snapshot.episodes} onPick={(d) => go({ asof: d })} />
         )}
         {open === "vs" && (
           <DatePicker
+            id={VS_ID}
             label="Compare date"
             value={picked ? vs.date : snapshot.compare}
             max={vsMax}

@@ -1,11 +1,12 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { monthGrid, monthKey, monthOf, monthTitle, shiftMonth, type Month } from "@/lib/curve/calendar"
 import { fmtFullDay } from "@/lib/curve/copy/format"
 import type { Episode } from "@/lib/curve/types"
 
 type Props = {
+  id: string
   label: string
   value: string
   /** The last day that can be picked. */
@@ -65,8 +66,18 @@ function MonthDays({ month, value, isOpen, onPick }: DaysProps) {
   )
 }
 
+/** Moves focus into the calendar: the chosen day, else the first day that can be picked, else the dialog itself. */
+function focusDay(box: HTMLDivElement | null) {
+  const day =
+    box?.querySelector<HTMLButtonElement>('.curve-cal-day[aria-pressed="true"]:not(:disabled)') ??
+    box?.querySelector<HTMLButtonElement>(".curve-cal-day:not(:disabled)")
+  ;(day ?? box)?.focus()
+}
+
 /** A month calendar where only data days up to `max` can be picked, beside a list of episodes to jump to. */
-export function DatePicker({ label, value, max, days, episodes, onPick }: Props) {
+export function DatePicker({ id, label, value, max, days, episodes, onPick }: Props) {
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => focusDay(box.current), [])
   const open = useMemo(() => new Set(days), [days])
   const [month, setMonth] = useState(() => monthOf(value))
   const first = days.length > 0 ? monthKey(monthOf(days[0])) : monthKey(month)
@@ -74,7 +85,7 @@ export function DatePicker({ label, value, max, days, episodes, onPick }: Props)
   const canForward = monthKey(shiftMonth(month, 1)) <= monthKey(monthOf(max))
 
   return (
-    <div className="curve-pop curve-datepicker" role="dialog" aria-label={label}>
+    <div id={id} ref={box} className="curve-pop curve-datepicker" role="dialog" aria-label={label} tabIndex={-1}>
       <div className="curve-cal">
         <div className="curve-cal-head">
           <p>{monthTitle(month)}</p>
