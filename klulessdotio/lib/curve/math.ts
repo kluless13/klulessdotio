@@ -109,10 +109,15 @@ export function percentileRank(values: number[], x: number): number {
 }
 
 // Enter a label at the 85th/15th percentile, leave it only past the 75th/25th.
+export const RULE_ENTER_HIGH = 85
+export const RULE_LEAVE_HIGH = 75
+export const RULE_ENTER_LOW = 15
+export const RULE_LEAVE_LOW = 25
+
 export function hysteresis(prev: Label, pct: number, hi: string, lo: string): Label {
-  if (prev === hi) return pct >= 75 ? hi : pct > 15 ? "Usual" : lo
-  if (prev === lo) return pct <= 25 ? lo : pct < 85 ? "Usual" : hi
-  return pct >= 85 ? hi : pct <= 15 ? lo : "Usual"
+  if (prev === hi) return pct >= RULE_LEAVE_HIGH ? hi : pct > RULE_ENTER_LOW ? "Usual" : lo
+  if (prev === lo) return pct <= RULE_LEAVE_LOW ? lo : pct < RULE_ENTER_HIGH ? "Usual" : hi
+  return pct >= RULE_ENTER_HIGH ? hi : pct <= RULE_ENTER_LOW ? lo : "Usual"
 }
 
 // Walk the history carrying the label; percentile is within the supplied window.

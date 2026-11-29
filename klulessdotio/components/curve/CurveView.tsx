@@ -8,6 +8,10 @@ import type { CurveSnapshot } from "@/lib/curve/types"
 import { AnyForward } from "./AnyForward"
 import { BlocksCard } from "./BlocksCard"
 import { Header } from "./Header"
+import { Section } from "./Section"
+import { SegmentSwitcher } from "./SegmentSwitcher"
+import { SignalStrip } from "./SignalStrip"
+import { readFor, segmentInfo, signalFor } from "@/lib/curve/segments"
 
 type Props = { snapshot: CurveSnapshot; copy: CurveCopy; query: CurveQuery }
 
@@ -30,11 +34,13 @@ export function CurveView({ snapshot, copy, query }: Props) {
 
   const navigate = (next: Partial<Pick<CurveQuery, "asof" | "vs">>) =>
     router.push(curveHref({ ...state, ...next }, snapshot.latest), { scroll: false })
-  const replace = (next: Pick<CurveQuery, "preset" | "cuts">) => {
+  const replace = (next: Partial<Pick<CurveQuery, "preset" | "cuts" | "seg">>) => {
     const updated = { ...state, ...next }
     setState(updated)
     window.history.replaceState(window.history.state, "", `${curveHref(updated, snapshot.latest)}${window.location.hash}`)
   }
+
+  const info = segmentInfo(state.seg)
 
   return (
     <main className="curve-main">
@@ -42,6 +48,10 @@ export function CurveView({ snapshot, copy, query }: Props) {
       <div className="curve-sections">
         <BlocksCard snapshot={snapshot} preset={state.preset} cuts={state.cuts} onChange={replace} />
         <AnyForward curve={snapshot.curve} />
+        <SegmentSwitcher snapshot={snapshot} seg={state.seg} onSelect={(seg) => replace({ seg })} />
+        <Section id={state.seg}>
+          <SignalStrip info={info} signal={signalFor(snapshot, state.seg)} read={readFor(copy, state.seg)} asof={snapshot.asof} />
+        </Section>
       </div>
     </main>
   )
