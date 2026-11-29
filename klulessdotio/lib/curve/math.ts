@@ -1,6 +1,6 @@
-import type { Series, SeriesId } from "@/lib/curve/types"
+import type { Series, SeriesId, Tenor } from "@/lib/curve/types"
 
-export type Tenor = "1M" | "3M" | "6M" | "1Y" | "2Y" | "3Y" | "5Y" | "7Y" | "10Y" | "20Y" | "30Y"
+export type { Tenor }
 export type Label = string
 export type Segment = "front" | "belly" | "long"
 export type Block = { name: string; from: number; to: number; rate: number; segment: Segment }
