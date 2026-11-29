@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/site"
+import { cardSkyView, DEFAULT_SKY, skyQuery, type CardSky } from "./card/sky"
 import { toQuery, type CurveQuery, type Seg } from "./query"
 
 /** The cards that can be shared: the three segment signals, the front end signals, the curve move, the steepener watch and the blocks chart. */
@@ -7,14 +8,8 @@ export type ShareId = (typeof SHARE_IDS)[number]
 
 export const isShareId = (value: unknown): value is ShareId => SHARE_IDS.some((id) => id === value)
 
-/** The site's day or night look, which a share PNG follows. Day is the default and is never written in a url. */
-export const SKY_TONES = ["day", "night"] as const
-export type SkyTone = (typeof SKY_TONES)[number]
-
-export const isSkyTone = (value: unknown): value is SkyTone => SKY_TONES.some((tone) => tone === value)
-
-/** A card url's tone: exactly "day" or "night"; anything else, or nothing, is day. */
-export const parseSkyTone = (value: unknown): SkyTone => (isSkyTone(value) ? value : "day")
+/** The share card's day or night palette, which follows whether its sky is light. */
+export type SkyTone = "day" | "night"
 
 /** The element id each shareable card carries, used as the link's #anchor. */
 export const SHARE_ANCHORS: Readonly<Record<ShareId, string>> = {
@@ -59,12 +54,13 @@ function imageView(id: ShareId, state: CurveQuery): CurveQuery {
 
 /**
  * The card's PNG on this site, and its one canonical url: parsing it back gives the same url.
- * Always names the as-of day, so a cached image never outlives its date. tone=night comes last, and day is left out.
+ * Always names the as-of day, so a cached image never outlives its date. The sky's hour and weather come last, each left out at noon and clear.
  */
-export function cardImagePath(id: ShareId, state: CurveQuery, tone: SkyTone = "day"): string {
+export function cardImagePath(id: ShareId, state: CurveQuery, sky: CardSky = DEFAULT_SKY): string {
   const qs = toQuery(imageView(id, state))
-  return `/api/curve/card?id=${id}&asof=${state.asof}${qs ? `&${qs}` : ""}${tone === "night" ? "&tone=night" : ""}`
+  return `/api/curve/card?id=${id}&asof=${state.asof}${qs ? `&${qs}` : ""}${skyQuery(sky)}`
 }
 
-export const shareFileName = (id: ShareId, asof: string, tone: SkyTone = "day"): string =>
-  `curve-${id}-${asof}${tone === "night" ? "-night" : ""}.png`
+/** The PNG's download name, with -night when its sky is not light, so a day and a night copy of one card can sit side by side. */
+export const shareFileName = (id: ShareId, asof: string, sky: CardSky = DEFAULT_SKY): string =>
+  `curve-${id}-${asof}${cardSkyView(sky, asof).light ? "" : "-night"}.png`

@@ -70,14 +70,12 @@ const cardStyle = (theme: CardTheme) =>
 
 /**
  * One share card, matched to the Paper board "Share PNG / long end signal": a frosted card on the sky with the headline, a read,
- * a chart and the source. The layout is the same by day and by night; the theme sets the sky and every colour.
+ * a chart and the source. The layout is the same under every sky; the background is the sky and the theme sets every colour.
  */
-export function CardImage({ content, sky, theme }: { content: CardContent; sky: string; theme: CardTheme }) {
+export function CardImage({ content, background, theme }: { content: CardContent; background: string; theme: CardTheme }) {
   const { width, height } = CARD_SIZE
   return (
-    <div style={{ display: "flex", position: "relative", width, height, padding: 40, fontFamily: SANS, backgroundColor: theme.backdrop }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={sky} alt="" width={width} height={height} style={{ position: "absolute", top: 0, left: 0, objectFit: "cover" }} />
+    <div style={{ display: "flex", width, height, padding: 40, fontFamily: SANS, backgroundColor: theme.backdrop, backgroundImage: background }}>
       <div style={cardStyle(theme)}>
         <Head content={content} theme={theme} />
         <Headline content={content} theme={theme} />

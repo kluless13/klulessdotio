@@ -142,13 +142,28 @@ export function sceneFor(weather: Weather, afterSunset: boolean): string {
   return weather === "rain" || weather === "storm" ? "/weather/stormy-night-6.jpg" : "/weather/clear-night-7.jpg"
 }
 
+/** A colour in 0 to 1 channels as CSS rgb(). */
+export const rgbCss = (colour: Rgb): string => `rgb(${colour.map((v) => Math.round(v * 255)).join(",")})`
+
+/** The flat gradient's three colours, top, middle and horizon: lifted by day so dark ink reads, dimmed by night and by heavy weather. */
+export function skyStops(view: SkyView): number[][] {
+  const shade = view.light ? 1 : Math.min(0.42, 1 - view.base.dark)
+  return view.colours.slice(0, 3).map((colour) => colour.map((v) => (view.light ? Math.max(v, 0.55) : v * shade)))
+}
+
+/** Where the middle stop sits in the flat gradient, from the top. */
+export const SKY_MID_STOP = "58%"
+
+/** A colour greyed and darkened by the weather's base values, as the shader does to the whole sky. */
+export function weathered(colour: Rgb, base: Pick<(typeof WEATHER)[Weather], "gray" | "dark">): number[] {
+  const lum = colour[0] * 0.3 + colour[1] * 0.59 + colour[2] * 0.11
+  return mix(colour, [lum * 0.97, lum, lum * 1.05], base.gray).map((v) => v * (1 - base.dark))
+}
+
 /** A flat gradient for browsers that can't run the shader. */
 export function fallbackGradient(view: SkyView): string {
-  const toCss = (colour: Rgb): string => `rgb(${colour.map((v) => Math.round(v * 255)).join(",")})`
-  const [top, mid, hor] = view.colours
-  const shade = view.light ? 1 : Math.min(0.42, 1 - view.base.dark)
-  const dim = (colour: Rgb): string => toCss(colour.map((v) => (view.light ? Math.max(v, 0.55) : v * shade)))
-  return `linear-gradient(180deg, ${dim(top)}, ${dim(mid)} 58%, ${dim(hor)})`
+  const [top, mid, hor] = skyStops(view).map(rgbCss)
+  return `linear-gradient(180deg, ${top}, ${mid} ${SKY_MID_STOP}, ${hor})`
 }
 
 function relativeLuminance(colour: Rgb): number {

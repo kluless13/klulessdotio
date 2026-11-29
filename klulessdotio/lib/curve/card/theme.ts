@@ -1,11 +1,9 @@
 import { DAY_SEGMENT, NIGHT_SEGMENT, type SegmentColours } from "../colors"
 import type { SkyTone } from "../share"
 
-/** Every colour a share PNG draws, for one sky tone. The layout is the same in both; only these change. */
+/** Every colour a share PNG draws over the sky, for a light or a dark one. The layout is the same in both; only these change. */
 export type CardTheme = {
-  /** Which sky image sits behind the card. */
-  sky: SkyTone
-  /** Painted under the sky image, and shown if it fails to draw. */
+  /** Painted under the sky gradient, and shown if it fails to draw. */
   backdrop: string
   card: string
   /** The page's card tint, where it has one, laid over the card colour as a flat gradient. Satori's gradient parser wants rgba here. */
@@ -29,18 +27,18 @@ export type CardTheme = {
 }
 
 // The day card is more opaque than the page's (#ffffff8c): Satori has no backdrop blur, so the sky has to be held back by the fill.
+// Text takes the page's day soft (0.74) and faint (0.66) alphas, so the note and chart labels hold AA over every light sky.
 const DAY: CardTheme = {
-  sky: "day",
   backdrop: "#8FB6E3",
   card: "#FFFFFFD9",
   cardTint: null,
   border: "#FFFFFF",
   shadow: "0 12px 30px #141E3C14",
   ink: "#101A2E",
-  soft: "#101A2EB3",
-  faint: "#101A2E99",
-  muted: "#101A2E8C",
-  label: "#101A2EA6",
+  soft: "#101A2EBD",
+  faint: "#101A2EA9",
+  muted: "#101A2EA9",
+  label: "#101A2EA9",
   grid: "#101A2E33",
   rule: "#101A2E14",
   halo: "#FFFFFF",
@@ -48,10 +46,9 @@ const DAY: CardTheme = {
 }
 
 // The page's night tokens from app/curve/curve.css, as hex with alpha. The card is the page's white 6% tint laid on the night
-// surface (#10162a) at the day card's 85%: with no backdrop blur, the surface holds back the trees and stars behind the text.
-// Text never drops below the page's 0.66 white: over the brightest star in the sky that is still 5.3:1, and the segment lines 3.7:1.
+// surface (#10162a) at the day card's 85%: with no backdrop blur, the surface holds back the sky and the moon's glow behind the text.
+// Text never drops below the page's 0.66 white. A test checks AA for both cards over every hour and weather of the sky model.
 const NIGHT: CardTheme = {
-  sky: "night",
   backdrop: "#10162A",
   card: "#10162AD9",
   cardTint: "rgba(255, 255, 255, 0.06)",

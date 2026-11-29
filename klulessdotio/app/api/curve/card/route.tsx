@@ -1,7 +1,7 @@
 /**
- * The share PNG for one curve card: GET /api/curve/card?id=…&asof=…&vs=… (blocks also reads preset, cut and blk; any card, tone=night).
+ * The share PNG for one curve card: GET /api/curve/card?id=…&asof=…&vs=… (blocks also reads preset, cut and blk; any card, hour and weather).
  * Built from the same snapshot as the page, so the numbers match it for the same dates.
- * Reads only the allowlisted id, the keys parseQuery validates and the day or night tone; nothing from the request reaches a file path.
+ * Reads only the allowlisted id, the keys parseQuery validates and the sky's hour and weather; nothing from the request reaches a file path.
  * Any other spelling of a card's url is redirected to its one canonical url, so extra params can't dodge the CDN cache.
  */
 import { readFile } from "node:fs/promises"
@@ -9,10 +9,11 @@ import path from "node:path"
 import { ImageResponse } from "next/og"
 import { cardContent } from "@/lib/curve/card/content"
 import { CARD_SIZE, CardImage, MONO, SANS } from "@/lib/curve/card/layout"
+import { cardBackground, cardSkyView, parseCardSky } from "@/lib/curve/card/sky"
 import { cardTheme } from "@/lib/curve/card/theme"
 import { loadSnapshot } from "@/lib/curve/load"
 import type { QueryParams } from "@/lib/curve/query"
-import { cardImagePath, isShareId, parseSkyTone, type SkyTone } from "@/lib/curve/share"
+import { cardImagePath, isShareId } from "@/lib/curve/share"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -22,10 +23,7 @@ const KEYS = ["asof", "vs", "preset", "cut", "blk"] as const
 const ASSETS = path.join(process.cwd(), "assets")
 const UNAVAILABLE = "Something went wrong on my end. Try again in a minute."
 
-// Fixed paths only: the tone picks one of these two, never a name from the request.
-const SKY_FILES: Readonly<Record<SkyTone, string>> = { day: "og/sky-day.jpg", night: "og/sky-night.jpg" }
-
-type Assets = { sans: Buffer; mono: Buffer; sky: Readonly<Record<SkyTone, string>> }
+type Assets = { sans: Buffer; mono: Buffer }
 
 const notFound = () => new Response(null, { status: 404 })
 const unavailable = () =>
@@ -42,16 +40,12 @@ function queryParams(url: URL): QueryParams {
   )
 }
 
-const jpeg = (data: Buffer) => `data:image/jpeg;base64,${data.toString("base64")}`
-
 async function readAssets(): Promise<Assets> {
-  const [sans, mono, day, night] = await Promise.all([
+  const [sans, mono] = await Promise.all([
     readFile(path.join(ASSETS, "fonts/InstrumentSans-Medium.ttf")),
     readFile(path.join(ASSETS, "fonts/GeistMono-Medium.ttf")),
-    readFile(path.join(ASSETS, SKY_FILES.day)),
-    readFile(path.join(ASSETS, SKY_FILES.night)),
   ])
-  return { sans, mono, sky: { day: jpeg(day), night: jpeg(night) } }
+  return { sans, mono }
 }
 
 // Read once per server instance. A failed read is dropped so the next request tries again.
@@ -71,14 +65,16 @@ export async function GET(request: Request): Promise<Response> {
   try {
     const loaded = await loadSnapshot(queryParams(url))
     if ("error" in loaded) return unavailable()
-    const tone = parseSkyTone(url.searchParams.get("tone"))
-    const canonical = cardImagePath(id, loaded.query, tone)
+    // A tone param from the earlier day or night urls is not read, so it redirects away with any other stray key.
+    const sky = parseCardSky(url.searchParams.get("hour"), url.searchParams.get("weather"))
+    const canonical = cardImagePath(id, loaded.query, sky)
     if (`${url.pathname}${url.search}` !== canonical) return redirect(canonical)
     const content = cardContent(id, loaded)
     if (!content) return notFound()
-    const { sans, mono, sky } = await assets()
-    const theme = cardTheme(tone)
-    return new ImageResponse(<CardImage content={content} sky={sky[theme.sky]} theme={theme} />, {
+    const { sans, mono } = await assets()
+    const view = cardSkyView(sky, loaded.query.asof)
+    const theme = cardTheme(view.light ? "day" : "night")
+    return new ImageResponse(<CardImage content={content} background={cardBackground(view)} theme={theme} />, {
       ...CARD_SIZE,
       fonts: [
         { name: SANS, data: sans, weight: 500, style: "normal" },

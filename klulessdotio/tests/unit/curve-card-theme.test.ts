@@ -17,7 +17,7 @@ const hexAlpha = (hex: string) => parseInt(hex.slice(7, 9), 16) / 255
 describe("cardTheme", () => {
   it("returns the night tokens for night: white ink, the page's soft and faint alphas, the night segments", () => {
     const night = cardTheme("night")
-    expect(night).toMatchObject({ sky: "night", ink: "#FFFFFF", seg: NIGHT_SEGMENT, cardTint: token("card") })
+    expect(night).toMatchObject({ ink: "#FFFFFF", seg: NIGHT_SEGMENT, cardTint: token("card") })
     expect(night.backdrop.toLowerCase()).toBe(token("surface"))
     expect(night.card.slice(0, 7).toLowerCase()).toBe(token("surface"))
     const pairs = [
@@ -35,8 +35,8 @@ describe("cardTheme", () => {
     }
   })
 
-  it("keeps the day card as it was, on the day sky with the day segments", () => {
-    expect(cardTheme("day")).toMatchObject({ sky: "day", ink: "#101A2E", card: "#FFFFFFD9", border: "#FFFFFF", seg: DAY_SEGMENT, cardTint: null })
+  it("keeps the day card as it was, with the day segments", () => {
+    expect(cardTheme("day")).toMatchObject({ ink: "#101A2E", card: "#FFFFFFD9", border: "#FFFFFF", seg: DAY_SEGMENT, cardTint: null })
   })
 
   it("never lets night text drop below the page's 0.66 white", () => {
