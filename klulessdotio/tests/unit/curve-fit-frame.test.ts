@@ -31,6 +31,12 @@ describe("fitFrame", () => {
     expect(f.H).toBe(240)
   })
 
+  it("reserves MIN_CHART_H in CSS on a phone for every fitted chart but the scrolling blocks chart", () => {
+    const css = readFileSync(path.join(process.cwd(), "app/curve/blocks.css"), "utf8")
+    const rule = /@media \(max-width: 760px\)[\s\S]*?\.curve :not\(\.curve-chart-inner\) > \.curve-chart-svg \{\s*min-height: (\d+)px;/.exec(css)
+    expect(rule?.[1]).toBe(String(MIN_CHART_H))
+  })
+
   it("uses a chart's narrow right margin when it has one", () => {
     expect(fitFrame({ ...DESIGN, narrowRight: 40 }, 300).PLOT.right).toBe(260)
     expect(fitFrame({ ...DESIGN, narrowRight: 40 }, 900).PLOT.right).toBe(700)

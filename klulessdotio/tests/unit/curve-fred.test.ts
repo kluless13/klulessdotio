@@ -29,6 +29,19 @@ describe("fetchSeries", () => {
       expect.objectContaining({ next: { revalidate: 86400, tags: ["curve"] } }),
     )
   })
+  it("passes an abort signal and times out a body that never ends", async () => {
+    vi.useFakeTimers()
+    try {
+      const f = vi.fn(async () => new Response(new ReadableStream({ start() {} }))) as unknown as typeof fetch
+      const got = fetchSeries("DGS2", f)
+      const settled = got.catch((error: unknown) => error)
+      await vi.advanceTimersByTimeAsync(15000)
+      expect(await settled).toBeInstanceOf(Error)
+      expect(f).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ signal: expect.any(AbortSignal) }))
+    } finally {
+      vi.useRealTimers()
+    }
+  })
   it("throws on a bad status", async () => {
     const f = vi.fn(async () => new Response("no", { status: 500 })) as unknown as typeof fetch
     await expect(fetchSeries("DGS2", f)).rejects.toThrow()

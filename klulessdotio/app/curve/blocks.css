@@ -193,6 +193,11 @@
   .curve .curve-chart-inner {
     min-width: 620px;
   }
+  /* Charts drawn by fitFrame stand at least MIN_CHART_H (200) tall on a phone. Reserving it here lets the design
+     viewBox letterbox until the chart measures itself, so nothing shifts on hydration. The blocks chart scrolls instead. */
+  .curve :not(.curve-chart-inner) > .curve-chart-svg {
+    min-height: 200px;
+  }
   /* The scroller clips above its top, so a tooltip for a tall block drops below the block's top edge instead */
   .curve .curve-chart .curve-tooltip[data-place="below"] {
     transform: translate(-50%, 10px);

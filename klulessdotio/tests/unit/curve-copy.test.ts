@@ -42,15 +42,27 @@ describe("copy", () => {
   })
   it("reads the belly", () => {
     expect(c.bellyRead).toBe(
-      "The 5Y yields 16bp less than the average of the 2Y and 10Y. That's the 52nd percentile of the last 10 years: usual.",
+      "The 5Y yields 8bp less than the average of the 2Y and 10Y. That's the 52nd percentile of the last 10 years: usual.",
     )
+  })
+  it("reads the belly gap as half the fly, through roundAway", () => {
+    const at = (value: number) => copy({ ...snap, signals: { ...snap.signals, belly: { ...snap.signals.belly, value } } }).bellyRead
+    expect(at(20)).toMatch(/^The 5Y yields 10bp more than the average of the 2Y and 10Y\./)
+    expect(at(-15)).toMatch(/^The 5Y yields 8bp less than/)
+    expect(at(0.8)).toMatch(/^The 5Y yields the same as the average/)
+    expect(at(-1)).toMatch(/^The 5Y yields 1bp less than/)
   })
   it("reads the long end and bills", () => {
     expect(c.longRead).toMatch(/^The 10Y term premium is 0\.89%/)
     expect(c.longRead).toMatch(/Stretched since 8 Dec 2025\.$/)
     expect(c.billsRead).toBe(
-      "The 1M bill yields 32bp above SOFR, higher than 97% of days in the last 10 years. Stretched since 12 Nov.",
+      "The 1M bill yields 32bp above SOFR, higher than 97% of days since Apr 2018. Stretched since 12 Nov.",
     )
+  })
+  it("ranks bills from the first SOFR point, and says 10 years once SOFR covers the window", () => {
+    expect(snap.bills!.from).toBe("2018-04-03")
+    const covered = copy({ ...snap, bills: { ...snap.bills!, from: "2016-11-28" } })
+    expect(covered.billsRead).toContain("higher than 97% of days in the last 10 years.")
   })
   it("names the meeting chip and hides it without a meeting", () => {
     expect(c.meetingChip).toBe("Hike priced for 9 Dec")
@@ -101,14 +113,23 @@ describe("copy", () => {
   })
   it("reads the move", () => {
     expect(c.moveTitle).toBe("A bear flattener")
-    expect(c.moveRead).toBe("The 2s10s spread narrowed 23bp, to 24bp.")
+    expect(c.moveRead).toBe("The 2s10s spread fell 23bp, to +24bp.")
+  })
+  it("keeps the sign of an inverted 2s10s spread", () => {
+    const at = (now: number, change: number): CurveSnapshot => ({
+      ...snap,
+      move: { ...snap.move, spreads: { ...snap.move.spreads, "2s10s": { now, change } } },
+    })
+    expect(copy(at(-100, 10)).moveRead).toBe("The 2s10s spread rose 10bp, to −100bp.")
+    expect(copy(at(-100, -10)).moveRead).toBe("The 2s10s spread fell 10bp, to −100bp.")
+    expect(copy(at(-100, 0.2)).moveRead).toBe("The 2s10s spread was unchanged, at −100bp.")
   })
   it("flags the steepener from the warning, not the class", () => {
     expect(c.steepenerNow).toBe("No warning · bear flattener")
     expect(c.steepenerRef).toBe("Warning · steepening twist")
   })
-  it("gives the block chain and compare caption", () => {
-    expect(c.blockChain).toEqual({ left: "5Y spot", right: "5Y5Y", result: "10Y spot" })
+  it("gives the compare caption", () => {
+    expect(c).not.toHaveProperty("blockChain")
     expect(c.compareCaption).toBe("vs 26 Aug 2026 · dashed lines show then")
   })
   it("gives since strings", () => {

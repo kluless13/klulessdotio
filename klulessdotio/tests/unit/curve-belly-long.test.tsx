@@ -107,12 +107,21 @@ describe("long end section", () => {
     expect(notes.some((n) => n?.includes("2015"))).toBe(false)
   })
 
+  it("drops notes from before the first term premium point, so the chart and the notes list match", () => {
+    const early = { ...fixtureSnapshot, compare: "2021-11-24" }
+    render(<CurveView {...viewProps({ seg: "long" }, early)} />)
+    const notes = [...card("Inside the 10Y").querySelectorAll(".curve-visually-hidden li")].map((li) => li.textContent ?? "")
+    expect(fixtureSnapshot.history.tp[0][0] >= "2024-07-01").toBe(true)
+    expect(notes).toContain("18 Sep 2024 · Fed −50bp")
+    expect(notes.some((n) => /202[123]/.test(n))).toBe(false)
+  })
+
   it("lists now and the fixed 2024 row with their warnings", () => {
     render(<CurveView {...viewProps({ seg: "long" })} />)
     const rows = within(card("Steepener watch")).getAllByRole("row").slice(1)
     expect(rows.map(cells)).toEqual([
-      ["Now26 Aug 2026 → 25 Nov 2026", "+25", "+49", "+6", "No warning · bear flattener"],
-      ["Teaching example17 Sep 2024 → 14 Jan 2025", "−100", "−59", "+102", "Warning · steepening twist"],
+      ["Now26 Aug 2026 to 25 Nov 2026", "+25", "+49", "+6", "No warning · bear flattener"],
+      ["Teaching example17 Sep 2024 to 14 Jan 2025", "−100", "−59", "+102", "Warning · steepening twist"],
     ])
   })
 

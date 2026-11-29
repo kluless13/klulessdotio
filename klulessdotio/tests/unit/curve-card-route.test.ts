@@ -86,6 +86,31 @@ describe("GET /api/curve/card", () => {
     expect(await get(target.split("?")[1])).toHaveProperty("status", 200)
   })
 
+  it("serves every canonical url without a redirect: it parses back to itself", async () => {
+    loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
+    const views: QueryParams[] = [
+      { preset: "custom", cut: "0.1,1.5,7.25", vs: "1y" },
+      { preset: "custom", cut: "3", vs: "1y", blk: "3Y27Y" },
+      { preset: "yearly", cut: "3", vs: "1y" },
+      { asof: "2026-11-20", vs: "1y" },
+    ]
+    for (const params of views) {
+      for (const id of SHARE_IDS) {
+        const qs = canonical(id, params)
+        const again = cardImagePath(id, loaded(Object.fromEntries(new URLSearchParams(qs))).query)
+        expect(again, `${id} ${qs}`).toBe(`/api/curve/card?${qs}`)
+        expect((await get(qs)).status, `${id} ${qs}`).toBe(200)
+      }
+    }
+  })
+
+  it("redirects a blocks card's cuts away unless the preset is custom", async () => {
+    loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
+    const response = await get(`id=blocks&asof=${LATEST}&cut=3,7`)
+    expect(response.status).toBe(308)
+    expect(response.headers.get("location")).toBe(`/api/curve/card?id=blocks&asof=${LATEST}`)
+  })
+
   it("redirects a long end card with no asof, or junk dates, to the validated day", async () => {
     loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
     for (const qs of ["id=long", "id=long&asof=banana&vs=3m", "id=long&vs=10y&asof=2026-11-25"]) {
@@ -145,7 +170,14 @@ describe("card content", () => {
 
   it("draws the front end and belly signals from their own numbers", () => {
     expect(cardContent("front", loaded())).toMatchObject({ title: "Front end signal", value: "+74bp", chip: "Stretched", tone: "front" })
-    expect(cardContent("belly", loaded())).toMatchObject({ title: "Belly signal", value: "−16bp", chip: "Usual", tone: "belly" })
+    expect(cardContent("belly", loaded())).toMatchObject({
+      title: "Belly signal",
+      value: "−16bp",
+      chip: "Usual",
+      tone: "belly",
+      read: "The 5Y yields 8bp less than the average of the 2Y and 10Y. That's the 52nd percentile of the last 10 years: usual.",
+    })
+    expect(cardContent("belly", loaded())!.note).toMatch(/· Twice the 5Y minus the 2Y and 10Y$/)
     expect(cardContent("bills", loaded())).toMatchObject({ title: "Bills vs SOFR", value: "+32bp", chip: "Stretched" })
   })
 
@@ -158,7 +190,7 @@ describe("card content", () => {
 
   it("fills the expectations, move and steepener cards", () => {
     expect(cardContent("expect", loaded())).toMatchObject({ value: "~3 hikes", chip: "Hike priced for 9 Dec", read: "About 3 more 25bp hikes over the next 2 years." })
-    expect(cardContent("move", loaded())).toMatchObject({ title: "A bear flattener", value: "−23bp", read: "The 2s10s spread narrowed 23bp, to 24bp." })
+    expect(cardContent("move", loaded())).toMatchObject({ title: "A bear flattener", value: "−23bp", read: "The 2s10s spread fell 23bp, to +24bp." })
     expect(cardContent("steepener", loaded())).toMatchObject({ title: "Steepener watch", value: "+6bp", chip: "No warning" })
   })
 

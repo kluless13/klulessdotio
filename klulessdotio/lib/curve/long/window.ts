@@ -5,10 +5,14 @@ import type { Steepener } from "../types"
 
 const LEAD_MONTHS = 2
 
-/** The term premium chart's days: from the earlier of the fixed example less two months and the compare day, to the as-of day. */
-export function tpWindow(compare: string, asof: string): DayRange {
+/**
+ * The term premium chart's days: from the earlier of the fixed example less two months and the compare day, to the as-of day.
+ * Never before `first`, the first term premium point, so the chart and its notes list cover the same days.
+ */
+export function tpWindow(compare: string, asof: string, first: string | null = null): DayRange {
   const lead = shiftMonths(STEEPENER_REF.from, -LEAD_MONTHS)
-  return { from: compare < lead ? compare : lead, to: asof }
+  const start = compare < lead ? compare : lead
+  return { from: first !== null && first > start ? first : start, to: asof }
 }
 
 /** The fixed teaching window clipped to the chart's days. Null when they don't overlap. */

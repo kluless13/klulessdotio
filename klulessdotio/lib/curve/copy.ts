@@ -1,5 +1,7 @@
+import { addDays, monthYear } from "./dates"
 import { moveCount, pricedSide } from "./math"
-import { roundAway } from "./num"
+import { formatNum, roundAway } from "./num"
+import { windowStart } from "./snapshot/signals"
 import type { CurveSnapshot, Signal, Steepener } from "./types"
 import { bp, dayShare, finite, fmtDay, fmtDayMonth, fmtFullDay, lowerFirst, ordinal, plural, rate } from "./copy/format"
 
@@ -17,13 +19,22 @@ export type CurveCopy = {
   moveRead: string | null
   steepenerNow: string | null
   steepenerRef: string | null
-  blockChain: { left: string; right: string; result: string }
   compareCaption: string
+  /** The Method footer's line on the bills span, or null once SOFR covers the whole window. */
+  billsMethod: string | null
   since: { front: string | null; belly: string | null; long: string | null; bills: string | null }
 }
 
 const HORIZON = "the next 2 years"
 const LOOKBACK = "the last 10 years"
+// A series whose first point lands within this many days of the window start covers the window: weekends and holidays.
+const WINDOW_SLACK_DAYS = 7
+
+/** "since Apr 2018" when the bills history starts inside the 10-year window, as SOFR does; null once it covers the window. */
+function billsSpan(from: string | null | undefined, asof: string): string | null {
+  if (!from || from <= addDays(windowStart(asof), WINDOW_SLACK_DAYS)) return null
+  return `since ${monthYear(from)}`
+}
 
 function sinceText(sig: Signal | null, asof: string): string | null {
   if (!sig || !sig.since) return null
@@ -45,10 +56,12 @@ function frontRead(s: CurveSnapshot): string | null {
   return head + sentence(sinceText(sig, s.asof))
 }
 
+// The fly is 2·5Y − 2Y − 10Y, twice the 5Y's gap to the average of its wings, so the sentence reads half of it.
 function bellyRead(s: CurveSnapshot): string | null {
   const sig = s.signals.belly
   if (!finite(sig.value) || !finite(sig.pct)) return null
-  const rel = roundAway(sig.value) === 0 ? "the same as" : `${bp(sig.value)} ${sig.value > 0 ? "more" : "less"} than`
+  const half = sig.value / 2
+  const rel = roundAway(half) === 0 ? "the same as" : `${bp(half)} ${half > 0 ? "more" : "less"} than`
   return `The 5Y yields ${rel} the average of the 2Y and 10Y. That's the ${ordinal(roundAway(sig.pct))} percentile of ${LOOKBACK}: ${lowerFirst(sig.label)}.`
 }
 
@@ -63,8 +76,14 @@ function billsRead(s: CurveSnapshot): string | null {
   const sig = s.signals.bills
   if (!sig || !finite(sig.value) || !finite(sig.pct)) return null
   const where = gap(sig.value, "above", "below")
-  const head = `The 1M bill yields ${where} SOFR, ${dayShare(sig.pct)} in ${LOOKBACK}.`
+  const span = billsSpan(s.bills?.from, s.asof) ?? `in ${LOOKBACK}`
+  const head = `The 1M bill yields ${where} SOFR, ${dayShare(sig.pct)} ${span}.`
   return head + sentence(sinceText(sig, s.asof))
+}
+
+function billsMethod(s: CurveSnapshot): string | null {
+  const span = billsSpan(s.bills?.from, s.asof)
+  return span ? `Bills vs SOFR is ranked ${span}, when SOFR data begins.` : null
 }
 
 const CHIP_WORD = { hike: "Hike", cut: "Cut", hold: "Hold" } as const
@@ -102,8 +121,9 @@ function oneYearAgoRead(s: CurveSnapshot): string | null {
 function moveRead(s: CurveSnapshot): string | null {
   const sp = s.move.spreads["2s10s"]
   if (!finite(sp.now) || !finite(sp.change)) return null
-  if (roundAway(sp.change) === 0) return `The 2s10s spread was unchanged, at ${bp(sp.now)}.`
-  return `The 2s10s spread ${sp.change > 0 ? "widened" : "narrowed"} ${bp(sp.change)}, to ${bp(sp.now)}.`
+  const level = formatNum(sp.now, "bp")
+  if (roundAway(sp.change) === 0) return `The 2s10s spread was unchanged, at ${level}.`
+  return `The 2s10s spread ${sp.change > 0 ? "rose" : "fell"} ${bp(sp.change)}, to ${level}.`
 }
 
 function steepenerText(st: Steepener | null): string | null {
@@ -126,8 +146,8 @@ export function copy(s: CurveSnapshot): CurveCopy {
     moveRead: moveRead(s),
     steepenerNow: steepenerText(s.steepener),
     steepenerRef: steepenerText(s.steepenerRef),
-    blockChain: { left: "5Y spot", right: "5Y5Y", result: "10Y spot" },
     compareCaption: `vs ${fmtFullDay(s.compare)} · dashed lines show then`,
+    billsMethod: billsMethod(s),
     since: {
       front: sinceText(s.signals.front, s.asof),
       belly: sinceText(s.signals.belly, s.asof),

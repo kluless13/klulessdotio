@@ -51,13 +51,17 @@ function RangeChips({ fe, open, trigger, onPick, onToggle }: ChipsProps) {
   )
 }
 
+// The chart ends at the as-of day, so only episodes on or before it can start a range.
+const pastEpisodes = (snapshot: CurveSnapshot) => snapshot.episodes.filter((e) => e.day <= snapshot.asof)
+
 function JumpRow({ snapshot, fe, onFe }: Pick<Props, "snapshot" | "fe" | "onFe">) {
-  if (snapshot.episodes.length === 0) return null
+  const episodes = pastEpisodes(snapshot)
+  if (episodes.length === 0) return null
   const from = typeof fe === "object" ? fe.from : null
   return (
     <div className="curve-front-jump" role="group" aria-label="Start the chart at a Fed move">
       <p>Jump to</p>
-      {snapshot.episodes.map((e) => (
+      {episodes.map((e) => (
         <button key={e.day} type="button" className="curve-jump-pill" aria-pressed={e.day === from} onClick={() => onFe({ from: e.day, to: snapshot.asof })}>
           {e.label}
         </button>
@@ -100,7 +104,7 @@ export function TwoYearVsFed({ snapshot, copy, fe, onFe }: Props) {
         <div className="curve-range" ref={ref}>
           <RangeChips fe={fe} open={open} trigger={trigger} onPick={pick} onToggle={() => setOpen(!open)} />
           {open ? (
-            <CustomRange id={POP_ID} value={data.w} first={history[0][0]} last={snapshot.asof} asof={snapshot.asof} episodes={snapshot.episodes} onApply={pick} />
+            <CustomRange id={POP_ID} value={data.w} first={history[0][0]} last={snapshot.asof} asof={snapshot.asof} episodes={pastEpisodes(snapshot)} onApply={pick} />
           ) : null}
         </div>
       </CardHead>

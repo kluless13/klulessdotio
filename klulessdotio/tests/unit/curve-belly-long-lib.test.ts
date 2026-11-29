@@ -40,6 +40,12 @@ describe("long end helpers", () => {
     expect(tpWindow("2020-01-02", "2026-11-25").from).toBe("2020-01-02")
   })
 
+  it("never starts the window before the first term premium point", () => {
+    expect(tpWindow("2020-01-02", "2026-11-25", "2024-07-01")).toEqual({ from: "2024-07-01", to: "2026-11-25" })
+    expect(tpWindow("2026-08-26", "2026-11-25", "2024-07-01").from).toBe("2024-07-17")
+    expect(tpWindow("2020-01-02", "2026-11-25", null).from).toBe("2020-01-02")
+  })
+
   it("clips the shaded example to the window", () => {
     expect(shadeSpan({ from: "2024-07-17", to: "2026-11-25" })).toEqual({ from: "2024-09-17", to: "2025-01-14" })
     expect(shadeSpan({ from: "2024-07-17", to: "2024-11-01" })).toEqual({ from: "2024-09-17", to: "2024-11-01" })

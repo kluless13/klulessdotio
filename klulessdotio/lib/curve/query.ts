@@ -1,6 +1,6 @@
 import { addDays } from "./dates"
 import { floorIndex } from "./snapshot/context"
-import { MAX_CUT, MIN_CUT } from "./tenor"
+import { MAX_CUT, MIN_CUT, snapYears } from "./tenor"
 import type { Vs } from "./types"
 
 export type Preset = "classic" | "tenor" | "yearly" | "custom"
@@ -15,6 +15,10 @@ const PRESETS: readonly Preset[] = ["classic", "tenor", "yearly", "custom"]
 const SEGS: readonly Seg[] = ["front", "belly", "long"]
 const FES = ["3m", "ytd", "2y", "10y"] as const
 const EPS = 1e-9
+/** The most cuts a url can carry; the PNG route is public, so the list stays small. */
+export const MAX_CUTS = 12
+// A plain decimal: no sign, exponent, hex or bare dot.
+const DECIMAL = /^\d+(\.\d+)?$/
 /** The block the blocks card selects when the query names none. */
 export const DEFAULT_BLOCK = "5Y5Y"
 // One or two parts, each whole months or years with up to four decimals: "6M", "1Y", "5Y5Y", "1.5Y3.5Y".
@@ -45,13 +49,16 @@ function parseVs(raw: string | undefined, asof: string): Vs {
   return isDay(raw) && raw < asof ? { date: raw } : "3m"
 }
 
+// Plain decimals snapped to the add-a-cut grid, in range, deduplicated, sorted and capped.
 function parseCuts(raw: string | undefined): number[] {
   if (!raw) return []
   const nums = raw
     .split(",")
-    .map((s) => (s.trim() === "" ? NaN : Number(s)))
-    .filter((n) => Number.isFinite(n) && n >= MIN_CUT - EPS && n <= MAX_CUT)
-  return [...new Set(nums)].sort((a, b) => a - b)
+    .map((s) => s.trim())
+    .filter((s) => DECIMAL.test(s))
+    .map((s) => snapYears(Number(s)))
+    .filter((n) => n >= MIN_CUT - EPS && n <= MAX_CUT + EPS)
+  return [...new Set(nums)].sort((a, b) => a - b).slice(0, MAX_CUTS)
 }
 
 function parseFe(raw: string | undefined): Fe {

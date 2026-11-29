@@ -183,6 +183,29 @@ test.describe("Curve blocks on a phone", () => {
     }
   })
 
+  test("fitted charts already stand at their phone height before the page hydrates, so nothing shifts", async ({ browser, page }, info) => {
+    const heights = (p: Page) =>
+      p.evaluate(() =>
+        [...document.querySelectorAll<SVGSVGElement>(".curve-main svg.curve-chart-svg")]
+          .filter((svg) => svg.closest("#blocks") === null)
+          .map((svg) => ({ name: String(svg.getAttribute("class")), height: svg.getBoundingClientRect().height })),
+      )
+    const raw = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 }, baseURL: info.project.use.baseURL })
+    const before = await raw.newPage()
+    await before.goto(DAY)
+    const served = await heights(before)
+    await raw.close()
+    await open(page)
+    await page.waitForTimeout(400)
+    const drawn = await heights(page)
+    expect(served.length).toBeGreaterThan(0)
+    expect(served.map((c) => c.name)).toEqual(drawn.map((c) => c.name))
+    served.forEach((c, i) => {
+      expect(c.height, `${c.name} served height`).toBeGreaterThanOrEqual(199)
+      expect(Math.abs(c.height - drawn[i].height), `${c.name} shift`).toBeLessThanOrEqual(1)
+    })
+  })
+
   test("the chosen block's detail sits below the chart", async ({ page }) => {
     await open(page)
     await page.locator("[data-block]").nth(2).click({ force: true })

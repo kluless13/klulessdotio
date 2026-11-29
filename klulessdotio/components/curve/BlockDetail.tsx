@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { describeBlock, spanText } from "@/lib/curve/blockView"
 import { ordinal } from "@/lib/curve/copy/format"
+import { roundAway } from "@/lib/curve/num"
 import type { Block } from "@/lib/curve/math"
 import { tenorLabel } from "@/lib/curve/tenor"
 import { Num } from "./Num"
@@ -79,7 +80,7 @@ export function BlockDetail({ block, then, spot, compareLabel, percentile }: Pro
           </Row>
         )}
         {block.from > 0 && (
-          <Row label={`${Math.round(vsSpot) >= 0 ? "Above" : "Below"} the ${tenorLabel(block.to)} spot`}>
+          <Row label={`${roundAway(vsSpot) >= 0 ? "Above" : "Below"} the ${tenorLabel(block.to)} spot`}>
             <Num value={vsSpot} format="bp" />
           </Row>
         )}

@@ -35,6 +35,14 @@ describe("nextMeeting", () => {
   it("returns null after the last published day", () => {
     expect(nextMeeting(days[days.length - 1], days)).toBeNull()
   })
+  it("returns null for an old as-of day the page no longer lists, rather than a meeting years later", () => {
+    expect(days[0] > "2019-12-31").toBe(true)
+    expect(nextMeeting("2019-08-01", days)).toBeNull()
+  })
+  it("keeps a meeting up to 63 days out and drops one further away", () => {
+    expect(nextMeeting("2026-10-07", ["2026-12-09"])).toBe("2026-12-09")
+    expect(nextMeeting("2026-10-06", ["2026-12-09"])).toBeNull()
+  })
 })
 
 describe("fetchFomcDays", () => {
@@ -45,6 +53,18 @@ describe("fetchFomcDays", () => {
   it("resolves to [] on a bad status", async () => {
     const f = vi.fn(async () => new Response("x", { status: 503 })) as unknown as typeof fetch
     await expect(fetchFomcDays(f)).resolves.toEqual([])
+  })
+  it("aborts the request and resolves to [] when the page hangs, body included", async () => {
+    vi.useFakeTimers()
+    try {
+      const f = vi.fn(async () => new Response(new ReadableStream({ start() {} }))) as unknown as typeof fetch
+      const got = fetchFomcDays(f)
+      await vi.advanceTimersByTimeAsync(15000)
+      await expect(got).resolves.toEqual([])
+      expect(f).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({ signal: expect.any(AbortSignal) }))
+    } finally {
+      vi.useRealTimers()
+    }
   })
   it("parses the page and sends the user agent and cache options", async () => {
     const f = vi.fn(async () => new Response(html)) as unknown as typeof fetch

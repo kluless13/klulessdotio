@@ -21,7 +21,7 @@ function row(key: SteepenerRow["key"], title: string, from: string, to: string, 
   const threeM = signed(st?.threeM ?? null)
   const thirtyY = signed(st?.thirtyY ?? null)
   if (!st || threeM === null || thirtyY === null || !read) return []
-  return [{ key, title, dates: `${fmtFullDay(from)} → ${fmtFullDay(to)}`, fed: signed(st.fedMid), threeM, thirtyY, warning: st.warning, read }]
+  return [{ key, title, dates: `${fmtFullDay(from)} to ${fmtFullDay(to)}`, fed: signed(st.fedMid), threeM, thirtyY, warning: st.warning, read }]
 }
 
 /** The live compare window, then the fixed 2024 example. A row with no data or no read is left out. */

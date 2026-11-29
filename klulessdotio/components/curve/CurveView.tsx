@@ -58,7 +58,7 @@ export function CurveView({ snapshot, copy, query, timeframes = [] }: Props) {
   )
   const shareFor = (id: ShareId) =>
     shareable.has(id) ? (
-      <ShareCard image={cardImagePath(id, state)} file={shareFileName(id, state.asof)} link={shareLink(id, state, snapshot.latest)} />
+      <ShareCard image={cardImagePath(id, state)} file={shareFileName(id, state.asof)} link={shareLink(id, state)} />
     ) : null
 
   return (
@@ -85,7 +85,7 @@ export function CurveView({ snapshot, copy, query, timeframes = [] }: Props) {
         <CurveMove snapshot={snapshot} copy={copy} share={shareFor("move")} />
         <Timeframes timeframes={timeframes} now={snapshot.curve} asof={snapshot.asof} vs={state.vs} onPick={(vs) => navigate({ vs })} />
       </div>
-      <MethodFooter latest={snapshot.latest} />
+      <MethodFooter latest={snapshot.latest} billsNote={copy.billsMethod} />
     </main>
   )
 }

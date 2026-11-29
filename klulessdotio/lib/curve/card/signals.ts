@@ -48,7 +48,7 @@ function twoYOverFed({ snapshot }: CardInput): Point[] {
 
 const WHAT: Record<Seg, string> = {
   front: "DGS2 minus the Fed target midpoint",
-  belly: "5Y minus the average of the 2Y and 10Y",
+  belly: "Twice the 5Y minus the 2Y and 10Y",
   long: "FRED THREEFYTP10, Kim-Wright model",
 }
 

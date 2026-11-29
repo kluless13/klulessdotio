@@ -2,13 +2,15 @@ import { fmtFullDay } from "@/lib/curve/copy/format"
 import { METHOD_NOTES, SERIES_NAMES } from "@/lib/curve/moveView"
 import { SERIES } from "@/lib/curve/types"
 
-type Props = { latest: string }
+type Props = { latest: string; billsNote: string | null }
 
 const FRED = "https://fred.stlouisfed.org"
 const FED_CALENDAR = "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+// The note the bills span line joins.
+const PERCENTILES = "Percentiles"
 
 /** The data series, how the numbers are made and where they come from. Not shareable. */
-export function MethodFooter({ latest }: Props) {
+export function MethodFooter({ latest, billsNote }: Props) {
   return (
     <section className="curve-card curve-method" aria-label="Method">
       <h2>Method</h2>
@@ -18,7 +20,7 @@ export function MethodFooter({ latest }: Props) {
           {METHOD_NOTES.map((n) => (
             <div key={n.title}>
               <dt>{n.title}</dt>
-              <dd>{n.text}</dd>
+              <dd>{n.title === PERCENTILES && billsNote ? `${n.text} ${billsNote}` : n.text}</dd>
             </div>
           ))}
         </dl>

@@ -123,6 +123,13 @@ describe("buildSnapshot", () => {
     expect(snap.nextMeeting).toBe("2026-12-09")
   })
 
+  it("keeps newer episodes after jumping back, while moves stop at the as-of day", () => {
+    const past = buildSnapshot(data, meetings, "2024-09-17", "1m")
+    expect(past.episodes.map((e) => e.day)).toEqual(snap.episodes.map((e) => e.day))
+    expect(past.episodes[0].label).toBe("First hike, Sep 2026")
+    expect(past.moves.every((m) => m.day <= "2024-09-17")).toBe(true)
+  })
+
   it("splits the belly pull", () => {
     near(snap.belly.pull!.front, 67, 2)
     near(snap.belly.pull!.front + snap.belly.pull!.long, 100, 0.01)

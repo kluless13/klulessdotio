@@ -49,6 +49,8 @@ export type FedPath = {
 export type BillTenor = "1M" | "3M" | "6M" | "1Y"
 export type Bills = {
   sofr: number
+  /** The first day the 1M bill minus SOFR is ranked from: the window start, or SOFR's first print if later. Null with no history. */
+  from: string | null
   effr: number | null
   iorb: number | null
   ladder: { tenor: BillTenor; spread: number; pct: number }[]

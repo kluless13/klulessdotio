@@ -31,22 +31,29 @@ const SEG_OF: Readonly<Partial<Record<ShareId, Seg>>> = {
 
 const DEFAULT_VIEW = { preset: "classic", cuts: [], seg: "front", fe: "ytd" } as const
 
-/** The page link that reopens a card: the same dates and view, the card's segment, and its anchor. */
-export function shareLink(id: ShareId, state: CurveQuery, latest: string): string {
-  const qs = toQuery({ ...state, seg: SEG_OF[id] ?? state.seg }, latest)
-  return `${SITE_URL}/curve${qs ? `?${qs}` : ""}#${SHARE_ANCHORS[id]}`
+/**
+ * The page link that reopens a card: the same dates and view, the card's segment, and its anchor.
+ * Always names the as-of day, so the link opens the same dates rather than rolling forward to the latest.
+ */
+export function shareLink(id: ShareId, state: CurveQuery): string {
+  const qs = toQuery({ ...state, seg: SEG_OF[id] ?? state.seg })
+  return `${SITE_URL}/curve?asof=${state.asof}${qs ? `&${qs}` : ""}#${SHARE_ANCHORS[id]}`
+}
+
+/** The view a card's PNG reads: blocks keeps its preset and block, and its cuts only under Custom; the rest only the dates. */
+function imageView(id: ShareId, state: CurveQuery): CurveQuery {
+  const dates = { asof: state.asof, vs: state.vs, seg: DEFAULT_VIEW.seg, fe: DEFAULT_VIEW.fe }
+  if (id !== "blocks") return { ...dates, preset: DEFAULT_VIEW.preset, cuts: [] }
+  const cuts = state.preset === "custom" ? state.cuts : []
+  return { ...dates, preset: state.preset, cuts, ...(state.blk ? { blk: state.blk } : {}) }
 }
 
 /**
- * The card's PNG on this site. Always names the as-of day, so a cached image never outlives its date.
- * Only the blocks card reads the preset, cuts and selected block; the rest share one image per date pair.
+ * The card's PNG on this site, and its one canonical url: parsing it back gives the same url.
+ * Always names the as-of day, so a cached image never outlives its date.
  */
 export function cardImagePath(id: ShareId, state: CurveQuery): string {
-  const view: CurveQuery =
-    id === "blocks"
-      ? { ...state, seg: DEFAULT_VIEW.seg, fe: DEFAULT_VIEW.fe }
-      : { asof: state.asof, vs: state.vs, preset: DEFAULT_VIEW.preset, cuts: [], seg: DEFAULT_VIEW.seg, fe: DEFAULT_VIEW.fe }
-  const qs = toQuery(view)
+  const qs = toQuery(imageView(id, state))
   return `/api/curve/card?id=${id}&asof=${state.asof}${qs ? `&${qs}` : ""}`
 }
 

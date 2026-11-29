@@ -61,13 +61,14 @@ export function bills(ctx: Ctx): Bills | null {
   const sofr = ctx.at("SOFR", ctx.asof)
   if (sofr === null) return null
   const from = windowStart(ctx.asof)
-  const ladder = (Object.keys(BILL_SERIES) as BillTenor[]).flatMap((tenor) => {
-    const points = spreadPoints(ctx, BILL_SERIES[tenor], from)
+  const spreads = (Object.keys(BILL_SERIES) as BillTenor[]).map((tenor) => ({ tenor, points: spreadPoints(ctx, BILL_SERIES[tenor], from) }))
+  const ladder = spreads.flatMap(({ tenor, points }) => {
     if (points.length === 0) return []
     const spread = points[points.length - 1][1]
     return [{ tenor, spread, pct: percentileRank(points.map(([, v]) => v), spread) }]
   })
-  return { sofr, effr: ctx.at("EFFR", ctx.asof), iorb: ctx.at("IORB", ctx.asof), ladder }
+  const first = spreads.find((r) => r.tenor === "1M")?.points[0]?.[0] ?? null
+  return { sofr, from: first, effr: ctx.at("EFFR", ctx.asof), iorb: ctx.at("IORB", ctx.asof), ladder }
 }
 
 export function signals(ctx: Ctx, compare: string) {

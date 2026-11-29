@@ -71,7 +71,7 @@ describe("segment switcher", () => {
     render(<CurveView {...viewProps()} />)
     fireEvent.click(tab(/^Belly/))
     await waitFor(() => expect(strip().id).toBe("belly-signal"))
-    expect(strip().textContent).toContain("The 5Y yields 16bp less than the average of the 2Y and 10Y.")
+    expect(strip().textContent).toContain("The 5Y yields 8bp less than the average of the 2Y and 10Y.")
     expect(tab(/^Belly/).getAttribute("aria-pressed")).toBe("true")
     expect(replaceState).toHaveBeenCalled()
     expect(String(replaceState.mock.calls.at(-1)![2])).toContain("seg=belly")

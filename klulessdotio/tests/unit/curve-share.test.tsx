@@ -55,24 +55,24 @@ describe("share links", () => {
     setClipboard({ writeText })
     render(<CurveView {...viewProps({ seg: "long" })} />)
     fireEvent.click(item(openMenu("long-signal"), /^Copy link/))
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith("https://1tx.dev/curve?seg=long#long-signal"))
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`https://1tx.dev/curve?asof=${LATEST}&seg=long#long-signal`))
     expect(await within(card("long-signal")).findByRole("status")).toHaveProperty("textContent", "Link copied")
   })
 
-  it("sets seg for belly and long cards even when the view is on another segment", () => {
+  it("sets seg for belly and long cards even when the view is on another segment, and always pins the as-of day", () => {
     const front = parseQuery({}, LATEST)
-    expect(shareLink("belly", front, LATEST)).toBe("https://1tx.dev/curve?seg=belly#belly-signal")
-    expect(shareLink("long", front, LATEST)).toBe("https://1tx.dev/curve?seg=long#long-signal")
-    expect(shareLink("steepener", front, LATEST)).toBe("https://1tx.dev/curve?seg=long#steepener")
+    expect(shareLink("belly", front)).toBe(`https://1tx.dev/curve?asof=${LATEST}&seg=belly#belly-signal`)
+    expect(shareLink("long", front)).toBe(`https://1tx.dev/curve?asof=${LATEST}&seg=long#long-signal`)
+    expect(shareLink("steepener", front)).toBe(`https://1tx.dev/curve?asof=${LATEST}&seg=long#steepener`)
     const belly = parseQuery({ seg: "belly" }, LATEST)
-    expect(shareLink("bills", belly, LATEST)).toBe("https://1tx.dev/curve#bills")
-    expect(shareLink("expect", belly, LATEST)).toBe("https://1tx.dev/curve#expect")
+    expect(shareLink("bills", belly)).toBe(`https://1tx.dev/curve?asof=${LATEST}#bills`)
+    expect(shareLink("expect", belly)).toBe(`https://1tx.dev/curve?asof=${LATEST}#expect`)
   })
 
   it("keeps the dates and the view in the link", () => {
     const state = parseQuery({ asof: "2026-11-20", vs: "1y", preset: "custom", cut: "3,7", blk: "3Y4Y" }, LATEST)
-    expect(shareLink("blocks", state, LATEST)).toBe("https://1tx.dev/curve?asof=2026-11-20&vs=1y&preset=custom&cut=3,7&blk=3Y4Y#blocks")
-    expect(shareLink("move", state, LATEST)).toContain("#move")
+    expect(shareLink("blocks", state)).toBe("https://1tx.dev/curve?asof=2026-11-20&vs=1y&preset=custom&cut=3,7&blk=3Y4Y#blocks")
+    expect(shareLink("move", state)).toContain("#move")
   })
 
   it("falls back to a selected read-only field when writeText is missing", () => {
@@ -81,7 +81,7 @@ describe("share links", () => {
     fireEvent.click(item(openMenu("bills"), /^Copy link/))
     const field = within(card("bills")).getByRole("textbox", { name: "Link to this card" }) as HTMLInputElement
     expect(field.readOnly).toBe(true)
-    expect(field.value).toBe("https://1tx.dev/curve#bills")
+    expect(field.value).toBe(`https://1tx.dev/curve?asof=${LATEST}#bills`)
     expect(document.activeElement).toBe(field)
   })
 })
@@ -94,6 +94,12 @@ describe("share images", () => {
       `/api/curve/card?id=blocks&asof=${LATEST}&preset=custom&cut=3&blk=3Y27Y`,
     )
     expect(shareFileName("long", LATEST)).toBe(`curve-long-${LATEST}.png`)
+  })
+
+  it("keeps cuts in a blocks image only for the custom preset, and the preset only on blocks", () => {
+    expect(cardImagePath("blocks", parseQuery({ cut: "3,7" }, LATEST))).toBe(`/api/curve/card?id=blocks&asof=${LATEST}`)
+    expect(cardImagePath("blocks", parseQuery({ preset: "yearly", cut: "3" }, LATEST))).toBe(`/api/curve/card?id=blocks&asof=${LATEST}&preset=yearly`)
+    expect(cardImagePath("move", parseQuery({ preset: "custom", cut: "3" }, LATEST))).toBe(`/api/curve/card?id=move&asof=${LATEST}`)
   })
 
   it("copies the PNG with a ClipboardItem holding a promise", async () => {
@@ -335,6 +341,6 @@ describe("selected block in the url", () => {
     render(<CurveView {...viewProps()} />)
     fireEvent.click(screen.getByRole("button", { name: "2Y3Y, 4.68%" }))
     fireEvent.click(item(openMenu("blocks"), /^Copy link/))
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith("https://1tx.dev/curve?blk=2Y3Y#blocks"))
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`https://1tx.dev/curve?asof=${LATEST}&blk=2Y3Y#blocks`))
   })
 })

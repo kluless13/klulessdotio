@@ -122,6 +122,16 @@ describe("2Y vs the Fed", () => {
     expect(dialog.contains(document.activeElement)).toBe(true)
   })
 
+  it("offers only episodes on or before the as-of day in the 2Y chart", () => {
+    const newer = { day: "2027-03-17", label: "First cut, Mar 2027" }
+    render(<CurveView {...viewProps({}, { ...fixtureSnapshot, episodes: [newer, ...fixtureSnapshot.episodes] })} />)
+    const jump = within(screen.getByRole("group", { name: "Start the chart at a Fed move" }))
+    expect(jump.getAllByRole("button").map((b) => b.textContent)).toEqual(fixtureSnapshot.episodes.map((e) => e.label))
+    fireEvent.click(screen.getByRole("button", { name: "Custom range" }))
+    const dialog = within(screen.getByRole("dialog", { name: "Custom range" }))
+    expect(dialog.queryByRole("button", { name: newer.label })).toBeNull()
+  })
+
   it("starts the range at an episode and applies it", () => {
     const replaceState = vi.spyOn(window.history, "replaceState")
     render(<CurveView {...viewProps()} />)

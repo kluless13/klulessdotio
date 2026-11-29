@@ -23,13 +23,15 @@ export function parseFredCsv(csv: string): Series {
   return out
 }
 
-export async function fetchSeries(id: SeriesId, fetcher: typeof fetch = fetch): Promise<Series> {
-  const res = await withTimeout(
-    fetcher(`${FRED_URL}?id=${id}&cosd=${FROM}`, { next: { revalidate: 86400, tags: ["curve"] } }),
-    TIMEOUT_MS,
-  )
+// The signal aborts the request itself; the race also bounds reading the body, whatever the fetcher does with the signal.
+async function fetchCsv(id: SeriesId, fetcher: typeof fetch): Promise<string> {
+  const res = await fetcher(`${FRED_URL}?id=${id}&cosd=${FROM}`, { signal: AbortSignal.timeout(TIMEOUT_MS), next: { revalidate: 86400, tags: ["curve"] } })
   if (!res.ok) throw new Error(`FRED ${id} returned ${res.status}`)
-  return parseFredCsv(await res.text())
+  return res.text()
+}
+
+export async function fetchSeries(id: SeriesId, fetcher: typeof fetch = fetch): Promise<Series> {
+  return parseFredCsv(await withTimeout(fetchCsv(id, fetcher), TIMEOUT_MS))
 }
 
 export async function fetchAll(fetcher: typeof fetch = fetch): Promise<Record<SeriesId, Series>> {

@@ -30,6 +30,8 @@ export function buildSnapshot(data: Data, meetings: string[], asof: string, vs: 
   const upper = ctx.at("DFEDTARU", day)
   const lower = ctx.at("DFEDTARL", day)
   const moves = fedMoves(new Map([...data.DFEDTARU].filter(([d]) => d <= day)), meetings, HISTORY_FROM)
+  // Episodes come from every move in the data, so Jump to still offers newer ones after jumping back.
+  const allMoves = fedMoves(data.DFEDTARU, meetings, HISTORY_FROM)
   return {
     asof: day,
     latest: latestCurveDay(data),
@@ -51,7 +53,7 @@ export function buildSnapshot(data: Data, meetings: string[], asof: string, vs: 
     steepenerRef: steepenerRef(ctx),
     stir: stir(ctx),
     moves,
-    episodes: episodes(moves),
+    episodes: episodes(allMoves),
     nextMeeting: nextMeeting(day, meetings),
     history: history(ctx),
   }

@@ -25,7 +25,7 @@ describe("curve move card", () => {
     render(<CurveView {...viewProps()} />)
     const c = within(card("Curve move"))
     expect(c.getByRole("heading", { name: "A bear flattener" })).toBeTruthy()
-    expect(c.getByText(/The 2s10s spread narrowed/)).toBeTruthy()
+    expect(c.getByText(/The 2s10s spread fell 23bp, to \+24bp\./)).toBeTruthy()
   })
 
   it("lists the spreads now and change", () => {
@@ -113,5 +113,14 @@ describe("method footer", () => {
     expect(f.getByRole("link", { name: "Fed calendar" })).toBeTruthy()
     expect(f.getByText(/ranked against the last 10 years.*85th percentile.*75th.*15th.*25th/)).toBeTruthy()
     expect(f.getByText(/Educational, not trading advice/)).toBeTruthy()
+  })
+
+  it("says bills are ranked from the first SOFR point, and drops that once SOFR covers the window", () => {
+    const { unmount } = render(<CurveView {...viewProps()} />)
+    const f = within(screen.getByRole("region", { name: "Method" }))
+    expect(f.getByText(/Bills vs SOFR is ranked since Apr 2018, when SOFR data begins\./)).toBeTruthy()
+    unmount()
+    render(<CurveView {...viewProps({}, { ...fixtureSnapshot, bills: { ...fixtureSnapshot.bills!, from: "2016-11-28" } })} />)
+    expect(within(screen.getByRole("region", { name: "Method" })).queryByText(/Bills vs SOFR is ranked/)).toBeNull()
   })
 })

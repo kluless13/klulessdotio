@@ -85,7 +85,7 @@ function Facts({ snapshot }: Props) {
 /** The term premium over the window, and the notes for each Fed move inside it. */
 function useTpData(snapshot: CurveSnapshot) {
   return useMemo(() => {
-    const w = tpWindow(snapshot.compare, snapshot.asof)
+    const w = tpWindow(snapshot.compare, snapshot.asof, snapshot.history.tp[0]?.[0] ?? null)
     const notes = tpNotes(movesIn(snapshot.moves, w), snapshot.asof)
     return { tp: sliceWindow(snapshot.history.tp, w), notes: notes.map((n) => n.note), full: notes.map((n) => n.full), shade: shadeSpan(w), shadeText: shadeLabel(snapshot.steepenerRef) }
   }, [snapshot])

@@ -1,5 +1,6 @@
 import { z } from "zod"
 import { blockName, TENOR_YEARS } from "./math"
+import { roundAway, roundTo } from "./num"
 import type { Preset } from "./query"
 
 /** The shortest and longest cut: any tenor from 1M to 29Y. The URL parser uses the same bounds. */
@@ -17,6 +18,13 @@ export const sameYears = (a: number, b: number): boolean => Math.abs(a - b) < EP
 /** "1M", "6M", "1Y", "1.5Y": the label a cut at this many years gets. */
 export const tenorLabel = (years: number): string => blockName(0, years)
 
+const MONTHS_PER_YEAR = 12
+const YEAR_PLACES = 2
+
+/** The cut grid: whole months under 1Y, else hundredths of a year. */
+export const snapYears = (raw: number): number =>
+  raw < 1 ? roundAway(raw * MONTHS_PER_YEAR) / MONTHS_PER_YEAR : roundTo(raw, YEAR_PLACES)
+
 export type ParsedTenor = { ok: true; years: number } | { ok: false; error: string }
 
 /** "1M to 29Y", built from the bounds. */
@@ -33,9 +41,9 @@ export function parseTenor(text: string): ParsedTenor {
   const amount = Number(match[1])
   const inMonths = match[2]?.startsWith("m") ?? false
   if (inMonths && !Number.isInteger(amount)) return { ok: false, error: FORMAT_ERROR }
-  const raw = inMonths ? amount / 12 : amount
+  const raw = inMonths ? amount / MONTHS_PER_YEAR : amount
   if (!yearsSchema.safeParse(raw).success) return { ok: false, error: RANGE_ERROR }
-  const years = raw < 1 ? Math.round(raw * 12) / 12 : Math.round(raw * 100) / 100
+  const years = snapYears(raw)
   return years < MIN_CUT - EPS ? { ok: false, error: RANGE_ERROR } : { ok: true, years }
 }
 

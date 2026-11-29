@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
+import { BlockDetail } from "@/components/curve/BlockDetail"
 import { clampTip, tipPlace } from "@/components/curve/BlocksChart"
 import { CurveView } from "@/components/curve/CurveView"
 import { parseTenor, tenorLabel } from "@/lib/curve/tenor"
@@ -57,6 +58,15 @@ describe("blocks chart", () => {
     expect(panel.getByText("1-year percentile")).toBeTruthy()
     expect(panel.getByText("77th")).toBeTruthy()
     expect(screen.getByRole("button", { name: "5Y5Y, 5.05%" }).getAttribute("aria-pressed")).toBe("true")
+  })
+
+  it("words the gap to spot from the same rounding as its number, so half a bp below reads Below", () => {
+    const spot = (t: number) => (t === 10 ? 4.85 : 4.65)
+    const block = { name: "5Y5Y", from: 5, to: 10, rate: 4.845, segment: "long" as const }
+    render(<BlockDetail block={block} then={undefined} spot={spot} compareLabel="26 Aug" percentile={null} />)
+    const panel = within(detail())
+    expect(panel.getByText("Below the 10Y spot")).toBeTruthy()
+    expect(panel.getByText("−1bp")).toBeTruthy()
   })
 
   it("explains a block in a tooltip on hover", () => {
