@@ -37,11 +37,14 @@
   border-radius: 3px;
   background: var(--curve-front);
 }
-/* The share menu, bottom right */
+/* The share menu, bottom right. It sits in the card's flow, on its own row, so it can never cover a table row or a read. */
 .curve .curve-card-share {
-  position: absolute;
-  right: 28px;
-  bottom: 28px;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+}
+.curve .curve-card-share:empty {
+  display: none;
 }
 .curve .curve-front-body {
   display: flex;

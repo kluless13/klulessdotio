@@ -2,7 +2,7 @@
 
 @media (max-width: 960px) {
   .curve .curve-front-card {
-    padding: 24px 20px 72px;
+    padding: 24px 20px;
   }
   .curve .curve-front-head {
     flex-direction: column;
@@ -36,10 +36,6 @@
     right: auto;
     left: 0;
     width: min(340px, calc(100vw - 72px));
-  }
-  .curve .curve-card-share {
-    right: 20px;
-    bottom: 20px;
   }
 }
 
