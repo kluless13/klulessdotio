@@ -108,7 +108,8 @@
   color: var(--curve-ink);
 }
 
-@media (max-width: 860px) {
+/* Stacks at the same width as the front end cards */
+@media (max-width: 960px) {
   .curve .curve-belly-body {
     flex-direction: column;
     align-items: stretch;

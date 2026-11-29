@@ -68,3 +68,25 @@ export function todaySide(vsFed: number, entryVsFed: number): { title: string; t
     text: `About ${what}. If you expect fewer, ${n > 0 ? "buying" : "selling"} the 2Y is the trade.`,
   }
 }
+
+export type StirMonth = { month: string; label: string; surprise: number }
+export type StirRead = { latest: StirMonth | null; biggestUp: StirMonth | null; biggestDown: StirMonth | null }
+
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+const monthLabel = (month: string) => `${MONTH_NAMES[Number(month.slice(5, 7)) - 1]} ${month.slice(0, 4)}`
+
+/** The latest month a year has judged, and the largest surprise each way, for the read panel beside the chart. */
+export function stirRead(rows: readonly StirRow[]): StirRead {
+  const judged = rows
+    .filter((r): r is StirRow & { surprise: number } => r.surprise !== null && Number.isFinite(r.surprise))
+    .map((r) => ({ month: r.month, label: monthLabel(r.month), surprise: r.surprise }))
+  const pick = (better: (a: StirMonth, b: StirMonth) => boolean) =>
+    judged.reduce<StirMonth | null>((best, m) => (best === null || better(m, best) ? m : best), null)
+  const up = pick((a, b) => a.surprise > b.surprise)
+  const down = pick((a, b) => a.surprise < b.surprise)
+  return {
+    latest: judged.length > 0 ? judged[judged.length - 1] : null,
+    biggestUp: up && up.surprise > 0 ? up : null,
+    biggestDown: down && down.surprise < 0 ? down : null,
+  }
+}

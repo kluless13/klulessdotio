@@ -1,7 +1,9 @@
 import type { ReactNode } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
+import { rate } from "@/lib/curve/copy/format"
 import { expectRows, type ExpectRow } from "@/lib/curve/front/expect"
 import type { CurveSnapshot } from "@/lib/curve/types"
+import { InfoTip } from "../InfoTip"
 import { ExpectChart } from "./ExpectChart"
 import { CardHead, ShareSlot } from "./parts"
 
@@ -53,10 +55,14 @@ export function Expectations({ snapshot, copy, share }: Props) {
             ) : null}
           </div>
           <YearTwoTable rows={expectRows(e, snapshot.asof)} />
-          <p className="curve-front-foot">
-            <span aria-hidden="true">ⓘ </span>
-            <span>Near months include bill supply</span>
-          </p>
+          <InfoTip label="How to read this" title="How to read this card">
+            <ul className="curve-infotip-list">
+              <li>Each step is the rate the curve has locked in for one stretch of time: next month, 1 to 3 months, 3 to 6, 6 to 12, then years 2 and 3.</li>
+              <li>The flat line is the Fed&apos;s midpoint today, {rate(snapshot.fed.mid)}. A step above it means hikes are priced for that stretch; below it, cuts.</li>
+              <li>The headline counts quarter-point moves in the 6 to 12 month step. The dashed path is what was priced a year ago.</li>
+              <li>Near months include bill supply. Heavy Treasury bill issuance can lift the shortest steps with no change in what the Fed is expected to do.</li>
+            </ul>
+          </InfoTip>
         </div>
       </div>
       <ShareSlot>{share}</ShareSlot>

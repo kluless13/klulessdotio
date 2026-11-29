@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { signedInt } from "@/lib/curve/front/expect"
-import { DV01_PER_10M, OIL_SHOCK, oilShock, stirBars, todaySide, type OilShock } from "@/lib/curve/front/stir"
+import { DV01_PER_10M, OIL_SHOCK, oilShock, stirBars, stirRead, todaySide, type OilShock, type StirMonth, type StirRead } from "@/lib/curve/front/stir"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { CardHead } from "./parts"
 import { StirChart } from "./StirChart"
@@ -49,6 +49,40 @@ function Walkthrough({ shock, today }: { shock: OilShock; today: { title: string
   )
 }
 
+function ReadRow({ title, m }: { title: string; m: StirMonth | null }) {
+  if (!m) return null
+  return (
+    <li className="curve-walk-step">
+      <div>
+        <p className="curve-walk-title">{title}</p>
+        <p className="curve-walk-text">
+          {m.label}: <span className="curve-num">{signedInt(m.surprise)}bp</span>
+        </p>
+      </div>
+    </li>
+  )
+}
+
+/** Beside the chart when the walkthrough's year is not in view (an earlier as-of): how to read the bars, from the data. */
+function ReadPanel({ read }: { read: StirRead }) {
+  return (
+    <div className="curve-panel curve-walk">
+      <div className="curve-walk-head">
+        <h3>How to read it</h3>
+      </div>
+      <p className="curve-walk-text">
+        Each bar is one month. It compares what the 1Y priced for the next year with what the Fed then delivered. A tall bar means the market was
+        caught out.
+      </p>
+      <ul className="curve-walk-list">
+        <ReadRow title="Latest month judged" m={read.latest} />
+        <ReadRow title="Biggest upside surprise" m={read.biggestUp} />
+        <ReadRow title="Biggest downside surprise" m={read.biggestDown} />
+      </ul>
+    </div>
+  )
+}
+
 /** What the 1Y priced against what the Fed then delivered, and a fixed walkthrough of one trade. An explainer, so no share. */
 export function Stir({ snapshot }: Props) {
   const rows = snapshot.stir
@@ -74,7 +108,7 @@ export function Stir({ snapshot }: Props) {
             </li>
           </ul>
         </div>
-        {shock ? <Walkthrough shock={shock} today={today} /> : null}
+        {shock ? <Walkthrough shock={shock} today={today} /> : <ReadPanel read={stirRead(rows)} />}
       </div>
     </section>
   )

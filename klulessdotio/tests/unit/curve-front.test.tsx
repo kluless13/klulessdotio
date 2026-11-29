@@ -43,7 +43,19 @@ describe("what the market expects", () => {
     expect(c.getByText("~3 hikes", { selector: ".curve-expect-headline" })).toBeTruthy()
     expect(c.getByText("priced within a year")).toBeTruthy()
     expect(c.getByText("Hike priced for 9 Dec")).toBeTruthy()
-    expect(c.getByText("Near months include bill supply")).toBeTruthy()
+  })
+
+  it("opens a how-to-read note with the bill supply caveat and the live Fed midpoint, and Escape closes it", () => {
+    render(<CurveView {...viewProps()} />)
+    const c = within(card("What the market expects"))
+    const trigger = c.getByRole("button", { name: /How to read this/ })
+    expect(trigger.getAttribute("aria-expanded")).toBe("false")
+    fireEvent.click(trigger)
+    const note = c.getByRole("note", { name: "How to read this card" })
+    expect(within(note).getByText(/^Near months include bill supply/)).toBeTruthy()
+    expect(within(note).getByText(/Fed's midpoint today, 3\.88%/)).toBeTruthy()
+    fireEvent.keyDown(document, { key: "Escape" })
+    expect(c.queryByRole("note")).toBeNull()
   })
 
   it("hides the chip when no meeting is published", () => {
@@ -226,5 +238,15 @@ describe("STIR priced vs delivered", () => {
   it("is an explainer, so it has no share slot", () => {
     render(<CurveView {...viewProps()} />)
     expect(card("Priced vs delivered").querySelector("[data-slot='share']")).toBeNull()
+  })
+
+  it("fills the side with a read of the bars when the walkthrough's year is not in view", () => {
+    const snapshot = { ...fixtureSnapshot, moves: [] }
+    render(<CurveView {...viewProps({}, snapshot)} />)
+    const c = within(card("Priced vs delivered"))
+    expect(c.queryByText(/The trade, oil shock/)).toBeNull()
+    expect(c.getByText("How to read it")).toBeTruthy()
+    expect(c.getByText("Latest month judged")).toBeTruthy()
+    expect(c.getByText("Biggest upside surprise")).toBeTruthy()
   })
 })

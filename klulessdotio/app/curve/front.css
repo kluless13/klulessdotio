@@ -182,3 +182,66 @@
   font-weight: 600;
   color: var(--curve-ink);
 }
+
+/* "How to read this": a small button that opens a note in place */
+.curve .curve-infotip {
+  position: relative;
+}
+.curve .curve-infotip-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--curve-soft);
+  cursor: pointer;
+}
+.curve .curve-infotip-trigger:hover,
+.curve .curve-infotip-trigger[aria-expanded="true"] {
+  color: var(--curve-ink);
+}
+.curve .curve-infotip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1;
+}
+.curve .curve-infotip-panel {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  width: min(360px, calc(100vw - 48px));
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--curve-pop);
+  box-shadow: var(--curve-pop-shadow);
+  color: var(--curve-ink);
+}
+.curve .curve-infotip-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.curve .curve-infotip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 16px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--curve-soft);
+}

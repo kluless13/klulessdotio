@@ -145,7 +145,7 @@
   background: var(--curve-well);
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .curve .curve-long-body {
     flex-direction: column;
     align-items: stretch;
