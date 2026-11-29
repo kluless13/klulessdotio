@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { useRef, useState, type KeyboardEvent } from "react"
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react"
 import { tooltipText } from "@/lib/curve/blockView"
 import type { Block } from "@/lib/curve/math"
 import type { Curve } from "@/lib/curve/types"
@@ -10,6 +10,7 @@ import { Axis } from "./charts/Axis"
 import { LinePath } from "./charts/LinePath"
 import { Marker } from "./charts/Marker"
 import { Tooltip } from "./charts/Tooltip"
+import { useWidth } from "./charts/fitFrame"
 import { chartFrame, H, PLOT, W, Y_LABEL_X, type ChartFrame } from "./blocksFrame"
 
 export type BlocksChartProps = {
@@ -64,12 +65,12 @@ function blockPath(x0: number, x1: number, top: number): string {
   return `M${x0},${PLOT.bottom}V${top + r}Q${x0},${top} ${x0 + r},${top}H${x1 - r}Q${x1},${top} ${x1},${top + r}V${PLOT.bottom}Z`
 }
 
-type BlockProps = { block: Block; then?: Block; index: number; f: ChartFrame; strong: boolean; pressed: boolean; label: boolean } & Pick<
+type BlockProps = { block: Block; then?: Block; index: number; f: ChartFrame; strong: boolean; pressed: boolean; label: boolean; k: number } & Pick<
   BlocksChartProps,
   "onSelect" | "onHover"
 >
 
-function BlockShape({ block, then, index, f, strong, pressed, label, onSelect, onHover }: BlockProps) {
+function BlockShape({ block, then, index, f, strong, pressed, label, k, onSelect, onHover }: BlockProps) {
   const reduced = useReducedMotion()
   const x0 = f.x(block.from) + 1
   const x1 = f.x(block.to) - 1
@@ -107,10 +108,10 @@ function BlockShape({ block, then, index, f, strong, pressed, label, onSelect, o
       {then && <line className="curve-block-then" x1={x0 + 2} x2={x1 - 2} y1={f.y(then.rate)} y2={f.y(then.rate)} />}
       {label && (
         <motion.g initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...FADE, delay: 0.3 }}>
-          <text className="curve-block-name" x={(x0 + x1) / 2} y={top - 24} textAnchor="middle">
+          <text className="curve-block-name" x={(x0 + x1) / 2} y={top - 24 * k} textAnchor="middle">
             {block.name}
           </text>
-          <text className="curve-block-rate" x={(x0 + x1) / 2} y={top - 9} textAnchor="middle">
+          <text className="curve-block-rate" x={(x0 + x1) / 2} y={top - 9 * k} textAnchor="middle">
             {rate}
           </text>
         </motion.g>
@@ -134,14 +135,14 @@ function YGrid({ f }: { f: ChartFrame }) {
   )
 }
 
-type OverlayProps = { f: ChartFrame; top: Block | null; guide: number | null; dots: boolean }
+type OverlayProps = { f: ChartFrame; top: Block | null; guide: number | null; dots: boolean; k: number }
 
 /** Drawn over the blocks: the yearly peak label, the add-a-cut guide, both spot curves and the tenor axis. */
-function Overlay({ f, top, guide, dots }: OverlayProps) {
+function Overlay({ f, top, guide, dots, k }: OverlayProps) {
   return (
     <>
       {top && (
-        <text className="curve-block-name" x={(f.x(top.from) + f.x(top.to)) / 2} y={f.y(top.rate) - 10} textAnchor="middle">
+        <text className="curve-block-name" x={(f.x(top.from) + f.x(top.to)) / 2} y={f.y(top.rate) - 10 * k} textAnchor="middle">
           {`${top.name} ${top.rate.toFixed(2)}%`}
         </text>
       )}
@@ -178,6 +179,10 @@ export function BlocksChart(props: BlocksChartProps) {
   const { now, then, spot, emphasis, pressed, labels, dots, guide, motionKey, onSelect, onHover } = props
   const f = chartFrame(props.curve, props.curveThen, [...now, ...then].map((b) => b.rate))
   const box = useRef<HTMLDivElement>(null)
+  // Drawn narrower than its design width (a phone, a midsize window), the chart's text is set larger in viewBox units
+  // so it keeps its CSS size on screen. Label room and offsets grow with it.
+  const [svgRef, drawn] = useWidth<SVGSVGElement>()
+  const k = drawn && drawn < W ? W / drawn : 1
   const [tip, setTip] = useState<{ name: string; width: number; view: View } | null>(null)
   const tipBlock = tip ? now.find((b) => b.name === tip.name) : undefined
   const top = labels === "top" && now.length > 0 ? now.reduce((a, b) => (b.rate > a.rate ? b : a)) : null
@@ -189,7 +194,7 @@ export function BlocksChart(props: BlocksChartProps) {
   return (
     <figure className="curve-chart" aria-label="Blocks chart">
       <div className="curve-chart-inner" ref={box}>
-        <svg viewBox={`0 0 ${W} ${H}`} className="curve-chart-svg">
+        <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="curve-chart-svg" style={{ "--curve-text-k": k } as CSSProperties}>
           <YGrid f={f} />
           <g key={motionKey}>
             {now.map((b, i) => (
@@ -201,13 +206,14 @@ export function BlocksChart(props: BlocksChartProps) {
                 f={f}
                 strong={b.name === emphasis}
                 pressed={b.name === pressed}
-                label={labels === "all" && f.x(b.to) - f.x(b.from) >= 40}
+                label={labels === "all" && f.x(b.to) - f.x(b.from) >= 40 * k}
+                k={k}
                 onSelect={onSelect}
                 onHover={hover}
               />
             ))}
           </g>
-          <Overlay f={f} top={top} guide={guide} dots={dots} />
+          <Overlay f={f} top={top} guide={guide} dots={dots} k={k} />
         </svg>
         {tip && tipBlock && <BlockTip block={tipBlock} f={f} width={tip.width} view={tip.view} spot={spot} />}
       </div>

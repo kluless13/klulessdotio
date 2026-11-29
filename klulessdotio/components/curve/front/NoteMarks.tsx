@@ -1,13 +1,13 @@
 import { placeLabels, type ChartNote } from "@/lib/curve/front/annotations"
 
-type Props = { notes: readonly ChartNote[]; x: (day: string) => number; top: number; bottom: number; right: number }
+type Props = { notes: readonly ChartNote[]; x: (day: string) => number; top: number; bottom: number; left: number; right: number }
 
 const ROW_H = 16
 
 /** A dashed line at each note's day with its label stacked beside it. Labels that don't fit are dropped; the line stays. The row lets a phone keep only the first. */
-export function NoteMarks({ notes, x, top, bottom, right }: Props) {
+export function NoteMarks({ notes, x, top, bottom, left, right }: Props) {
   const xs = notes.map((n) => x(n.day))
-  const placed = placeLabels(notes.map((n, i) => ({ x: xs[i], text: n.text })), right)
+  const placed = placeLabels(notes.map((n, i) => ({ x: xs[i], text: n.text })), right, undefined, left)
   return (
     <g className="curve-mark" aria-hidden="true">
       {notes.map((n, i) => {

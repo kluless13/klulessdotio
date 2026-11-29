@@ -156,7 +156,11 @@
 .curve .curve-block-name,
 .curve .curve-block-rate {
   fill: var(--curve-ink);
-  font-size: 12px;
+  font-size: calc(12px * var(--curve-text-k, 1));
+}
+/* --curve-text-k is the chart's design width over its drawn width, so its text keeps its CSS size when drawn narrower */
+.curve .curve-chart .curve-axis-text {
+  font-size: calc(11px * var(--curve-text-k, 1));
 }
 .curve .curve-block-name {
   font-weight: 600;

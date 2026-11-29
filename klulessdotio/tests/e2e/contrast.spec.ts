@@ -321,7 +321,8 @@ function measureCurve({ skies, selector }: { skies: number[][]; selector: string
     if (!el || seen.has(el) || !node.textContent?.trim() || el.getClientRects().length === 0) continue
     seen.add(el)
     const style = getComputedStyle(el)
-    if (style.visibility === "hidden" || el.closest('[aria-hidden="true"], .sr-only')) continue
+    // Screen-reader-only text is not seen; disabled controls (grey calendar days) are exempt from 1.4.3
+    if (style.visibility === "hidden" || el.closest(".curve-visually-hidden, .sr-only, :disabled")) continue
     const svg = el instanceof SVGElement
     const ink = one(svg ? style.fill : style.color)
     if (!ink) continue
@@ -338,6 +339,7 @@ function measureCurve({ skies, selector }: { skies: number[][]; selector: string
   const hex = (value: string) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16)).concat(1)
   const marks: [string, number[]][] = [
     ["focus ring", one(vars.getPropertyValue("--curve-focus"))!],
+    ["selection ring", one(vars.getPropertyValue("--curve-ring"))!],
     ...["front", "belly", "long"].map((seg): [string, number[]] => [`${seg} line`, hex(vars.getPropertyValue(`--curve-${seg}`).trim())]),
   ]
   const nonText = marks.map(([label, colour]) => ({ label, worst: Math.min(...backs(card).map((bg) => ratio(over(colour, bg), bg))) }))
@@ -363,6 +365,27 @@ test.describe("Curve contrast", () => {
           expect(nonText.filter((r) => r.worst < 3).map((r) => `${r.label} ${r.worst.toFixed(2)}`), `${tone} ${seg} marks`).toEqual([])
         }).toPass({ timeout: 15000 })
       }
+
+      // Popovers and the tooltip sit over the page, so each is measured while open
+      const measureOpen = async (name: string, min: number) => {
+        await expect(async () => {
+          const skies = await sampleSky(page, ".curve-main")
+          const { text } = await page.evaluate(measureCurve, { skies, selector: ".curve-main" })
+          expect(text.length, `${tone} ${name} text count`).toBeGreaterThan(min)
+          expect(text.filter((r) => r.worst < 4.5).map((r) => `${r.label} ${r.worst.toFixed(2)}`), `${tone} ${name}`).toEqual([])
+        }).toPass({ timeout: 15000 })
+      }
+      await page.locator(".curve-asof").click()
+      await expect(page.locator("#curve-asof-picker")).toBeVisible()
+      await measureOpen("date picker", 60)
+      await page.keyboard.press("Escape")
+      await page.locator("#blocks").getByRole("button", { name: "Share" }).click()
+      await expect(page.getByRole("menuitem", { name: "Copy as image" })).toBeVisible()
+      await measureOpen("share menu", 60)
+      await page.keyboard.press("Escape")
+      await page.locator("[data-block]").nth(2).locator(".curve-block-fill").hover({ force: true, position: { x: 10, y: 6 } })
+      await expect(page.locator(".curve-chart .curve-tooltip")).toBeVisible()
+      await measureOpen("tooltip", 60)
     })
   }
 })

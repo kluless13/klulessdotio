@@ -1,3 +1,4 @@
+import { DAY_SEGMENT } from "../colors"
 import { formatNum } from "../num"
 import { tenorLabel } from "../tenor"
 import type { Bar, ChainBlock, Tone, Visual } from "./types"
@@ -5,7 +6,8 @@ import type { Bar, ChainBlock, Tone, Visual } from "./types"
 // Satori draws flexbox and a CSS subset only: no grid, and SVG text is not drawn, so every label is an absolutely placed div.
 
 export const INK = "#101A2E"
-export const TONES: Record<Tone, string> = { front: "#D9612A", belly: "#2F8A63", long: "#3B4FC4" }
+// The page's day segment colours: the card always sits on the day sky.
+export const TONES: Record<Tone, string> = DAY_SEGMENT
 export const VISUAL = { width: 1040, height: 150 } as const
 const MONO = "Geist Mono"
 const LABEL = { fontFamily: MONO, fontSize: 14, lineHeight: "18px", color: "#101A2EA6" } as const

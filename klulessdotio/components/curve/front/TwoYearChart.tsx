@@ -8,13 +8,12 @@ import { LinePath } from "../charts/LinePath"
 import { Marker } from "../charts/Marker"
 import { linear, niceDomain, type Point } from "../charts/scale"
 import { NoteMarks } from "./NoteMarks"
+import { useFitFrame, type Design, type Plot } from "../charts/fitFrame"
 import { BottomLabels, RightAxis, steps } from "./parts"
 
 type Props = { twoY: readonly DayPoint[]; upper: readonly DayPoint[]; lower: readonly DayPoint[]; notes: readonly ChartNote[]; motionKey: string }
 
-const W = 760
-const H = 300
-const PLOT = { left: 8, right: 700, top: 24, bottom: 266 } as const
+const DESIGN: Design = { w: 760, h: 300, plot: { left: 8, right: 700, top: 24, bottom: 266 } }
 // A window that opens on 2 Jan still gets its "Jan" label.
 const TICK_SLACK_DAYS = 7
 
@@ -27,7 +26,7 @@ function stepFor(span: number): number {
   return 0.25
 }
 
-function frame({ twoY, upper, lower }: Props): Frame {
+function frame({ twoY, upper, lower }: Props, PLOT: Plot): Frame {
   const values = [...twoY, ...upper, ...lower].map((p) => p[1])
   const span = values.length > 0 ? Math.max(...values) - Math.min(...values) : 0
   const step = stepFor(span)
@@ -40,7 +39,7 @@ function frame({ twoY, upper, lower }: Props): Frame {
 const toXY = (points: readonly DayPoint[], f: Frame): Point[] => points.map(([d, v]) => [f.x(d), f.y(v)])
 
 /** "Fed target range", centred inside the band where the line is least likely to cross it. */
-function FedLabel({ lower }: { lower: readonly Point[] }) {
+function FedLabel({ lower, PLOT }: { lower: readonly Point[]; PLOT: Plot }) {
   const mid = (PLOT.left + PLOT.right) / 2
   const at = lower.reduce((best, p) => (Math.abs(p[0] - mid) < Math.abs(best[0] - mid) ? p : best))
   return (
@@ -52,8 +51,9 @@ function FedLabel({ lower }: { lower: readonly Point[] }) {
 
 /** The 2Y over the window against the Fed's target range, with its low and every Fed move marked. */
 export function TwoYearChart(props: Props) {
+  const [ref, { W, H, PLOT }] = useFitFrame(DESIGN)
   if (props.twoY.length < 2) return <p className="curve-front-empty">No 2Y data in this range.</p>
-  const f = frame(props)
+  const f = frame(props, PLOT)
   const keep = new Set(props.notes.map((n) => n.day))
   const line = toXY(downsampleWeekly(props.twoY, keep), f)
   const upper = toXY(stepPoints(props.upper), f)
@@ -62,15 +62,15 @@ export function TwoYearChart(props: Props) {
   const first = props.twoY[0][0]
   const last = props.twoY[props.twoY.length - 1][0]
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="curve-chart-svg curve-twoy-chart" role="img" aria-label="The 2Y yield against the Fed target range">
+    <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="curve-chart-svg curve-twoy-chart" role="img" aria-label="The 2Y yield against the Fed target range">
       <RightAxis ticks={f.ticks.map((t) => ({ pos: f.y(t), label: `${t.toFixed(2)}%` }))} left={PLOT.left} right={PLOT.right} labelX={PLOT.right + 10} />
       {upper.length > 0 && lower.length > 0 ? (
         <g className="curve-fed-range">
           <Band upper={upper} lower={lower} color="var(--curve-ink)" opacity={0.08} />
-          <FedLabel lower={lower} />
+          <FedLabel lower={lower} PLOT={PLOT} />
         </g>
       ) : null}
-      <NoteMarks notes={props.notes} x={f.x} top={PLOT.top} bottom={PLOT.bottom} right={PLOT.right} />
+      <NoteMarks notes={props.notes} x={f.x} top={PLOT.top} bottom={PLOT.bottom} left={PLOT.left} right={PLOT.right} />
       <LinePath key={props.motionKey} points={line} color="var(--curve-front)" />
       <Marker cx={endX} cy={endY} color="var(--curve-front)" r={4.5} />
       <BottomLabels ticks={timeTicks(addDays(first, -TICK_SLACK_DAYS), last).map((t) => ({ pos: Math.max(PLOT.left, f.x(t.day)), label: t.label }))} y={H - 10} edges={{ left: PLOT.left, right: PLOT.right }} />

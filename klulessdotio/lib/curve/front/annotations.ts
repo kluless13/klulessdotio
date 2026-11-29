@@ -41,13 +41,15 @@ function span(l: Label, right: number): { anchor: Placed["anchor"]; at: Span } {
 /**
  * Stacks note labels in up to `rows` rows so none overlap, placing them in the order given, so earlier labels win
  * (the chart passes the window's low first). A label sits right of its line, or left of it near the right edge.
- * A label with no free row gets null: its line is still drawn, and the full list stays in the accessible notes.
+ * Labels stay between `left` and `right`, the plot's edges, so they never run into the axis labels beside it.
+ * A label with no free row, or no room on either side of its line, gets null: its line is still drawn, and the full
+ * list stays in the accessible notes.
  */
-export function placeLabels(labels: readonly Label[], right: number, rows = 3): (Placed | null)[] {
+export function placeLabels(labels: readonly Label[], right: number, rows = 3, left = 0): (Placed | null)[] {
   const start = { taken: Array.from({ length: rows }, (): Span[] => []), out: [] as (Placed | null)[] }
   return labels.reduce((acc, l) => {
     const { anchor, at } = span(l, right)
-    const row = acc.taken.findIndex((r) => !overlaps(r, at))
+    const row = at[0] < left ? -1 : acc.taken.findIndex((r) => !overlaps(r, at))
     if (row < 0) return { taken: acc.taken, out: [...acc.out, null] }
     return { taken: acc.taken.map((r, i) => (i === row ? [...r, at] : r)), out: [...acc.out, { row, anchor }] }
   }, start).out

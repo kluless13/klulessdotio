@@ -30,7 +30,7 @@
   --curve-faint: rgba(255, 255, 255, 0.66);
   --curve-line: rgba(255, 255, 255, 0.1);
   --curve-then: rgba(255, 255, 255, 0.5);
-  /* Segments: night tints are lighter so lines and swatches hold 3:1 on the dark cards */
+  /* Segments: night tints are lighter so lines and swatches hold 3:1 on the dark cards. Kept equal to lib/curve/colors.ts by a unit test */
   --curve-front: #f08a55;
   --curve-belly: #4fbf8c;
   --curve-long: #8c9bf5;
@@ -50,10 +50,10 @@
   --curve-control-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.12);
   --curve-chip: rgba(255, 255, 255, 0.1);
   --curve-chip-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-  /* Neutral selection: a soft ink ring and a lift, never a black outline */
-  --curve-ring: 0 0 0 1.5px rgba(255, 255, 255, 0.34), 0 2px 6px rgba(0, 0, 0, 0.3);
-  /* Keyboard focus: the same soft ring, a little stronger, in place of the site's ink outline */
-  --curve-focus: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+  /* Neutral selection: a soft ink ring and a lift, never a black outline. The ring holds 3:1 on the cards */
+  --curve-ring: 0 0 0 1.5px rgba(255, 255, 255, 0.46), 0 2px 6px rgba(0, 0, 0, 0.3);
+  /* Keyboard focus: the same soft ring, wider and stronger, in place of the site's ink outline */
+  --curve-focus: 0 0 0 2px rgba(255, 255, 255, 0.72), 0 2px 6px rgba(0, 0, 0, 0.3);
   --curve-solid: #fff;
   --curve-solid-ink: #101a2e;
   --curve-primary: linear-gradient(180deg, #fff, #e3e8f0);
@@ -72,7 +72,7 @@
   --curve-faint: rgba(16, 26, 46, 0.66);
   --curve-line: rgba(16, 26, 46, 0.08);
   --curve-then: rgba(16, 26, 46, 0.4);
-  /* Day tints are deep enough that lines, swatches and markers hold 3:1 on the frosted cards */
+  /* Day tints are deep enough that lines, swatches and markers hold 3:1 on the frosted cards. Equal to lib/curve/colors.ts, which the share PNG uses */
   --curve-front: #b84d1c;
   --curve-belly: #2a7a57;
   --curve-long: #3b4fc4;
@@ -90,8 +90,8 @@
   --curve-control-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(16, 26, 46, 0.12), 0 1px 2px rgba(16, 26, 46, 0.1);
   --curve-chip: rgba(255, 255, 255, 0.85);
   --curve-chip-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-  --curve-ring: 0 0 0 1.5px rgba(16, 26, 46, 0.22), 0 2px 6px rgba(20, 30, 60, 0.14);
-  --curve-focus: 0 0 0 2px rgba(16, 26, 46, 0.55), 0 2px 6px rgba(20, 30, 60, 0.14);
+  --curve-ring: 0 0 0 1.5px rgba(16, 26, 46, 0.55), 0 2px 6px rgba(20, 30, 60, 0.14);
+  --curve-focus: 0 0 0 2px rgba(16, 26, 46, 0.75), 0 2px 6px rgba(20, 30, 60, 0.14);
   --curve-solid: #101a2e;
   --curve-solid-ink: #fff;
   --curve-primary: linear-gradient(180deg, #2b3650, #141b2c);

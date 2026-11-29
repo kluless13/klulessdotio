@@ -147,39 +147,38 @@ test.describe("Curve blocks on a phone", () => {
     }
   })
 
-  test("the other charts keep their shape, fit the width and keep their text readable", async ({ page }) => {
+  test("charts keep their text at 11px or more; all but the blocks chart fit the width and stand at least 200px tall", async ({ page }) => {
     await open(page)
     for (const seg of ["Front end", "Belly", "Long end"]) {
       await page.getByRole("group", { name: "Segment" }).getByRole("button").filter({ hasText: seg }).click()
       await expect(page.getByRole("heading", { name: `${seg} signal` })).toBeVisible()
       await page.waitForTimeout(400)
       const charts = await page.evaluate(() =>
-        [...document.querySelectorAll<SVGSVGElement>(".curve-main svg.curve-chart-svg")]
-          .filter((svg) => !svg.closest("#blocks"))
-          .map((svg) => {
-            const r = svg.getBoundingClientRect()
-            const box = svg.viewBox.baseVal
-            const scale = r.width / box.width
-            const shown = [...svg.querySelectorAll("text")].filter((t) => getComputedStyle(t).display !== "none")
-            const sizes = shown.map((t) => parseFloat(getComputedStyle(t).fontSize) * scale)
-            const scroller = svg.parentElement!
-            return {
-              name: String(svg.getAttribute("class")).replace("curve-chart-svg ", ""),
-              left: r.left,
-              right: r.right,
-              aspect: Math.abs(r.width / r.height - box.width / box.height),
-              scrolls: scroller.scrollWidth > scroller.clientWidth + 1,
-              smallest: sizes.length ? Math.min(...sizes) : 99,
-            }
-          }),
+        [...document.querySelectorAll<SVGSVGElement>(".curve-main svg.curve-chart-svg")].map((svg) => {
+          const r = svg.getBoundingClientRect()
+          const scale = r.width / svg.viewBox.baseVal.width
+          const shown = [...svg.querySelectorAll("text")].filter((t) => getComputedStyle(t).display !== "none")
+          const sizes = shown.map((t) => parseFloat(getComputedStyle(t).fontSize) * scale)
+          const scroller = svg.parentElement!
+          return {
+            name: String(svg.getAttribute("class")).replace("curve-chart-svg", "").trim() || "blocks",
+            blocks: svg.closest("#blocks") !== null,
+            left: r.left,
+            right: r.right,
+            height: r.height,
+            scrolls: scroller.scrollWidth > scroller.clientWidth + 1,
+            smallest: sizes.length ? Math.min(...sizes) : 99,
+          }
+        }),
       )
-      expect(charts.length, seg).toBeGreaterThan(0)
+      expect(charts.filter((c) => !c.blocks).length, seg).toBeGreaterThan(0)
       for (const c of charts) {
+        expect(c.smallest, `${seg} ${c.name} text px`).toBeGreaterThanOrEqual(10.95)
+        if (c.blocks) continue // it scrolls sideways inside its card
         expect(c.left, `${seg} ${c.name} left`).toBeGreaterThanOrEqual(0)
         expect(c.right, `${seg} ${c.name} right`).toBeLessThanOrEqual(390)
-        expect(c.aspect, `${seg} ${c.name} aspect`).toBeLessThan(0.02)
+        expect(c.height, `${seg} ${c.name} height`).toBeGreaterThanOrEqual(199)
         expect(c.scrolls, `${seg} ${c.name} scrolls`).toBe(false)
-        expect(c.smallest, `${seg} ${c.name} text px`).toBeGreaterThanOrEqual(9)
       }
     }
   })

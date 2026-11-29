@@ -118,15 +118,3 @@
     flex: none;
   }
 }
-
-/* The butterfly chart is drawn about 650 wide and scales down to fit, so its text is set larger to read at 9 to 14px once scaled */
-@media (max-width: 680px) {
-  .curve .curve-fly-chart text {
-    font-size: 15px;
-  }
-}
-@media (max-width: 520px) {
-  .curve .curve-fly-chart text {
-    font-size: 21px;
-  }
-}
