@@ -51,6 +51,14 @@ describe("curve move card", () => {
     expect(within(card("Curve move")).getByRole("heading", { name: "A parallel fall" })).toBeTruthy()
   })
 
+  it("hides the read line when it is missing", () => {
+    const props = viewProps()
+    render(<CurveView {...props} copy={{ ...props.copy, moveRead: null }} />)
+    const paragraphs = [...card("Curve move").querySelectorAll(".curve-card-head p")]
+    expect(paragraphs.every((p) => (p.textContent ?? "").trim() !== "")).toBe(true)
+    expect(within(card("Curve move")).queryByText(/The 2s10s spread/)).toBeNull()
+  })
+
   it("draws 11 bars and leaves a share slot", () => {
     render(<CurveView {...viewProps()} />)
     expect(card("Curve move").querySelectorAll(".curve-move-chart path[fill^='var(--curve-']")).toHaveLength(11)
@@ -82,6 +90,13 @@ describe("compare views", () => {
     expect(String(push.mock.calls[0][0])).toContain("vs=1y")
   })
 
+  it("counts the heading from the tiles shown", () => {
+    const props = viewProps()
+    render(<CurveView {...props} timeframes={props.timeframes.slice(1)} />)
+    expect(within(card("Compare views")).getByRole("heading", { name: "Same day, five timeframes" })).toBeTruthy()
+    expect(within(card("Compare views")).getAllByRole("button")).toHaveLength(5)
+  })
+
   it("hides the section when there are no timeframes", () => {
     render(<CurveView {...viewProps()} timeframes={[]} />)
     expect(screen.queryByRole("region", { name: "Compare views" })).toBeNull()
@@ -91,11 +106,12 @@ describe("compare views", () => {
 describe("method footer", () => {
   it("lists every series, the sources and the freshness", () => {
     render(<CurveView {...viewProps()} />)
-    const f = within(screen.getByRole("contentinfo", { name: "Method" }))
+    const f = within(screen.getByRole("region", { name: "Method" }))
     expect(f.getAllByRole("listitem")).toHaveLength(SERIES.length)
     expect(f.getByText("Data as of 25 Nov 2026")).toBeTruthy()
     expect(f.getByRole("link", { name: "FRED" })).toBeTruthy()
     expect(f.getByRole("link", { name: "Fed calendar" })).toBeTruthy()
+    expect(f.getByText(/ranked against the last 10 years.*85th percentile.*75th.*15th.*25th/)).toBeTruthy()
     expect(f.getByText(/Educational, not trading advice/)).toBeTruthy()
   })
 })

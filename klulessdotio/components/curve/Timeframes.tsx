@@ -6,6 +6,7 @@ import { MiniCurve } from "./MiniCurve"
 
 type Props = { timeframes: readonly Timeframe[]; now: Curve; asof: string; vs: Vs; onPick: (vs: Vs) => void }
 
+const COUNT_WORDS = ["no", "one", "two", "three", "four", "five", "six"]
 const TENORS = ["2Y", "10Y", "30Y"] as const
 
 function nameFor(t: Timeframe): string {
@@ -44,7 +45,7 @@ export function Timeframes({ timeframes, now, asof, vs, onPick }: Props) {
     <section className="curve-card curve-front-card" aria-label="Compare views">
       <div className="curve-card-head curve-front-head">
         <div>
-          <h2>Same day, six timeframes</h2>
+          <h2>{`Same day, ${COUNT_WORDS[timeframes.length] ?? timeframes.length} timeframe${timeframes.length === 1 ? "" : "s"}`}</h2>
         </div>
         <p className="curve-tf-sub">As of {fmtFullDay(asof)} · solid is now, dashed is then · tap one to compare with it</p>
       </div>

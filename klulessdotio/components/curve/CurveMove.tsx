@@ -51,7 +51,7 @@ export function CurveMove({ snapshot, copy }: Props) {
   const { move } = snapshot
   return (
     <section className="curve-card curve-front-card" aria-label="Curve move">
-      <CardHead tone="front" eyebrow="Curve · signal" title={copy.moveTitle ?? "Curve move"} sub={copy.moveRead ?? ""} />
+      <CardHead tone="front" eyebrow="Curve · signal" title={copy.moveTitle ?? "Curve move"} sub={copy.moveRead} />
       <div className="curve-move-body">
         <div className="curve-move-chart-wrap">
           <MoveBars changes={move.changes} />

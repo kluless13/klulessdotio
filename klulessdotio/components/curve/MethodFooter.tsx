@@ -10,7 +10,7 @@ const FED_CALENDAR = "https://www.federalreserve.gov/monetarypolicy/fomccalendar
 /** The data series, how the numbers are made and where they come from. Not shareable. */
 export function MethodFooter({ latest }: Props) {
   return (
-    <footer className="curve-card curve-method" aria-label="Method">
+    <section className="curve-card curve-method" aria-label="Method">
       <h2>Method</h2>
       <p className="curve-method-fresh">Data as of {fmtFullDay(latest)}</p>
       <div className="curve-method-body">
@@ -35,6 +35,6 @@ export function MethodFooter({ latest }: Props) {
         Sources: <a href={FRED} target="_blank" rel="noopener noreferrer">FRED</a> and the{" "}
         <a href={FED_CALENDAR} target="_blank" rel="noopener noreferrer">Fed calendar</a>. Educational, not trading advice.
       </p>
-    </footer>
+    </section>
   )
 }

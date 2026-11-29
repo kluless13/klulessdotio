@@ -79,6 +79,9 @@
   outline: none;
   box-shadow: var(--curve-focus);
 }
+.curve .curve-tf-tile[aria-current="true"]:focus-visible {
+  box-shadow: var(--curve-ring), var(--curve-focus);
+}
 .curve .curve-tf-head {
   display: flex;
   align-items: baseline;

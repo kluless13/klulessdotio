@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import type { Tick } from "../charts/Axis"
 
-type HeadProps = { eyebrow: string; title: string; sub: string; tone?: "front" | "belly" | "long"; children?: ReactNode }
+type HeadProps = { eyebrow: string; title: string; sub: string | null; tone?: "front" | "belly" | "long"; children?: ReactNode }
 
 /** A front end card's swatch line, title and one-line sub, with room on the right for controls. */
 export function CardHead({ eyebrow, title, sub, tone = "front", children }: HeadProps) {
@@ -13,7 +13,7 @@ export function CardHead({ eyebrow, title, sub, tone = "front", children }: Head
           {eyebrow}
         </p>
         <h2>{title}</h2>
-        <p>{sub}</p>
+        {sub ? <p>{sub}</p> : null}
       </div>
       {children}
     </div>

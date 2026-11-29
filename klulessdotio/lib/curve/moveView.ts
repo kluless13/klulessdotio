@@ -1,4 +1,6 @@
-import { segmentOf, type Segment } from "./math"
+import { ordinal } from "./copy/format"
+import { RULE_ENTER_HIGH, RULE_ENTER_LOW, RULE_LEAVE_HIGH, RULE_LEAVE_LOW, segmentOf, type Segment } from "./math"
+import { HISTORY_YEARS } from "./snapshot/signals"
 import { roundAway } from "./num"
 import type { TimeframeId } from "./timeframes"
 import type { SpreadName, Tenor } from "./types"
@@ -49,7 +51,7 @@ export const SERIES_NAMES = {
 
 export const METHOD_NOTES: readonly { title: string; text: string }[] = [
   { title: "Forwards", text: "Forward rates chain the par yields with annual compounding. That is an approximation, not a traded price." },
-  { title: "Percentiles", text: "Each signal is ranked against the last 10 years of daily history. A label turns on at the 85th percentile or above and off below the 75th; the low label turns on at the 15th or below and off above the 25th." },
+  { title: "Percentiles", text: `Each signal is ranked against the last ${HISTORY_YEARS} years of daily history. A label turns on at the ${ordinal(RULE_ENTER_HIGH)} percentile or above and off below the ${ordinal(RULE_LEAVE_HIGH)}; the low label turns on at the ${ordinal(RULE_ENTER_LOW)} or below and off above the ${ordinal(RULE_LEAVE_LOW)}.` },
   { title: "What the market expects", text: "Near months include bill supply, so the front slices can drift from the Fed path for reasons other than policy." },
   { title: "Term premium", text: "The term premium is a model estimate (Kim and Wright), revised as the model refits. It is not observed." },
 ]
