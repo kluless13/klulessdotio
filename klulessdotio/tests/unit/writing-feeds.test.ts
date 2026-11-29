@@ -23,7 +23,7 @@ describe("sitemap", () => {
       "https://1tx.dev/writing",
       "https://1tx.dev/about",
     ])
-    expect(entries).toHaveLength(3 + posts.length + 1 + allItems().length + 1)
+    expect(entries).toHaveLength(3 + posts.length + 1 + allItems().length + 2)
     const first = posts[0]
     const entry = entries.find((e) => e.url === `https://1tx.dev/writing/${first.slug}`)
     expect(entry?.lastModified).toBe(first.updated ?? first.date)
@@ -121,6 +121,12 @@ describe("llms", () => {
     expect(t.indexOf("## Library")).toBeLessThan(t.indexOf("https://1tx.dev/kit"))
     expect(t.indexOf("https://1tx.dev/kit")).toBeLessThan(t.indexOf("## About"))
   })
+  it("llms.txt links the curve page, between the kit and About", () => {
+    const t = llmsTxt(posts)
+    expect(t).toContain("## Curve\n\n- [Curve blocks](https://1tx.dev/curve):")
+    expect(t.indexOf("https://1tx.dev/kit")).toBeLessThan(t.indexOf("## Curve"))
+    expect(t.indexOf("## Curve")).toBeLessThan(t.indexOf("## About"))
+  })
   it("llms-full contains every post body newest first", () => {
     const t = llmsFullTxt(posts)
     let last = -1
@@ -166,7 +172,7 @@ describe("absolute links in markdown", () => {
 
 describe("empty", () => {
   it("outputs are valid with zero posts", () => {
-    expect(sitemapEntries([])).toHaveLength(3 + 1 + allItems().length + 1)
+    expect(sitemapEntries([])).toHaveLength(3 + 1 + allItems().length + 2)
     expect(rssXml([])).toContain("<channel>")
     expect(rssXml([])).not.toContain("<item>")
     expect(llmsTxt([])).toContain("## About")

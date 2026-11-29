@@ -1,0 +1,22 @@
+import { copy, type CurveCopy } from "./copy"
+import { fetchAll } from "./fred"
+import { fetchFomcDays } from "./fomc"
+import { parseQuery, type CurveQuery, type QueryParams } from "./query"
+import { buildSnapshot, latestCurveDay } from "./snapshot"
+import { curveDays } from "./snapshot/context"
+import type { CurveSnapshot } from "./types"
+
+export type Loaded = { snapshot: CurveSnapshot; copy: CurveCopy; query: CurveQuery }
+
+/** Fetches (cached for a day under the "curve" tag by the fetchers), validates the query and builds the page data. Never throws. */
+export async function loadSnapshot(params: QueryParams): Promise<Loaded | { error: true }> {
+  try {
+    const [data, meetings] = await Promise.all([fetchAll(fetch), fetchFomcDays(fetch)])
+    const query = parseQuery(params, latestCurveDay(data), curveDays(data))
+    const snapshot = buildSnapshot(data, meetings, query.asof, query.vs)
+    return { snapshot, copy: copy(snapshot), query }
+  } catch (error) {
+    console.error("Curve snapshot failed:", error)
+    return { error: true }
+  }
+}

@@ -23,7 +23,9 @@ const INTRO =
 
 export const LIBRARY_URL = `${SITE_URL}/library`
 export const KIT_URL = `${SITE_URL}/kit`
+export const CURVE_URL = `${SITE_URL}/curve`
 const KIT_UPDATED = "2026-11-10"
+const CURVE_UPDATED = "2026-11-29"
 const postUrl = (slug: string) => `${SITE_URL}/writing/${slug}`
 
 export function sitemapEntries(posts: readonly Post[]): { url: string; lastModified: string }[] {
@@ -36,6 +38,7 @@ export function sitemapEntries(posts: readonly Post[]): { url: string; lastModif
     { url: LIBRARY_URL, lastModified: LIBRARY_UPDATED },
     ...allItems().map((item) => ({ url: `${LIBRARY_URL}/${item.slug}`, lastModified: LIBRARY_UPDATED })),
     { url: KIT_URL, lastModified: KIT_UPDATED },
+    { url: CURVE_URL, lastModified: CURVE_UPDATED },
   ]
 }
 
@@ -95,7 +98,7 @@ export function llmsTxt(posts: readonly Post[]): string {
     `- [Library](${LIBRARY_URL}): Fonts and buttons I keep coming back to.`,
     ...allItems().map((item) => `- [${item.name}](${LIBRARY_URL}/${item.slug}): ${item.note}`),
   ]
-  return `${header()}\n## Writing\n\n${lines.join("\n")}\n\n## Library\n\n${library.join("\n")}\n\n## Starter kit\n\n- [Starter kit](${KIT_URL}): A free starter kit for getting AI agents to do real work in your tools. No code.\n\n## About\n\n- [About](${SITE_URL}/about)\n`
+  return `${header()}\n## Writing\n\n${lines.join("\n")}\n\n## Library\n\n${library.join("\n")}\n\n## Starter kit\n\n- [Starter kit](${KIT_URL}): A free starter kit for getting AI agents to do real work in your tools. No code.\n\n## Curve\n\n- [Curve blocks](${CURVE_URL}): A live read of the US Treasury yield curve: what the market is pricing, how unusual it is, and what changed.\n\n## About\n\n- [About](${SITE_URL}/about)\n`
 }
 
 /** Plain-markdown consumers have no base URL, so relative image and site links become absolute. */
