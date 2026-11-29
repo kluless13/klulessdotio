@@ -90,3 +90,27 @@ describe("formatNum settles float noise before rounding", () => {
     expect(settle(-0.1234564)).toBe(-0.123456)
   })
 })
+
+describe("half points round symmetrically, away from zero", () => {
+  it("rounds a negative half bp the same distance as a positive one", async () => {
+    const { formatNum } = await import("@/lib/curve/num")
+    expect(formatNum(68.5, "bp")).toBe("+69bp")
+    expect(formatNum(-68.5, "bp")).toBe("−69bp")
+    expect(formatNum(-0.5, "bp")).toBe("−1bp")
+  })
+
+  it("never shows a negative zero", async () => {
+    const { formatNum, roundAway } = await import("@/lib/curve/num")
+    expect(formatNum(-0.4, "bp")).toBe("0bp")
+    expect(formatNum(-0.004, "pct")).toBe("0.00%")
+    expect(Object.is(roundAway(-0.4), 0)).toBe(true)
+  })
+
+  it("rounds percent and plain values half away from zero too", async () => {
+    const { formatNum, roundTo } = await import("@/lib/curve/num")
+    expect(formatNum(3.625, "pct")).toBe("3.63%")
+    expect(formatNum(-3.625, "pct")).toBe("-3.63%")
+    expect(formatNum(1.005, "plain")).toBe("1.01")
+    expect(roundTo(-2.345, 2)).toBe(-2.35)
+  })
+})

@@ -1,4 +1,4 @@
-import { settle } from "../num"
+import { roundAway, roundTo } from "../num"
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
@@ -25,7 +25,7 @@ export function fmtDayMonth(day: string): string {
 
 // "higher than 84% of days" / "lower than 90% of days"; pct is the share of days the value sits above.
 export function dayShare(pct: number): string {
-  return pct >= 50 ? `higher than ${Math.round(settle(pct))}% of days` : `lower than ${Math.round(settle(100 - pct))}% of days`
+  return pct >= 50 ? `higher than ${roundAway(pct)}% of days` : `lower than ${roundAway(100 - pct)}% of days`
 }
 
 // Always with the year: used where the date stands alone as a caption.
@@ -33,9 +33,9 @@ export function fmtFullDay(day: string): string {
   return `${Number(day.slice(8, 10))} ${MONTHS[Number(day.slice(5, 7)) - 1]} ${day.slice(0, 4)}`
 }
 
-export const bp = (n: number): string => `${Math.round(Math.abs(settle(n)))}bp`
+export const bp = (n: number): string => `${Math.abs(roundAway(n))}bp`
 
-export const rate = (n: number): string => `${settle(n).toFixed(2)}%`
+export const rate = (n: number): string => `${roundTo(n, 2).toFixed(2)}%`
 
 export const lowerFirst = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1)
 

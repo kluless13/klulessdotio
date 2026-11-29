@@ -1,4 +1,4 @@
-import { settle } from "./num"
+import { roundAway, settle } from "./num"
 import type { Series, SeriesId, Tenor } from "@/lib/curve/types"
 
 export type { Tenor }
@@ -139,8 +139,24 @@ export function labelHistory(
   return { label, changes }
 }
 
+/** One Fed move. */
+export const STEP_BP = 25
+/** Half a move: at or beyond this, the curve prices a hike or a cut; it is where the moves label leaves "No change". */
+export const PRICED_BP = STEP_BP / 2
+
+export type PricedSide = "hike" | "cut" | "hold"
+
+/** Which way a gap to the Fed points, on the settled value: ≥ +12.5bp hike, ≤ −12.5bp cut, else hold. Agrees with movesLabel. */
+export function pricedSide(bp: number): PricedSide {
+  const s = settle(bp)
+  return s >= PRICED_BP ? "hike" : s <= -PRICED_BP ? "cut" : "hold"
+}
+
+/** Net 25bp moves in a gap to the Fed, rounded half away from zero: 37.5 → 2, −37.5 → −2. */
+export const moveCount = (bp: number): number => roundAway(bp / STEP_BP)
+
 export function movesLabel(bp: number): string {
-  const n = Math.round(settle(bp / 25))
+  const n = moveCount(bp)
   if (n === 0) return "No change"
   const k = Math.abs(n)
   return `~${k} ${n > 0 ? "hike" : "cut"}${k === 1 ? "" : "s"}`

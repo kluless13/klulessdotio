@@ -1,4 +1,5 @@
 import { fmtDayMonth } from "@/lib/curve/copy/format"
+import { agoWord } from "@/lib/curve/front/expect"
 import { daysBetween } from "@/lib/curve/dates"
 import type { ExpectSlice } from "@/lib/curve/types"
 import { Band } from "../charts/Band"
@@ -32,11 +33,6 @@ function frame(props: Props): Frame {
 /** Each slice as a flat step from its start to its end. */
 const stepLine = (path: readonly ExpectSlice[], f: Frame): Point[] => path.flatMap((s) => [[f.x(s.from), f.y(s.rate)], [f.x(s.to), f.y(s.rate)]] as Point[])
 
-function agoWord(path: readonly ExpectSlice[]): string {
-  const y2 = path.find((s) => s.key === "y2")?.vsFed ?? 0
-  return y2 <= -12.5 ? "cuts priced" : y2 >= 12.5 ? "hikes priced" : "no change priced"
-}
-
 function Meeting({ f, asof, day }: { f: Frame; asof: string; day: string }) {
   const years = daysBetween(asof, day) / 365
   if (years <= 0 || years > MAX_YEARS) return null
@@ -68,12 +64,15 @@ function YearAgo({ f, path }: { f: Frame; path: readonly ExpectSlice[] }) {
   const low = path.reduce((a, b) => (b.rate < a.rate ? b : a))
   const below = f.y(low.rate) + 18
   const labelY = below > PLOT.bottom - 4 ? f.y(low.rate) - 8 : below
+  const word = agoWord(path)
   return (
     <g className="curve-expect-ago">
       <LinePath points={stepLine(path, f)} color="var(--curve-then)" dashed />
-      <text className="curve-chart-label" x={(f.x(low.from) + f.x(low.to)) / 2} y={labelY} textAnchor="middle">
-        1 year ago: {agoWord(path)}
-      </text>
+      {word ? (
+        <text className="curve-chart-label" x={(f.x(low.from) + f.x(low.to)) / 2} y={labelY} textAnchor="middle">
+          1 year ago: {word}
+        </text>
+      ) : null}
     </g>
   )
 }

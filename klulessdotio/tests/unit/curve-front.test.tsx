@@ -62,6 +62,19 @@ describe("what the market expects", () => {
     ])
   })
 
+  it("hides the year-ago label when year 2 is missing", () => {
+    const e = fixtureSnapshot.expectations!
+    const yearAgo = { ...e.yearAgo!, path: e.yearAgo!.path.filter((p) => p.key !== "y2") }
+    render(<CurveView {...viewProps({}, { ...fixtureSnapshot, expectations: { ...e, yearAgo } })} />)
+    expect(within(card("What the market expects")).queryByText(/^1 year ago:/)).toBeNull()
+  })
+
+  it("labels the year-ago path from the same word as its table row", () => {
+    render(<CurveView {...viewProps()} />)
+    const c = within(card("What the market expects"))
+    expect(c.getByText("1 year ago: cuts priced")).toBeTruthy()
+  })
+
   it("draws the year-ago path dashed and leaves a share slot", () => {
     render(<CurveView {...viewProps()} />)
     const el = card("What the market expects")

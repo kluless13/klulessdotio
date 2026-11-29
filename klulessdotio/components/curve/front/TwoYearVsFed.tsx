@@ -7,12 +7,12 @@ import { rangeChange } from "@/lib/curve/front/pricing"
 import { feWindow, movesIn, sliceWindow, type DayRange } from "@/lib/curve/front/window"
 import type { Fe } from "@/lib/curve/query"
 import type { CurveSnapshot } from "@/lib/curve/types"
+import { useDismiss } from "../useDismiss"
 import { useReturnFocus } from "../useReturnFocus"
 import { CustomRange } from "./CustomRange"
 import { CardHead } from "./parts"
 import { PricingPanel } from "./PricingPanel"
 import { TwoYearChart } from "./TwoYearChart"
-import { useDismiss } from "./usePopover"
 
 type Props = { snapshot: CurveSnapshot; copy: CurveCopy; fe: Fe; onFe: (fe: Fe) => void }
 

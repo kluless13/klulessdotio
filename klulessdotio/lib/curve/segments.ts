@@ -3,7 +3,7 @@ import { ordinal } from "./copy/format"
 import { RULE_ENTER_HIGH, RULE_ENTER_LOW, RULE_LEAVE_HIGH, RULE_LEAVE_LOW } from "./math"
 import type { Seg } from "./query"
 import type { CurveSnapshot, Signal } from "./types"
-import { formatNum, settle, type NumFormat } from "./num"
+import { formatNum, roundAway, type NumFormat } from "./num"
 
 export type SegmentInfo = {
   seg: Seg
@@ -40,4 +40,4 @@ export function ruleLine(info: SegmentInfo): string {
 
 
 export const alertText = (to: string, value: number, pct: number, format: NumFormat): string =>
-  `Became ${to.toLowerCase()} at ${formatNum(value, format)}, ${ordinal(Math.round(settle(pct)))} percentile`
+  `Became ${to.toLowerCase()} at ${formatNum(value, format)}, ${ordinal(roundAway(pct))} percentile`

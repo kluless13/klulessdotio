@@ -1,5 +1,5 @@
 import { fmtDay } from "../copy/format"
-import { movesLabel } from "../math"
+import { movesLabel, pricedSide, type PricedSide } from "../math"
 import { formatNum } from "../num"
 import type { ExpectPath, ExpectSlice, Expectations } from "../types"
 
@@ -16,6 +16,14 @@ function row(label: string, path: readonly ExpectSlice[] | undefined, now: boole
   const slice = path ? yearTwo(path) : undefined
   if (!slice || !Number.isFinite(slice.vsFed)) return []
   return [{ label, vsFed: formatNum(slice.vsFed, "bp"), moves: movesLabel(slice.vsFed), now }]
+}
+
+const AGO_WORD: Record<PricedSide, string> = { hike: "hikes priced", cut: "cuts priced", hold: "no change priced" }
+
+/** The year-ago path's chart label word, from year 2 on the same rule as its table row's moves label. Null when year 2 is missing. */
+export function agoWord(path: readonly ExpectSlice[]): string | null {
+  const vsFed = yearTwo(path)?.vsFed
+  return vsFed === undefined || !Number.isFinite(vsFed) ? null : AGO_WORD[pricedSide(vsFed)]
 }
 
 /** Year 2 vs the Fed a year ago, at the compare date and now. A row with no path is left out. */

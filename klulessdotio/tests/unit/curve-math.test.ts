@@ -112,6 +112,11 @@ describe("movesLabel and moveClass", () => {
     expect(movesLabel(8)).toBe("No change")
     expect(movesLabel(25)).toBe("~1 hike")
     expect(movesLabel(-25)).toBe("~1 cut")
+    expect(movesLabel(37.5)).toBe("~2 hikes")
+    expect(movesLabel(-37.5)).toBe("~2 cuts")
+    expect(movesLabel(12.5)).toBe("~1 hike")
+    expect(movesLabel(-12.5)).toBe("~1 cut")
+    expect(movesLabel(-12.4)).toBe("No change")
   })
   it("classifies curve moves", () => {
     expect(moveClass(42, 6)).toBe("Bear flattener")

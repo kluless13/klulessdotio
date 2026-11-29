@@ -4,7 +4,7 @@ import { rangeChange } from "@/lib/curve/front/pricing"
 import { chartNotes, lowLabel, moveLabel, placeLabels } from "@/lib/curve/front/annotations"
 import { timeTicks } from "@/lib/curve/front/ticks"
 import { validateRange } from "@/lib/curve/front/validate"
-import { expectRows, signedInt } from "@/lib/curve/front/expect"
+import { agoWord, expectRows, signedInt } from "@/lib/curve/front/expect"
 import { oilShock, stirBars, todaySide } from "@/lib/curve/front/stir"
 import type { Point } from "@/lib/curve/types"
 import { fixtureSnapshot as s } from "./curve-fixture"
@@ -150,6 +150,21 @@ describe("expectations table", () => {
     ])
   })
 
+  it("gives the year-ago chart label and the table row the same word at the threshold", () => {
+    const withY2 = (vsFed: number) => ({ ...s.expectations!, yearAgo: { ...s.expectations!.yearAgo!, path: s.expectations!.yearAgo!.path.map((p) => (p.key === "y2" ? { ...p, vsFed } : p)) } })
+    const row = (vsFed: number) => expectRows(withY2(vsFed), s.asof)[0]
+    expect(agoWord(withY2(-12.5).yearAgo.path)).toBe("cuts priced")
+    expect(row(-12.5).moves).toBe("~1 cut")
+    expect(agoWord(withY2(12.5).yearAgo.path)).toBe("hikes priced")
+    expect(row(12.5).moves).toBe("~1 hike")
+    expect(agoWord(withY2(-12.4).yearAgo.path)).toBe("no change priced")
+    expect(row(-12.4).moves).toBe("No change")
+  })
+
+  it("has no year-ago word when year 2 is missing", () => {
+    expect(agoWord(s.expectations!.yearAgo!.path.filter((p) => p.key !== "y2"))).toBeNull()
+  })
+
   it("drops a row with no path", () => {
     const rows = expectRows({ ...s.expectations!, yearAgo: null, then: null }, s.asof)
     expect(rows.map((r) => r.label)).toEqual(["Now"])
@@ -183,5 +198,6 @@ describe("stir", () => {
     expect(todaySide(-60, -24.5)).toEqual({ title: "Today", text: "About 2 cuts are priced. If you expect fewer, selling the 2Y is the trade." })
     expect(todaySide(5, -24.5)).toEqual({ title: "Today", text: "No change is priced. A view either way is the trade." })
     expect(todaySide(80, 30).title).toBe("Today")
+    expect(todaySide(-37.5, 30).text).toBe("About 2 cuts are priced. If you expect fewer, selling the 2Y is the trade.")
   })
 })

@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useState, type RefObject } from "react"
+import { useCallback, useRef, useState, type RefObject } from "react"
 import { fmtFullDay } from "@/lib/curve/copy/format"
 import { addDays } from "@/lib/curve/dates"
 import type { CurveSnapshot, Vs } from "@/lib/curve/types"
 import { DatePicker } from "./DatePicker"
+import { useDismiss } from "./useDismiss"
 import { useReturnFocus } from "./useReturnFocus"
 
 type Props = {
@@ -35,27 +36,6 @@ function Chevron({ up }: { up: boolean }) {
       <path d={up ? "M18 15l-6-6-6 6" : "M6 9l6 6 6-6"} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
-}
-
-/** Closes the open popover on a click outside the returned ref or on Escape. */
-function useDismiss(open: Open, setOpen: (next: Open) => void) {
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(null)
-    }
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null)
-    }
-    document.addEventListener("mousedown", onDown)
-    document.addEventListener("keydown", onKey)
-    return () => {
-      document.removeEventListener("mousedown", onDown)
-      document.removeEventListener("keydown", onKey)
-    }
-  }, [open, setOpen])
-  return ref
 }
 
 type TimeframeProps = {
@@ -93,7 +73,8 @@ function Timeframes({ vs, picking, pickRef, onPick, onPickDate }: TimeframeProps
 /** Which popover is open, closing it on Escape or an outside click and handing focus back to the button that opened it. */
 function usePopovers() {
   const [open, setOpen] = useState<Open>(null)
-  const ref = useDismiss(open, setOpen)
+  const close = useCallback(() => setOpen(null), [])
+  const ref = useDismiss<HTMLDivElement>(open !== null, close)
   const asofButton = useRef<HTMLButtonElement>(null)
   const vsButton = useRef<HTMLButtonElement>(null)
   useReturnFocus(open === "asof", asofButton)
