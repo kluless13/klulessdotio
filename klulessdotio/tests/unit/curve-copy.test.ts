@@ -56,6 +56,18 @@ describe("copy", () => {
     expect(c.meetingChip).toBe("Hike priced for 9 Dec")
     expect(copy({ ...snap, nextMeeting: null }).meetingChip).toBeNull()
   })
+  it("prices the chip from the 1 to 3 month slice at 12.5bp", () => {
+    const at = (vsFed: number): CurveSnapshot => ({
+      ...snap,
+      expectations: {
+        ...snap.expectations!,
+        path: snap.expectations!.path.map((p) => (p.key === "m1to3" ? { ...p, vsFed } : { ...p, vsFed: 99 })),
+      },
+    })
+    expect(copy(at(12.5)).meetingChip).toBe("Hike priced for 9 Dec")
+    expect(copy(at(-12.5)).meetingChip).toBe("Cut priced for 9 Dec")
+    expect(copy(at(12.4)).meetingChip).toBe("Hold priced for 9 Dec")
+  })
   it("states the expectations", () => {
     expect(c.expectHeadline).toBe("~3 hikes")
     expect(c.expectSub).toBe("priced within a year")

@@ -66,12 +66,13 @@ function billsRead(s: CurveSnapshot): string | null {
   return head + sentence(sinceText(sig, s.asof))
 }
 
+const CHIP_THRESHOLD_BP = 12.5
+
 function meetingChip(s: CurveSnapshot): string | null {
-  const next = s.expectations?.path.find((p) => p.key === "next")
-  if (!s.nextMeeting || !next || !finite(next.vsFed)) return null
-  const steps = Math.round(next.vsFed / HIKE_STEP_BP)
-  const word = steps > 0 ? "Hike priced" : steps < 0 ? "Cut priced" : "No move priced"
-  return `${word} for ${fmtDay(s.nextMeeting, s.asof)}`
+  const slice = s.expectations?.path.find((p) => p.key === "m1to3")
+  if (!s.nextMeeting || !slice || !finite(slice.vsFed)) return null
+  const word = slice.vsFed >= CHIP_THRESHOLD_BP ? "Hike" : slice.vsFed <= -CHIP_THRESHOLD_BP ? "Cut" : "Hold"
+  return `${word} priced for ${fmtDay(s.nextMeeting, s.asof)}`
 }
 
 // Net 25bp steps priced over the 2-year horizon, from the 1Y1Y rate vs the Fed midpoint.
