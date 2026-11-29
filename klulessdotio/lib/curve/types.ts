@@ -99,6 +99,8 @@ export type CurveSnapshot = {
   belly: Belly
   move: Move
   steepener: Steepener
+  // Fixed Sep 2024 to Jan 2025 teaching row shown beside the live window.
+  steepenerRef: Steepener | null
   stir: StirRow[] | null
   moves: FedMove[]
   episodes: Episode[]

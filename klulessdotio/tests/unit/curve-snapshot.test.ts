@@ -98,6 +98,24 @@ describe("buildSnapshot", () => {
     expect(snap.steepener.warning).toBe(false)
   })
 
+  it("carries the fixed Sep 2024 to Jan 2025 steepener reference row", () => {
+    const ref = snap.steepenerRef!
+    expect(ref).not.toBeNull()
+    expect(Math.round(ref.fedMid!)).toBe(-100)
+    expect(Math.round(ref.threeM)).toBe(-59)
+    expect(Math.round(ref.thirtyY)).toBe(102)
+    // warning (Fed fell, 30Y rose) is what copy renders as "Warning · steepening twist"; the 2Y rose, so the move class differs
+    expect(ref.warning).toBe(true)
+    expect(ref.class).toBe("Bear steepener")
+  })
+
+  it("drops the steepener reference row when its window has no data", () => {
+    const late = new Map([...data.DGS30].filter(([d]) => d > "2025-01-14"))
+    const thin = buildSnapshot({ ...data, DGS30: late }, meetings, "2026-11-25", "3m")
+    expect(thin.steepenerRef).toBeNull()
+    expect(buildSnapshot(data, meetings, "2024-12-02", "1m").steepenerRef).toBeNull()
+  })
+
   it("lists Fed moves and episodes up to the as-of day", () => {
     expect(snap.moves).toContainEqual({ day: "2026-09-16", bp: 25 })
     expect(snap.moves).toContainEqual({ day: "2024-09-18", bp: -50 })

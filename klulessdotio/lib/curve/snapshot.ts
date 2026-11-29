@@ -3,7 +3,7 @@ import { nextMeeting } from "./fomc"
 import { compareDay, latestCurveDay, makeCtx, type Data } from "./snapshot/context"
 import { expectations, fedPath, stir } from "./snapshot/front"
 import { history } from "./snapshot/history"
-import { belly, curveAt, longEnd, move, steepener } from "./snapshot/sections"
+import { belly, curveAt, longEnd, move, steepener, steepenerRef } from "./snapshot/sections"
 import { bills, flyPoints, seriesPoints, signals, windowStart } from "./snapshot/signals"
 import type { CurveSnapshot, Vs } from "./types"
 
@@ -46,7 +46,8 @@ export function buildSnapshot(data: Data, meetings: string[], asof: string, vs: 
     longEnd: longEnd(ctx, now.curve, seriesPoints(ctx, "THREEFYTP10", from)),
     belly: belly(ctx, compare, now.curve, flyPoints(ctx, from)),
     move: curveMove,
-    steepener: steepener(ctx, compare, curveMove),
+    steepener: steepener(ctx, compare, day, curveMove),
+    steepenerRef: steepenerRef(ctx),
     stir: stir(ctx),
     moves,
     episodes: episodes(moves),

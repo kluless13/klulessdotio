@@ -1,5 +1,5 @@
 import { moveClass, ols2, TENOR_SERIES, TENOR_YEARS } from "../math"
-import type { Belly, Curve, LongEnd, Move, Point, SpreadName, Steepener, Tenor } from "../types"
+import type { Belly, Curve, LongEnd, Move, Point, SeriesId, SpreadName, Steepener, Tenor } from "../types"
 import { daysFrom, type Ctx } from "./context"
 
 const TENORS = Object.keys(TENOR_YEARS) as Tenor[]
@@ -35,12 +35,25 @@ export function move(now: Curve, then: Curve): Move {
 }
 
 // A cutting Fed with a rising 30Y is the steepening twist this card watches for.
-export function steepener(ctx: Ctx, compare: string, m: Move): Steepener {
-  const midNow = ctx.fedMid(ctx.asof)
-  const midThen = ctx.fedMid(compare)
+export function steepener(ctx: Ctx, from: string, to: string, m: Move): Steepener {
+  const midNow = ctx.fedMid(to)
+  const midThen = ctx.fedMid(from)
   const fedMid = midNow === null || midThen === null ? null : (midNow - midThen) * 100
   const thirtyY = m.changes["30Y"]
   return { fedMid, threeM: m.changes["3M"], thirtyY, warning: fedMid !== null && fedMid < 0 && thirtyY > 0, class: m.class }
+}
+
+// Fixed teaching row: the Fed cut 100bp from Sep 2024 while the 30Y rose, the twist the card warns about.
+export const STEEPENER_REF = { from: "2024-09-17", to: "2025-01-14" } as const
+const STEEPENER_REF_SERIES: SeriesId[] = ["DGS2", "DGS3MO", "DGS30"]
+
+// Null when the as-of predates the window or its series are missing, rather than a row built from filled gaps.
+export function steepenerRef(ctx: Ctx): Steepener | null {
+  const { from, to } = STEEPENER_REF
+  if (to > ctx.asof) return null
+  const quoted = STEEPENER_REF_SERIES.every((id) => ctx.at(id, from) !== null && ctx.at(id, to) !== null)
+  if (!quoted || ctx.fedMid(from) === null || ctx.fedMid(to) === null) return null
+  return steepener(ctx, from, to, move(curveAt(ctx, to).curve, curveAt(ctx, from).curve))
 }
 
 const quantile = (sorted: number[], p: number) => sorted[Math.floor(p * (sorted.length - 1))]
