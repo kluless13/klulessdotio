@@ -1,6 +1,6 @@
 import { fedMoves, episodes } from "./fed"
 import { nextMeeting } from "./fomc"
-import { compareDay, latestCurveDay, makeCtx, type Data } from "./snapshot/context"
+import { compareDay, curveDays, latestCurveDay, makeCtx, type Data } from "./snapshot/context"
 import { expectations, fedPath, stir } from "./snapshot/front"
 import { history } from "./snapshot/history"
 import { belly, curveAt, longEnd, move, steepener, steepenerRef } from "./snapshot/sections"
@@ -33,6 +33,7 @@ export function buildSnapshot(data: Data, meetings: string[], asof: string, vs: 
   return {
     asof: day,
     latest: latestCurveDay(data),
+    days: curveDays(data),
     compare,
     vs,
     curve: now.curve,

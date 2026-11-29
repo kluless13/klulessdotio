@@ -85,6 +85,8 @@ export type StirRow = { month: string; priced: number; delivered: number | null;
 export type CurveSnapshot = {
   asof: string
   latest: string
+  // Every day with DGS2, DGS5, DGS10 and DGS30 quoted, ascending; the date picker greys the rest.
+  days: string[]
   compare: string
   vs: Vs
   curve: Curve

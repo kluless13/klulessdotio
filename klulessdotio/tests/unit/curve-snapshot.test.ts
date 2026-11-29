@@ -147,6 +147,14 @@ describe("buildSnapshot", () => {
     expect(billSpread[0][0] >= "2026-05-25").toBe(true)
   })
 
+  it("lists every data day for the date picker, up to the latest", () => {
+    expect(snap.days.at(-1)).toBe("2026-11-25")
+    expect(snap.days).toContain("2026-11-24")
+    expect(snap.days).not.toContain("2026-11-11")
+    expect(snap.days).not.toContain("2026-11-21")
+    expect(buildSnapshot(data, meetings, "2024-09-17", "1m").days.at(-1)).toBe("2026-11-25")
+  })
+
   it("is plain JSON", () => {
     expect(JSON.parse(JSON.stringify(snap))).toEqual(snap)
   })

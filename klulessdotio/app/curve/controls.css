@@ -1,0 +1,284 @@
+/* Cuts row, the add-a-cut picker and Any forward, matched to the Paper boards "v2 / front end open" and "v2 / blocks states" */
+
+.curve .curve-cuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--curve-line);
+}
+.curve .curve-cuts-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.curve .curve-cuts-label {
+  padding-right: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.curve .curve-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--curve-chip);
+  box-shadow: var(--curve-chip-shadow);
+  font-size: 13px;
+  line-height: 16px;
+}
+.curve .curve-chip button {
+  margin: -6px -6px -6px 0;
+  padding: 4px 6px;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-chip button:hover {
+  color: var(--curve-ink);
+}
+.curve .curve-addcut-toggle {
+  padding: 5px 10px;
+  border: 1px dashed var(--curve-then);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+.curve .curve-addcut-toggle[aria-expanded="true"] {
+  border-style: solid;
+  border-color: transparent;
+  color: var(--curve-ink);
+  background: var(--curve-thumb);
+  box-shadow: var(--curve-ring);
+}
+.curve .curve-cuts-end {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Add a cut */
+.curve .curve-addcut {
+  padding: 20px;
+  border-radius: 16px;
+}
+.curve .curve-addcut form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.curve .curve-addcut-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.curve .curve-addcut-title span {
+  font-weight: 400;
+  color: var(--curve-soft);
+}
+.curve .curve-addcut-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--curve-control);
+  box-shadow: var(--curve-control-shadow);
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-addcut-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--curve-ink);
+}
+.curve .curve-addcut-field:focus-within {
+  box-shadow: var(--curve-ring);
+  outline: 2px solid var(--curve-ink);
+  outline-offset: 2px;
+}
+.curve .curve-addcut-error {
+  margin-top: -8px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--curve-ink);
+}
+.curve .curve-addcut-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.curve .curve-addcut-suggest button {
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--curve-well);
+  font-size: 12px;
+  line-height: 16px;
+}
+.curve .curve-addcut-suggest button[aria-pressed="true"] {
+  background: var(--curve-solid);
+  color: var(--curve-solid-ink);
+}
+.curve .curve-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+.curve .curve-preview--front {
+  background: color-mix(in srgb, var(--curve-front) 10%, transparent);
+}
+.curve .curve-preview--belly {
+  background: color-mix(in srgb, var(--curve-belly) 10%, transparent);
+}
+.curve .curve-preview--long {
+  background: color-mix(in srgb, var(--curve-long) 10%, transparent);
+}
+.curve .curve-preview-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--curve-ink);
+}
+.curve .curve-primary {
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: var(--curve-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.28);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--curve-primary-ink);
+}
+.curve .curve-primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Any forward */
+.curve .curve-anyfwd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 40px;
+  padding: 28px 32px 28px 36px;
+}
+.curve .curve-anyfwd h2 {
+  flex: 0 0 250px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+.curve .curve-anyfwd-inputs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 20px;
+}
+.curve .curve-select {
+  position: relative;
+  display: inline-flex;
+}
+.curve .curve-select select {
+  appearance: none;
+  padding: 9px 34px 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--curve-control);
+  box-shadow: var(--curve-control-shadow);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--curve-ink);
+  cursor: pointer;
+}
+.curve .curve-select select option {
+  color: #101a2e;
+}
+.curve .curve-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 7px;
+  height: 7px;
+  margin-top: -6px;
+  border-right: 2px solid var(--curve-ink);
+  border-bottom: 2px solid var(--curve-ink);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.curve .curve-anyfwd-result {
+  display: flex;
+  flex: 1 1 200px;
+  align-items: baseline;
+  gap: 12px;
+  padding-left: 32px;
+  border-left: 1px solid var(--curve-line);
+}
+.curve .curve-anyfwd-name {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.curve .curve-anyfwd-rate {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+}
+.curve .curve-anyfwd-quick {
+  display: flex;
+  flex: 0 0 220px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.curve .curve-anyfwd-quick button {
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--curve-chip);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+@media (max-width: 760px) {
+  .curve .curve-blocks,
+  .curve .curve-anyfwd {
+    padding: 22px 18px;
+    border-radius: 22px;
+  }
+  .curve .curve-card-head {
+    flex-direction: column;
+  }
+  .curve .curve-anyfwd h2,
+  .curve .curve-anyfwd-quick {
+    flex-basis: 100%;
+  }
+  .curve .curve-anyfwd-result {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

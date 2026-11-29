@@ -1,0 +1,191 @@
+/* Blocks card and Any forward, matched to the Paper boards "v2 / front end open" and "v2 / blocks states" */
+
+.curve .curve-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.curve .curve-card {
+  position: relative;
+  border: 1px solid var(--curve-card-border);
+  border-radius: 28px;
+  background: var(--curve-card);
+  box-shadow: var(--curve-card-shadow);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.curve .curve-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 32px 28px 36px;
+}
+.curve .curve-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.curve .curve-card-head h2 {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+.curve .curve-card-head p {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--curve-soft);
+}
+.curve .curve-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  padding-top: 6px;
+  font-size: 14px;
+  line-height: 18px;
+}
+.curve .curve-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.curve .curve-legend-line {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--curve-ink);
+}
+.curve .curve-legend-block {
+  width: 14px;
+  height: 12px;
+  border-top: 2px solid var(--curve-long);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--curve-long) 14%, transparent);
+}
+.curve .curve-legend-dash {
+  width: 18px;
+  border-top: 1.5px dashed var(--curve-then);
+}
+
+.curve .curve-blocks-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+.curve .curve-chart {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 860px;
+  margin: 0;
+}
+.curve .curve-chart-inner {
+  position: relative;
+}
+.curve .curve-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.curve .curve-chart .curve-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 200px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  white-space: normal;
+  box-shadow: 0 8px 24px rgba(16, 26, 46, 0.25);
+}
+.curve .curve-tip-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 16px;
+}
+.curve .curve-tip-text {
+  font-size: 12px;
+  line-height: 17px;
+  opacity: 0.8;
+}
+
+/* A block: a tinted area under its rate, a top edge in the segment colour, and the compare day dashed */
+.curve .curve-block {
+  cursor: pointer;
+  outline: none;
+}
+.curve .curve-block--front {
+  --seg: var(--curve-front);
+}
+.curve .curve-block--belly {
+  --seg: var(--curve-belly);
+}
+.curve .curve-block--long {
+  --seg: var(--curve-long);
+}
+.curve .curve-block-fill {
+  fill: var(--seg);
+  fill-opacity: 0.1;
+  transition: fill-opacity 0.2s ease-out;
+}
+.curve .curve-block-top {
+  stroke: var(--seg);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.curve .curve-block.is-strong .curve-block-fill {
+  fill-opacity: 0.24;
+}
+.curve .curve-block.is-strong .curve-block-top {
+  stroke-width: 3;
+}
+.curve .curve-block:focus-visible .curve-block-fill {
+  stroke: var(--curve-ink);
+  stroke-width: 1.5;
+}
+.curve .curve-block-then {
+  stroke: var(--seg);
+  stroke-opacity: 0.6;
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+.curve .curve-block-name,
+.curve .curve-block-rate {
+  fill: var(--curve-ink);
+  font-size: 12px;
+}
+.curve .curve-block-name {
+  font-weight: 600;
+}
+.curve .curve-block-rate {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+.curve .curve-guide {
+  stroke: var(--curve-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+@media (max-width: 1020px) {
+  .curve .curve-blocks-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .curve .curve-side {
+    flex-basis: auto;
+  }
+}
+@media (max-width: 760px) {
+  /* The chart keeps a readable size and scrolls sideways inside the card on a phone */
+  .curve .curve-chart {
+    overflow-x: auto;
+    margin: 0 -18px;
+    padding: 0 18px;
+  }
+  .curve .curve-chart-inner {
+    min-width: 620px;
+  }
+}
