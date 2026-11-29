@@ -6,7 +6,7 @@ import { daysFrom, type Ctx } from "./context"
 /** Years of daily history each percentile is ranked against. */
 export const HISTORY_YEARS = 10
 const TEN_YEARS_DAYS = Math.round(HISTORY_YEARS * 365.2)
-const BILL_SERIES: Record<BillTenor, SeriesId> = { "1M": "DGS1MO", "3M": "DGS3MO", "6M": "DGS6MO", "1Y": "DGS1" }
+export const BILL_SERIES: Record<BillTenor, SeriesId> = { "1M": "DGS1MO", "3M": "DGS3MO", "6M": "DGS6MO", "1Y": "DGS1" }
 
 export const windowStart = (asof: string) => addDays(asof, -TEN_YEARS_DAYS)
 

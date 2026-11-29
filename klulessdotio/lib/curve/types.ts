@@ -116,6 +116,8 @@ export type CurveSnapshot = {
     fly: Point[]
     tp: Point[]
     billSpread: Point[]
+    /** Each bill tenor minus SOFR over the same six months, for the ladder's chart. */
+    billSpreads: Record<BillTenor, Point[]>
     curves: { day: string; curve: Curve }[]
   }
 }

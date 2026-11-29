@@ -212,6 +212,29 @@ describe("bills vs SOFR", () => {
     expect(el.querySelector("[data-slot='share']")).not.toBeNull()
   })
 
+  it("lets each bill tenor be picked, pointing the chart and headline at it", () => {
+    render(<CurveView {...viewProps()} />)
+    const c = within(card("Bills vs SOFR"))
+    const one = c.getByRole("button", { name: "1-month" })
+    const three = c.getByRole("button", { name: "3-month" })
+    expect(one.getAttribute("aria-pressed")).toBe("true")
+    expect(c.getByText("1-month bill minus SOFR, bp")).toBeTruthy()
+    fireEvent.click(three)
+    expect(three.getAttribute("aria-pressed")).toBe("true")
+    expect(one.getAttribute("aria-pressed")).toBe("false")
+    expect(c.getByText("3-month bill minus SOFR, bp")).toBeTruthy()
+    expect(c.getByText("+39", { selector: ".curve-bills-chart-head .curve-num" })).toBeTruthy()
+    fireEvent.click(c.getAllByRole("row")[4])
+    expect(c.getByText("1-year bill minus SOFR, bp")).toBeTruthy()
+  })
+
+  it("keeps six months of history for every bill tenor", () => {
+    const h = fixtureSnapshot.history.billSpreads
+    expect(Object.keys(h)).toEqual(["1M", "3M", "6M", "1Y"])
+    expect(h["3M"].length).toBeGreaterThan(100)
+    expect(h["1M"]).toEqual(fixtureSnapshot.history.billSpread)
+  })
+
   it("hides a policy rate that is missing", () => {
     const snapshot = { ...fixtureSnapshot, bills: { ...fixtureSnapshot.bills!, iorb: null } }
     render(<CurveView {...viewProps({}, snapshot)} />)

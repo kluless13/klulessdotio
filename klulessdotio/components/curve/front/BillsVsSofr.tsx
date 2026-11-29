@@ -1,4 +1,6 @@
-import type { ReactNode } from "react"
+"use client"
+
+import { useState, type ReactNode } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
 import { ordinal } from "@/lib/curve/copy/format"
 import { signedInt } from "@/lib/curve/front/expect"
@@ -11,7 +13,10 @@ type Props = { snapshot: CurveSnapshot; copy: CurveCopy; share?: ReactNode }
 
 const NAMES: Record<BillTenor, string> = { "1M": "1-month", "3M": "3-month", "6M": "6-month", "1Y": "1-year" }
 
-function Ladder({ ladder }: { ladder: Bills["ladder"] }) {
+type LadderProps = { ladder: Bills["ladder"]; selected: BillTenor; onSelect: (t: BillTenor) => void }
+
+/** Each row is a button: picking a tenor points the chart beside it at that bill. */
+function Ladder({ ladder, selected, onSelect }: LadderProps) {
   return (
     <table className="curve-table curve-ladder">
       <thead>
@@ -22,9 +27,13 @@ function Ladder({ ladder }: { ladder: Bills["ladder"] }) {
         </tr>
       </thead>
       <tbody>
-        {ladder.map((r, i) => (
-          <tr key={r.tenor} className={i === 0 ? "is-lead" : undefined}>
-            <td>{NAMES[r.tenor]}</td>
+        {ladder.map((r) => (
+          <tr key={r.tenor} className={r.tenor === selected ? "is-lead" : undefined} onClick={() => onSelect(r.tenor)}>
+            <td>
+              <button type="button" className="curve-ladder-pick" aria-pressed={r.tenor === selected} onClick={(e) => (e.stopPropagation(), onSelect(r.tenor))}>
+                {NAMES[r.tenor]}
+              </button>
+            </td>
             <td className="curve-num">{signedInt(r.spread)}</td>
             <td className="curve-num">{ordinal(roundAway(r.pct))}</td>
           </tr>
@@ -57,21 +66,27 @@ function Rates({ bills }: { bills: Bills }) {
 export function BillsVsSofr({ snapshot, copy, share }: Props) {
   const bills = snapshot.bills
   if (!bills) return null
-  const lead = bills.ladder.find((r) => r.tenor === "1M")
+  return <BillsCard bills={bills} snapshot={snapshot} copy={copy} share={share} />
+}
+
+function BillsCard({ bills, snapshot, copy, share }: Props & { bills: Bills }) {
+  const [selected, setSelected] = useState<BillTenor>("1M")
+  const lead = bills.ladder.find((r) => r.tenor === selected)
+  const points = snapshot.history.billSpreads?.[selected] ?? snapshot.history.billSpread
   return (
     <section id="bills" className="curve-card curve-front-card" aria-label="Bills vs SOFR">
       <CardHead eyebrow="Front end · funding" title="Bills vs SOFR" sub="Urgent borrowing comes through bills. The spread to SOFR shows it first." />
       <div className="curve-front-body curve-bills-body">
         <div className="curve-bills-ladder">
-          <Ladder ladder={bills.ladder} />
+          <Ladder ladder={bills.ladder} selected={selected} onSelect={setSelected} />
           <Rates bills={bills} />
         </div>
         <div className="curve-bills-chart">
           <div className="curve-bills-chart-head">
-            <p>1-month bill minus SOFR, bp</p>
+            <p>{NAMES[selected]} bill minus SOFR, bp</p>
             {lead ? <p className="curve-num">{signedInt(lead.spread)}</p> : null}
           </div>
-          <SpreadChart points={snapshot.history.billSpread} />
+          <SpreadChart key={selected} points={points} />
         </div>
         <div className="curve-bills-read">
           <p className="curve-front-label">How to read it</p>
