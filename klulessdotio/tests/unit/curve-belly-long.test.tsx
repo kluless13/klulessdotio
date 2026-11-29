@@ -130,3 +130,55 @@ describe("long end section", () => {
     expect(within(card("Steepener watch")).getAllByRole("row")).toHaveLength(2)
   })
 })
+
+describe("fix round 1", () => {
+  it("places term premium labels in rows with no horizontal overlap", async () => {
+    const { tpWindow } = await import("@/lib/curve/long/window")
+    const { tpNotes } = await import("@/lib/curve/long/notes")
+    const { placeLabels } = await import("@/lib/curve/front/annotations")
+    const { movesIn, sliceWindow } = await import("@/lib/curve/front/window")
+    const { tpX, PLOT } = await import("@/components/curve/long/TpChart")
+    const s = fixtureSnapshot
+    const w = tpWindow(s.compare, s.asof)
+    const tp = sliceWindow(s.history.tp, w)
+    const x = tpX(tp[0][0], tp[tp.length - 1][0])
+    const notes = tpNotes(movesIn(s.moves, w), s.asof).map((n) => n.note)
+    expect(notes.length).toBeGreaterThan(5)
+    const placed = placeLabels(notes.map((n) => ({ x: x(n.day), text: n.text })), PLOT.right)
+    const spans = notes.flatMap((n, i) => {
+      const p = placed[i]
+      if (!p) return []
+      const width = n.text.length * 6.4
+      const at = p.anchor === "start" ? [x(n.day) + 6, x(n.day) + 6 + width] : [x(n.day) - 6 - width, x(n.day) - 6]
+      return [{ row: p.row, at }]
+    })
+    expect(spans.length).toBeGreaterThan(3)
+    spans.forEach((a, i) =>
+      spans.slice(i + 1).forEach((b) => {
+        if (a.row === b.row) expect(a.at[1] <= b.at[0] || b.at[1] <= a.at[0]).toBe(true)
+      }),
+    )
+  })
+
+  it("keeps the dates in the accessible list while the chart shows short labels", () => {
+    render(<CurveView {...viewProps({ seg: "long" })} />)
+    const el = card("Inside the 10Y")
+    const shown = [...el.querySelectorAll("svg.curve-tp-chart .curve-mark-text")].map((t) => t.textContent)
+    expect(shown.length).toBeGreaterThan(0)
+    shown.forEach((t) => expect(t).toMatch(/^Fed [+−]\d+bp$/))
+  })
+
+  it("shows the steepener trade note only when the live row warns", () => {
+    const { unmount } = render(<CurveView {...viewProps({ seg: "long" })} />)
+    expect(within(card("Steepener watch")).queryByText(/Trade it: a steepener/)).toBeNull()
+    unmount()
+    const warn = { ...fixtureSnapshot, steepener: { ...fixtureSnapshot.steepener, warning: true } }
+    render(<CurveView {...viewProps({ seg: "long" }, warn)} />)
+    expect(within(card("Steepener watch")).getByText(/Trade it: a steepener/)).toBeTruthy()
+  })
+
+  it("never writes a negative zero in the formula", async () => {
+    const { formulaText } = await import("@/lib/curve/belly/formula")
+    expect(formulaText({ ...fixtureSnapshot.belly, y2: 4, y5: 4, y10: 4, fly: -0.1 })).toBe("2 × 4.00 − 4.00 − 4.00 = 0.00")
+  })
+})

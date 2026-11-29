@@ -58,9 +58,11 @@ export function SteepenerWatch({ snapshot, copy }: Props) {
           ))}
         </tbody>
       </table>
-      <p className="curve-trade curve-steep-trade">
-        <strong>Trade it: a steepener.</strong> Buy the 2Y and sell the 30Y, sized so 1bp moves the same on both legs.
-      </p>
+      {snapshot.steepener.warning ? (
+        <p className="curve-trade curve-steep-trade">
+          <strong>Trade it: a steepener.</strong> Buy the 2Y and sell the 30Y, sized so 1bp moves the same on both legs.
+        </p>
+      ) : null}
       <ShareSlot />
     </section>
   )

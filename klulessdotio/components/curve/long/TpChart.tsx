@@ -3,6 +3,8 @@ import type { ChartNote } from "@/lib/curve/front/annotations"
 import { timeTicks } from "@/lib/curve/front/ticks"
 import { dayNumber, downsampleWeekly, type DayRange } from "@/lib/curve/front/window"
 import type { Point as DayPoint } from "@/lib/curve/types"
+import { fmtFullDay } from "@/lib/curve/copy/format"
+import { STEEPENER_REF } from "@/lib/curve/snapshot/sections"
 import { LinePath } from "../charts/LinePath"
 import { Marker } from "../charts/Marker"
 import { linear, niceDomain, type Point } from "../charts/scale"
@@ -13,10 +15,16 @@ type Props = { tp: readonly DayPoint[]; notes: readonly ChartNote[]; shade: DayR
 
 const W = 640
 const H = 270
-const PLOT = { left: 4, right: 570, top: 12, bottom: 236 } as const
+export const PLOT = { left: 4, right: 570, top: 12, bottom: 236 } as const
 const STEP = 0.5
 const TICK_SLACK_DAYS = 7
 const NO_DAYS: ReadonlySet<string> = new Set()
+
+/** Maps a day to x for a series running from `first` to `last`. */
+export function tpX(first: string, last: string): (day: string) => number {
+  const xd = linear([dayNumber(first), dayNumber(last)], [PLOT.left, PLOT.right])
+  return (day) => xd(dayNumber(day))
+}
 
 /** The 10Y term premium over the window, with the fixed teaching window shaded and each Fed move in view marked. */
 export function TpChart({ tp, notes, shade, shadeText }: Props) {
@@ -24,8 +32,7 @@ export function TpChart({ tp, notes, shade, shadeText }: Props) {
   const first = tp[0][0]
   const last = tp[tp.length - 1][0]
   const domain = niceDomain([0, ...tp.map((p) => p[1])], STEP)
-  const xd = linear([dayNumber(first), dayNumber(last)], [PLOT.left, PLOT.right])
-  const x = (day: string) => xd(dayNumber(day))
+  const x = tpX(first, last)
   const y = linear(domain, [PLOT.bottom, PLOT.top])
   const keep = new Set(notes.map((n) => n.day))
   const line: Point[] = downsampleWeekly(tp, keep).map(([d, v]) => [x(d), y(v)])
@@ -33,7 +40,7 @@ export function TpChart({ tp, notes, shade, shadeText }: Props) {
   const left = shade ? Math.max(PLOT.left, x(shade.from)) : 0
   const right = shade ? Math.min(PLOT.right, x(shade.to)) : 0
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="curve-chart-svg curve-tp-chart" role="img" aria-label="The 10-year term premium, with the fixed 2024 window shaded">
+    <svg viewBox={`0 0 ${W} ${H}`} className="curve-chart-svg curve-tp-chart" role="img" aria-label={`The 10-year term premium, with ${fmtFullDay(STEEPENER_REF.from)} to ${fmtFullDay(STEEPENER_REF.to)} shaded`}>
       <RightAxis ticks={steps(domain, STEP).map((t) => ({ pos: y(t), label: `${t.toFixed(2)}%` }))} left={PLOT.left} right={PLOT.right} labelX={PLOT.right + 10} zero={y(0)} />
       {shade ? (
         <g aria-hidden="true">

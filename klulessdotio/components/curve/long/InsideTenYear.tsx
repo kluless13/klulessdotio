@@ -2,8 +2,8 @@
 
 import { motion, useReducedMotion } from "framer-motion"
 import { useMemo } from "react"
-import { moveLabel, type ChartNote } from "@/lib/curve/front/annotations"
 import { movesIn, sliceWindow } from "@/lib/curve/front/window"
+import { tpNotes } from "@/lib/curve/long/notes"
 import { splitWidths } from "@/lib/curve/long/split"
 import { shadeLabel, shadeSpan, tpWindow } from "@/lib/curve/long/window"
 import { formatNum } from "@/lib/curve/num"
@@ -86,8 +86,8 @@ function Facts({ snapshot }: Props) {
 function useTpData(snapshot: CurveSnapshot) {
   return useMemo(() => {
     const w = tpWindow(snapshot.compare, snapshot.asof)
-    const notes = movesIn(snapshot.moves, w).map((m): ChartNote => ({ day: m.day, kind: "move", text: moveLabel(m, snapshot.asof) }))
-    return { tp: sliceWindow(snapshot.history.tp, w), notes, shade: shadeSpan(w), shadeText: shadeLabel(snapshot.steepenerRef) }
+    const notes = tpNotes(movesIn(snapshot.moves, w), snapshot.asof)
+    return { tp: sliceWindow(snapshot.history.tp, w), notes: notes.map((n) => n.note), full: notes.map((n) => n.full), shade: shadeSpan(w), shadeText: shadeLabel(snapshot.steepenerRef) }
   }, [snapshot])
 }
 
@@ -111,10 +111,10 @@ export function InsideTenYear({ snapshot }: Props) {
             </div>
             {latest ? <p className="curve-num">{latest}</p> : null}
           </div>
-          <TpChart {...data} />
+          <TpChart tp={data.tp} notes={data.notes} shade={data.shade} shadeText={data.shadeText} />
           <ul className="curve-visually-hidden" aria-label="Chart notes">
-            {data.notes.map((n) => (
-              <li key={n.day}>{n.text}</li>
+            {data.full.map((text, i) => (
+              <li key={`${data.notes[i].kind}-${data.notes[i].day}`}>{text}</li>
             ))}
           </ul>
           <p className="curve-front-foot">
