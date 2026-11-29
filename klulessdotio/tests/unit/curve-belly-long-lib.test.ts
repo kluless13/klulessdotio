@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { formulaText } from "@/lib/curve/belly/formula"
 import { pullShares } from "@/lib/curve/belly/pull"
-import { tradeNote } from "@/lib/curve/belly/trade"
 import { splitWidths } from "@/lib/curve/long/split"
 import { shadeLabel, shadeSpan, tpWindow } from "@/lib/curve/long/window"
 import { fixtureSnapshot as s } from "./curve-fixture"
@@ -18,13 +17,6 @@ describe("belly helpers", () => {
     expect(pullShares({ front: 50.5, long: 49.5 })).toEqual({ front: 51, long: 49 })
     expect(pullShares(null)).toBeNull()
     expect(pullShares({ front: NaN, long: 1 })).toBeNull()
-  })
-
-  it("builds the trade note from the label", () => {
-    expect(tradeNote("Rich")?.text).toMatch(/sell the 5Y, buy the 2Y and 10Y/i)
-    expect(tradeNote("Cheap")?.text).toMatch(/buy the 5Y, sell the 2Y and 10Y/i)
-    expect(tradeNote("Usual")?.text).toMatch(/usual range/)
-    expect(tradeNote("")).toBeNull()
   })
 })
 

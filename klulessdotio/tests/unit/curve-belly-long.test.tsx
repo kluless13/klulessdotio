@@ -56,7 +56,7 @@ describe("belly section", () => {
     const el = card("Rich or cheap vs the ends")
     expect(el.querySelector("svg.curve-fly-chart path[stroke]")).not.toBeNull()
     expect(el.querySelector("svg.curve-fly-chart path[fill-opacity]")).not.toBeNull()
-    expect(within(el).getByText(/within its usual range/)).toBeTruthy()
+    expect(within(el).getByText(/no trade until the fly leaves the usual range/)).toBeTruthy()
     expect(el.querySelector("[data-slot='share']")).toBeNull()
   })
 

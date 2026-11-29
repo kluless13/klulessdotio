@@ -63,6 +63,15 @@ export type LongEnd = {
   termPremium: { value: number; day: string } | null
 }
 
+// A past spell of the fly being cheap or rich: the day the label turned on, and the fly about 3 months on (null if that is past as-of).
+export type BellyExample = {
+  kind: "cheap" | "rich"
+  day: string
+  fly: number
+  pct: number
+  after: { day: string; fly: number } | null
+}
+
 export type Belly = {
   y2: number
   y5: number
@@ -70,6 +79,7 @@ export type Belly = {
   fly: number
   band: [number, number]
   pull: { front: number; long: number } | null
+  examples: BellyExample[]
 }
 
 export type SpreadName = "2s10s" | "2s30s" | "3m30s" | "5s30s"

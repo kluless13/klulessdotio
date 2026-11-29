@@ -1,6 +1,7 @@
 import { moveClass, ols2, TENOR_SERIES, TENOR_YEARS } from "../math"
 import type { Belly, Curve, LongEnd, Move, Point, SeriesId, SpreadName, Steepener, Tenor } from "../types"
 import { daysFrom, type Ctx } from "./context"
+import { bellyExamples } from "./examples"
 
 const TENORS = Object.keys(TENOR_YEARS) as Tenor[]
 const SPREADS: [SpreadName, Tenor, Tenor][] = [["2s10s", "2Y", "10Y"], ["2s30s", "2Y", "30Y"], ["3m30s", "3M", "30Y"], ["5s30s", "5Y", "30Y"]]
@@ -77,6 +78,7 @@ export function belly(ctx: Ctx, compare: string, curve: Curve, fly: Point[]): Be
     fly: fly[fly.length - 1][1],
     band: [quantile(sorted, 0.25), quantile(sorted, 0.75)],
     pull: pull(ctx, compare),
+    examples: bellyExamples(fly),
   }
 }
 

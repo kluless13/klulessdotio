@@ -1,15 +1,17 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
+import { useState } from "react"
 import { fmtDay } from "@/lib/curve/copy/format"
 import { formulaText } from "@/lib/curve/belly/formula"
 import { pullShares } from "@/lib/curve/belly/pull"
-import { tradeNote } from "@/lib/curve/belly/trade"
+import { ideasFor } from "@/lib/curve/belly/ideas"
 import { signedInt } from "@/lib/curve/front/expect"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { CURVE_DRAW } from "@/lib/motion"
 import { CardHead } from "../front/parts"
 import { FlyChart } from "./FlyChart"
+import { IdeaPanel, IdeaPills } from "./Ideas"
 
 type Props = { snapshot: CurveSnapshot }
 
@@ -62,7 +64,10 @@ function Pull({ snapshot }: Props) {
 
 /** The belly judged against its wings: the fly over time, how it is worked out, who is pulling it and what to do about it. */
 export function RichCheap({ snapshot }: Props) {
-  const note = tradeNote(snapshot.signals.belly.label)
+  const ideas = ideasFor(snapshot.belly, snapshot.signals.belly, snapshot.asof)
+  const [picked, setPicked] = useState("today")
+  const idea = ideas.find((i) => i.id === picked) ?? ideas[0]
+  const markDay = snapshot.belly.examples.find((e) => `${e.kind}-${e.day}` === idea.id)?.day ?? null
   const fly = snapshot.history.fly
   return (
     <section className="curve-card curve-front-card" aria-label="Rich or cheap vs the ends">
@@ -73,17 +78,14 @@ export function RichCheap({ snapshot }: Props) {
             <p>2s5s10s butterfly, bp</p>
             {Number.isFinite(snapshot.belly.fly) ? <p className="curve-num">{signedInt(snapshot.belly.fly)}</p> : null}
           </div>
-          <FlyChart fly={fly} band={snapshot.belly.band} />
+          <FlyChart fly={fly} band={snapshot.belly.band} markDay={markDay} />
           <p className="curve-front-foot">Shaded: the usual range, the 25th to 75th percentile of the last 10 years.</p>
         </div>
         <div className="curve-panel curve-belly-panel">
+          <IdeaPills ideas={ideas} selected={idea.id} onPick={setPicked} />
+          <IdeaPanel idea={idea} />
           <Formula text={formulaText(snapshot.belly)} />
           <Pull snapshot={snapshot} />
-          {note ? (
-            <p className="curve-trade">
-              <strong>{note.lead}</strong> {note.text}
-            </p>
-          ) : null}
         </div>
       </div>
     </section>

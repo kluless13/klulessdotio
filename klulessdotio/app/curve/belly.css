@@ -119,3 +119,52 @@
     flex: none;
   }
 }
+
+/* Trade idea pills and panel */
+.curve .curve-idea-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.curve .curve-idea-pill {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--curve-chip) 60%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+.curve .curve-idea-pill[aria-pressed="true"] {
+  background: var(--curve-thumb);
+  box-shadow: var(--curve-ring);
+  color: var(--curve-ink);
+}
+.curve .curve-idea-pill:focus-visible {
+  outline: none;
+  box-shadow: var(--curve-focus);
+}
+.curve .curve-idea {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.curve .curve-idea-saw {
+  font-weight: 500;
+  color: var(--curve-ink);
+}
+.curve .curve-idea-trade,
+.curve .curve-idea-outcome {
+  color: var(--curve-soft);
+}
+.curve .curve-idea-outcome strong {
+  font-weight: 600;
+  color: var(--curve-ink);
+}
+.curve .curve-idea-caveat {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
