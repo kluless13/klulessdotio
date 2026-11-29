@@ -25,7 +25,7 @@ function Alerts({ info, signal, asof }: { info: SegmentInfo; signal: Signal; aso
 /** The signal that heads a segment's section: the number, a read, where it sits, and what changed since the compare date. */
 export function SignalStrip({ info, signal, read, asof, share }: Props) {
   return (
-    <section id={info.seg} className={`curve-strip curve-strip--${info.seg}`} aria-label={`${info.name} signal`}>
+    <section id={`${info.seg}-signal`} className={`curve-strip curve-strip--${info.seg}`} aria-label={`${info.name} signal`}>
       <div className="curve-strip-main">
         <div className="curve-strip-title">
           <span className="curve-swatch" aria-hidden="true" />

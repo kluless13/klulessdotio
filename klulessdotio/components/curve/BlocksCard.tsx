@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion"
 import { useRef, useState, type ReactNode } from "react"
-import { spotAt, yearPercentile } from "@/lib/curve/blockView"
+import { resolveBlock, spotAt, yearPercentile } from "@/lib/curve/blockView"
 import { fmtDay } from "@/lib/curve/copy/format"
 import { blocks, type Block } from "@/lib/curve/math"
 import type { Preset } from "@/lib/curve/query"
@@ -21,23 +21,15 @@ type Props = {
   preset: Preset
   cuts: readonly number[]
   onChange: (next: { preset: Preset; cuts: number[] }) => void
-  /** The share menu, placed bottom right of the card. Task 12 fills it. */
+  /** The selected block's name from the url, or null for the default. */
+  selected: string | null
+  /** Called with a clicked block's name; the page writes it to the url as `blk`. */
+  onSelect: (name: string) => void
+  /** The share menu, placed bottom right of the card. */
   share?: ReactNode
 }
 
-const DEFAULT_BLOCK = "5Y5Y"
-const DEFAULT_YEAR = 5
 const MAX_LABELLED = 8
-
-// The clicked block, else 5Y5Y, else whichever block spans year 5.
-function resolve(list: readonly Block[], selected: string | null): Block | undefined {
-  return (
-    list.find((b) => b.name === selected) ??
-    list.find((b) => b.name === DEFAULT_BLOCK) ??
-    list.find((b) => b.from <= DEFAULT_YEAR && DEFAULT_YEAR < b.to) ??
-    list[0]
-  )
-}
 
 const highest = (list: readonly Block[]) => (list.length > 0 ? list.reduce((a, b) => (b.rate > a.rate ? b : a)) : undefined)
 
@@ -47,7 +39,7 @@ function useBlocks(snapshot: CurveSnapshot, preset: Preset, cuts: readonly numbe
   const now = blocks(snapshot.curve, plan.cuts, plan.smooth)
   const then = blocks(snapshot.curveThen, plan.cuts, plan.smooth)
   const detailed = preset === "classic" || preset === "custom"
-  const chosen = detailed ? resolve(now, selected) : undefined
+  const chosen = detailed ? resolveBlock(now, selected) : undefined
   const resting = detailed ? chosen?.name : preset === "yearly" ? highest(now)?.name : selected
   return {
     plan,
@@ -171,14 +163,13 @@ function SidePanel({ view, preset, compareLabel, addCut }: SideProps) {
 }
 
 /** The curve as a chain of forward blocks, with the chosen block's detail and the cuts that make the chain. */
-export function BlocksCard({ snapshot, preset, cuts, onChange, share }: Props) {
-  const [selected, setSelected] = useState<string | null>(null)
+export function BlocksCard({ snapshot, preset, cuts, onChange, selected, onSelect, share }: Props) {
   const [hovered, setHovered] = useState<string | null>(null)
   const view = useBlocks(snapshot, preset, cuts, selected, hovered)
   const compareLabel = fmtDay(snapshot.compare, snapshot.asof)
   const edit = useCutEdits(preset, cuts, onChange)
   return (
-    <section className="curve-card curve-blocks" aria-labelledby="curve-blocks-title">
+    <section id="blocks" className="curve-card curve-blocks" aria-labelledby="curve-blocks-title">
       <CardHead compareLabel={compareLabel} />
       <div className="curve-blocks-body">
         <BlocksChart
@@ -193,7 +184,7 @@ export function BlocksCard({ snapshot, preset, cuts, onChange, share }: Props) {
           dots={preset !== "yearly"}
           guide={edit.adding ? edit.guide : null}
           motionKey={view.motionKey}
-          onSelect={setSelected}
+          onSelect={onSelect}
           onHover={setHovered}
         />
         <SidePanel

@@ -19,6 +19,8 @@ import { Section } from "./Section"
 import { SegmentSwitcher } from "./SegmentSwitcher"
 import { SignalStrip } from "./SignalStrip"
 import { readFor, segmentInfo, signalFor } from "@/lib/curve/segments"
+import { cardImagePath, shareFileName, shareLink, type ShareId } from "@/lib/curve/share"
+import { ShareCard } from "./ShareCard"
 
 type Props = { snapshot: CurveSnapshot; copy: CurveCopy; query: CurveQuery; timeframes?: readonly Timeframe[] }
 
@@ -41,28 +43,39 @@ export function CurveView({ snapshot, copy, query, timeframes = [] }: Props) {
 
   const navigate = (next: Partial<Pick<CurveQuery, "asof" | "vs">>) =>
     router.push(curveHref({ ...state, ...next }, snapshot.latest), { scroll: false })
-  const replace = (next: Partial<Pick<CurveQuery, "preset" | "cuts" | "seg" | "fe">>) => {
+  const replace = (next: Partial<Pick<CurveQuery, "preset" | "cuts" | "seg" | "fe" | "blk">>) => {
     const updated = { ...state, ...next }
     setState(updated)
     window.history.replaceState(window.history.state, "", `${curveHref(updated, snapshot.latest)}${window.location.hash}`)
   }
 
   const info = segmentInfo(state.seg)
+  const shareFor = (id: ShareId) => (
+    <ShareCard image={cardImagePath(id, state)} file={shareFileName(id, state.asof)} link={shareLink(id, state, snapshot.latest)} />
+  )
 
   return (
     <main className="curve-main">
       <Header snapshot={snapshot} caption={copy.compareCaption} asof={state.asof} vs={state.vs} onNavigate={navigate} />
       <div className="curve-sections">
-        <BlocksCard snapshot={snapshot} preset={state.preset} cuts={state.cuts} onChange={replace} />
+        <BlocksCard
+          snapshot={snapshot}
+          preset={state.preset}
+          cuts={state.cuts}
+          onChange={replace}
+          selected={state.blk ?? null}
+          onSelect={(blk) => replace({ blk })}
+          share={shareFor("blocks")}
+        />
         <AnyForward curve={snapshot.curve} />
         <SegmentSwitcher snapshot={snapshot} seg={state.seg} onSelect={(seg) => replace({ seg })} />
         <Section id={state.seg}>
-          <SignalStrip info={info} signal={signalFor(snapshot, state.seg)} read={readFor(copy, state.seg)} asof={snapshot.asof} />
-          {state.seg === "front" ? <FrontEnd snapshot={snapshot} copy={copy} fe={state.fe} onFe={(fe: Fe) => replace({ fe })} /> : null}
+          <SignalStrip info={info} signal={signalFor(snapshot, state.seg)} read={readFor(copy, state.seg)} asof={snapshot.asof} share={shareFor(state.seg)} />
+          {state.seg === "front" ? <FrontEnd snapshot={snapshot} copy={copy} fe={state.fe} onFe={(fe: Fe) => replace({ fe })} shareFor={shareFor} /> : null}
           {state.seg === "belly" ? <RichCheap snapshot={snapshot} /> : null}
-          {state.seg === "long" ? <LongEnd snapshot={snapshot} copy={copy} /> : null}
+          {state.seg === "long" ? <LongEnd snapshot={snapshot} copy={copy} shareFor={shareFor} /> : null}
         </Section>
-        <CurveMove snapshot={snapshot} copy={copy} />
+        <CurveMove snapshot={snapshot} copy={copy} share={shareFor("move")} />
         <Timeframes timeframes={timeframes} now={snapshot.curve} asof={snapshot.asof} vs={state.vs} onPick={(vs) => navigate({ vs })} />
       </div>
       <MethodFooter latest={snapshot.latest} />

@@ -1,10 +1,11 @@
+import type { ReactNode } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
 import { expectRows, type ExpectRow } from "@/lib/curve/front/expect"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { ExpectChart } from "./ExpectChart"
 import { CardHead, ShareSlot } from "./parts"
 
-type Props = { snapshot: CurveSnapshot; copy: CurveCopy }
+type Props = { snapshot: CurveSnapshot; copy: CurveCopy; share?: ReactNode }
 
 function YearTwoTable({ rows }: { rows: readonly ExpectRow[] }) {
   return (
@@ -30,11 +31,11 @@ function YearTwoTable({ rows }: { rows: readonly ExpectRow[] }) {
 }
 
 /** What the curve has priced for the Fed over the next three years: a shareable signal. */
-export function Expectations({ snapshot, copy }: Props) {
+export function Expectations({ snapshot, copy, share }: Props) {
   const e = snapshot.expectations
   if (!e || !snapshot.fed) return null
   return (
-    <section className="curve-card curve-front-card" aria-label="What the market expects">
+    <section id="expect" className="curve-card curve-front-card" aria-label="What the market expects">
       <CardHead eyebrow="Front end · expectations" title="What the market expects" sub="Short rates the curve has locked in, vs the Fed today." />
       <div className="curve-front-body">
         <div className="curve-front-chart">
@@ -58,7 +59,7 @@ export function Expectations({ snapshot, copy }: Props) {
           </p>
         </div>
       </div>
-      <ShareSlot />
+      <ShareSlot>{share}</ShareSlot>
     </section>
   )
 }

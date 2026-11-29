@@ -6,7 +6,8 @@ import type { Vs } from "./types"
 export type Preset = "classic" | "tenor" | "yearly" | "custom"
 export type Seg = "front" | "belly" | "long"
 export type Fe = "3m" | "ytd" | "2y" | "10y" | { from: string; to: string }
-export type CurveQuery = { asof: string; vs: Vs; preset: Preset; cuts: number[]; seg: Seg; fe: Fe }
+/** `blk` is the selected block's name; it is left out while the default block is selected. */
+export type CurveQuery = { asof: string; vs: Vs; preset: Preset; cuts: number[]; seg: Seg; fe: Fe; blk?: string }
 export type QueryParams = Record<string, string | string[] | undefined>
 
 const NAMED_VS = ["1w", "1m", "3m", "ytd", "1y", "5y"] as const
@@ -14,6 +15,10 @@ const PRESETS: readonly Preset[] = ["classic", "tenor", "yearly", "custom"]
 const SEGS: readonly Seg[] = ["front", "belly", "long"]
 const FES = ["3m", "ytd", "2y", "10y"] as const
 const EPS = 1e-9
+/** The block the blocks card selects when the query names none. */
+export const DEFAULT_BLOCK = "5Y5Y"
+// One or two parts, each whole months or years with up to four decimals: "6M", "1Y", "5Y5Y", "1.5Y3.5Y".
+const BLOCK_NAME = /^(?:\d{1,2}M|\d{1,2}(?:\.\d{1,4})?Y){1,2}$/
 
 const first = (v: string | string[] | undefined): string | undefined => (Array.isArray(v) ? v[0] : v)
 
@@ -56,8 +61,13 @@ function parseFe(raw: string | undefined): Fe {
   return isDay(from) && isDay(to) && from < to ? { from, to } : "ytd"
 }
 
+function parseBlk(raw: string | undefined): string | undefined {
+  return raw !== undefined && raw !== DEFAULT_BLOCK && BLOCK_NAME.test(raw) ? raw : undefined
+}
+
 export function parseQuery(params: QueryParams, latest: string, days?: readonly string[]): CurveQuery {
   const asof = parseAsof(first(params.asof), latest, days)
+  const blk = parseBlk(first(params.blk))
   return {
     asof,
     vs: parseVs(first(params.vs), asof),
@@ -65,6 +75,7 @@ export function parseQuery(params: QueryParams, latest: string, days?: readonly 
     cuts: parseCuts(first(params.cut)),
     seg: pick(first(params.seg), SEGS, "front"),
     fe: parseFe(first(params.fe)),
+    ...(blk ? { blk } : {}),
   }
 }
 
@@ -75,6 +86,7 @@ export function toQuery(state: CurveQuery, latest?: string): string {
   if (state.vs !== "3m") out.set("vs", typeof state.vs === "object" ? state.vs.date : state.vs)
   if (state.preset !== "classic") out.set("preset", state.preset)
   if (state.cuts.length > 0) out.set("cut", state.cuts.join(","))
+  if (state.blk && state.blk !== DEFAULT_BLOCK) out.set("blk", state.blk)
   if (state.seg !== "front") out.set("seg", state.seg)
   if (state.fe !== "ytd") out.set("fe", typeof state.fe === "object" ? `${state.fe.from}..${state.fe.to}` : state.fe)
   return out.toString().replace(/%2C/g, ",")

@@ -1,9 +1,10 @@
+import type { ReactNode } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
 import { steepenerRows, type SteepenerRow } from "@/lib/curve/long/steepener"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { CardHead, ShareSlot } from "../front/parts"
 
-type Props = { snapshot: CurveSnapshot; copy: CurveCopy }
+type Props = { snapshot: CurveSnapshot; copy: CurveCopy; share?: ReactNode }
 
 function WarnIcon() {
   return (
@@ -36,11 +37,11 @@ function Row({ r }: { r: SteepenerRow }) {
 }
 
 /** Window changes in the Fed, the 3M bill and the 30Y, now beside the fixed 2024 example. A shareable signal. */
-export function SteepenerWatch({ snapshot, copy }: Props) {
+export function SteepenerWatch({ snapshot, copy, share }: Props) {
   const rows = steepenerRows(snapshot, copy)
   if (rows.length === 0) return null
   return (
-    <section className="curve-card curve-front-card" aria-label="Steepener watch">
+    <section id="steepener" className="curve-card curve-front-card" aria-label="Steepener watch">
       <CardHead tone="long" eyebrow="Long end · signal" title="Steepener watch" sub="The Fed eases, the 30Y rises anyway. That's the market doubting US finances." />
       <table className="curve-table curve-steep-table">
         <thead>
@@ -63,7 +64,7 @@ export function SteepenerWatch({ snapshot, copy }: Props) {
           <strong>Trade it: a steepener.</strong> Buy the 2Y and sell the 30Y, sized so 1bp moves the same on both legs.
         </p>
       ) : null}
-      <ShareSlot />
+      <ShareSlot>{share}</ShareSlot>
     </section>
   )
 }

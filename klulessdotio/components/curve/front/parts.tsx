@@ -20,9 +20,13 @@ export function CardHead({ eyebrow, title, sub, tone = "front", children }: Head
   )
 }
 
-/** Where task 12 puts the share menu, bottom right like the signal strip's. */
-export function ShareSlot() {
-  return <div className="curve-card-share" data-slot="share" />
+/** The share menu's place, bottom right like the signal strip's. */
+export function ShareSlot({ children }: { children?: ReactNode }) {
+  return (
+    <div className="curve-card-share" data-slot="share">
+      {children}
+    </div>
+  )
 }
 
 type AxisProps = { ticks: readonly Tick[]; left: number; right: number; labelX: number; zero?: number }

@@ -1,0 +1,194 @@
+"use client"
+
+import { motion, useReducedMotion } from "framer-motion"
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
+import { canWriteText, copyImage, copyText, type ShareToast } from "@/lib/curve/shareActions"
+import { GROW } from "@/lib/motion"
+import type { ShareId } from "@/lib/curve/share"
+import { useDismiss } from "./useDismiss"
+import { useReturnFocus } from "./useReturnFocus"
+
+/** Builds a card's share menu; the page passes it down so each card only names its id. */
+export type ShareFor = (id: ShareId) => ReactNode
+
+type Props = {
+  /** The card's PNG on this site. */
+  image: string
+  /** The PNG's download name. */
+  file: string
+  /** The page link that reopens this card. */
+  link: string
+}
+
+const TOAST_MS = 2000
+const ITEM = '[role="menuitem"]'
+
+function Icon({ children }: { children: ReactNode }) {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  )
+}
+
+const ShareIcon = () => (
+  <Icon>
+    <path d="M12 3v12" />
+    <path d="M7 8l5-5 5 5" />
+    <path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+  </Icon>
+)
+
+/** A toast that clears itself about two seconds after it is set. */
+function useToast() {
+  const [toast, setToast] = useState<ShareToast | "">("")
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(""), TOAST_MS)
+    return () => clearTimeout(timer)
+  }, [toast])
+  return { toast, show: setToast }
+}
+
+/** Arrow keys, Home and End move between the items; Tab leaves and closes. */
+function onMenuKey(e: KeyboardEvent<HTMLDivElement>, close: () => void) {
+  const items = [...e.currentTarget.querySelectorAll<HTMLElement>(ITEM)]
+  const n = items.length
+  const i = items.findIndex((el) => el === document.activeElement)
+  const moves: Record<string, number> = { ArrowDown: (i + 1) % n, ArrowUp: (i - 1 + n) % n, Home: 0, End: n - 1 }
+  if (e.key === "Tab") return close()
+  if (!(e.key in moves) || n === 0) return
+  e.preventDefault()
+  items[moves[e.key]].focus()
+}
+
+type ItemProps = { id: string; icon: ReactNode; label: string; hint: string }
+
+/** An item's icon, name and hint. The name labels the item and the hint describes it, so they are read apart. */
+function ItemText({ id, icon, label, hint }: ItemProps) {
+  return (
+    <>
+      {icon}
+      <span className="curve-share-text">
+        <span id={`${id}-label`} className="curve-share-label">
+          {label}
+        </span>
+        <span id={`${id}-hint`} className="curve-share-hint">
+          {hint}
+        </span>
+      </span>
+    </>
+  )
+}
+
+const named = (id: string) => ({ role: "menuitem", className: "curve-share-item", "aria-labelledby": `${id}-label`, "aria-describedby": `${id}-hint` }) as const
+
+type MenuProps = { id: string; labelledBy: string; image: string; file: string; onImage: () => void; onDownload: () => void; onLink: () => void; onClose: () => void }
+
+/** The three share actions. Focus moves to the first on open. */
+function Menu({ id, labelledBy, image, file, onImage, onDownload, onLink, onClose }: MenuProps) {
+  const reduced = useReducedMotion()
+  const box = useRef<HTMLDivElement>(null)
+  const base = useId()
+  const [copyId, downloadId, linkId] = [`${base}copy`, `${base}download`, `${base}link`]
+  useEffect(() => box.current?.querySelector<HTMLElement>(ITEM)?.focus(), [])
+  return (
+    <motion.div
+      ref={box}
+      id={id}
+      role="menu"
+      aria-labelledby={labelledBy}
+      className="curve-pop curve-share-menu"
+      initial={reduced ? false : { opacity: 0, y: 6, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={GROW}
+      onKeyDown={(e) => onMenuKey(e, onClose)}
+    >
+      <button type="button" {...named(copyId)} onClick={onImage}>
+        <ItemText id={copyId} icon={<Icon><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></Icon>} label="Copy as image" hint="PNG, ready to paste" />
+      </button>
+      <a {...named(downloadId)} href={image} download={file} onClick={onDownload}>
+        <ItemText id={downloadId} icon={<Icon><path d="M12 4v12" /><path d="M7 11l5 5 5-5" /><path d="M5 20h14" /></Icon>} label="Download PNG" hint="1200 × 675, with date and source" />
+      </a>
+      <button type="button" {...named(linkId)} onClick={onLink}>
+        <ItemText id={linkId} icon={<Icon><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></Icon>} label="Copy link" hint="Opens this card on this date" />
+      </button>
+    </motion.div>
+  )
+}
+
+/** Shown where the browser can't write to the clipboard: the link, selected, to copy by hand. */
+function ManualLink({ link }: { link: string }) {
+  const field = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    field.current?.focus()
+    field.current?.select()
+  }, [])
+  return (
+    <div className="curve-pop curve-share-manual">
+      <input ref={field} type="text" readOnly value={link} aria-label="Link to this card" className="curve-num" onFocus={(e) => e.currentTarget.select()} />
+    </div>
+  )
+}
+
+/** The menu's state and actions. Each action closes the menu and reports through the toast. */
+function useShareMenu({ image, file, link }: Props) {
+  const [open, setOpen] = useState(false)
+  const [manual, setManual] = useState(false)
+  const { toast, show } = useToast()
+  const close = useCallback(() => {
+    setOpen(false)
+    setManual(false)
+  }, [])
+  const ref = useDismiss<HTMLDivElement>(open || manual, close)
+  const trigger = useRef<HTMLButtonElement>(null)
+  useReturnFocus(open, trigger)
+  useReturnFocus(manual, trigger)
+  const onImage = () => {
+    setOpen(false)
+    void copyImage(image, file).then(show)
+  }
+  const onDownload = () => {
+    setOpen(false)
+    show("Downloaded")
+  }
+  const onLink = () => {
+    setOpen(false)
+    if (!canWriteText()) return setManual(true)
+    void copyText(link).then((ok) => (ok ? show("Link copied") : setManual(true)))
+  }
+  const toggle = () => {
+    setManual(false)
+    setOpen(!open)
+  }
+  return { open, manual, toast, ref, trigger, close, toggle, onImage, onDownload, onLink }
+}
+
+/** The share button and its menu: copy the card as a PNG, download it, or copy a link that reopens it. */
+export function ShareCard({ image, file, link }: Props) {
+  const { open, manual, toast, ref, trigger, close, toggle, onImage, onDownload, onLink } = useShareMenu({ image, file, link })
+  const menuId = useId()
+  const triggerId = useId()
+  return (
+    <div className="curve-share" ref={ref}>
+      <button
+        ref={trigger}
+        id={triggerId}
+        type="button"
+        className="curve-share-button"
+        aria-label="Share"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        onClick={toggle}
+      >
+        <ShareIcon />
+      </button>
+      {open ? <Menu id={menuId} labelledBy={triggerId} image={image} file={file} onImage={onImage} onDownload={onDownload} onLink={onLink} onClose={close} /> : null}
+      {manual ? <ManualLink link={link} /> : null}
+      <p role="status" aria-live="polite" className="curve-share-toast">
+        {toast}
+      </p>
+    </div>
+  )
+}

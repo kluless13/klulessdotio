@@ -1,10 +1,11 @@
+import type { ReactNode } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
 import { MOVE_TILES, SPREAD_ROWS, signed } from "@/lib/curve/moveView"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { CardHead, ShareSlot } from "./front/parts"
 import { MoveBars } from "./MoveBars"
 
-type Props = { snapshot: CurveSnapshot; copy: CurveCopy }
+type Props = { snapshot: CurveSnapshot; copy: CurveCopy; share?: ReactNode }
 
 const finite = (n: number) => Number.isFinite(n)
 
@@ -47,10 +48,10 @@ function Tiles({ current }: { current: string }) {
 }
 
 /** Per-tenor change bars, the four spreads and the six move types with the current one lit. A shareable signal. */
-export function CurveMove({ snapshot, copy }: Props) {
+export function CurveMove({ snapshot, copy, share }: Props) {
   const { move } = snapshot
   return (
-    <section className="curve-card curve-front-card" aria-label="Curve move">
+    <section id="move" className="curve-card curve-front-card" aria-label="Curve move">
       <CardHead tone="front" eyebrow="Curve · signal" title={copy.moveTitle ?? "Curve move"} sub={copy.moveRead} />
       <div className="curve-move-body">
         <div className="curve-move-chart-wrap">
@@ -59,7 +60,7 @@ export function CurveMove({ snapshot, copy }: Props) {
         <Spreads spreads={move.spreads} />
       </div>
       <Tiles current={move.class} />
-      <ShareSlot />
+      <ShareSlot>{share}</ShareSlot>
     </section>
   )
 }

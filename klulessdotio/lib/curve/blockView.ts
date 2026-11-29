@@ -1,8 +1,10 @@
 import { blocks, blockName, forward, pchipSpot, percentileRank, spotLinear, type Block } from "./math"
+import { DEFAULT_BLOCK } from "./query"
 import { sameYears, tenorLabel } from "./tenor"
 import type { Curve } from "./types"
 
 const LAST = 30
+const DEFAULT_YEAR = 5
 const whole = (x: number) => Number.isInteger(Math.round(x * 1e6) / 1e6)
 const years = (x: number) => String(Number(x.toFixed(2)))
 const months = (x: number) => String(Math.round(x * 12))
@@ -59,4 +61,14 @@ export function anyForward(curve: Curve, start: number, length: number): { name:
   const end = Math.min(start + length, LAST)
   const rate = forward(spotLinear(curve, start) * 100, start, spotLinear(curve, end) * 100, end)
   return { name: blockName(start, end), rate }
+}
+
+/** The selected block, else 5Y5Y, else whichever block spans year 5, else the first. */
+export function resolveBlock(list: readonly Block[], selected: string | null | undefined): Block | undefined {
+  return (
+    list.find((b) => b.name === selected) ??
+    list.find((b) => b.name === DEFAULT_BLOCK) ??
+    list.find((b) => b.from <= DEFAULT_YEAR && DEFAULT_YEAR < b.to) ??
+    list[0]
+  )
 }

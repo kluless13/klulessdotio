@@ -3,8 +3,9 @@ import { SITE_DESCRIPTION } from "@/lib/content"
 import { LIBRARY_UPDATED } from "@/content/library"
 import { allItems } from "@/lib/library/catalogue"
 import type { Post } from "@/lib/writing/types"
+import { SITE_URL } from "@/lib/site"
 
-export const SITE_URL = "https://1tx.dev"
+export { SITE_URL }
 
 export const AI_CRAWLERS = [
   "GPTBot",

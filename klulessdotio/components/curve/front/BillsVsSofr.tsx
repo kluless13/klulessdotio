@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
 import { ordinal } from "@/lib/curve/copy/format"
 import { signedInt } from "@/lib/curve/front/expect"
@@ -6,7 +7,7 @@ import type { BillTenor, Bills, CurveSnapshot } from "@/lib/curve/types"
 import { CardHead, ShareSlot } from "./parts"
 import { SpreadChart } from "./SpreadChart"
 
-type Props = { snapshot: CurveSnapshot; copy: CurveCopy }
+type Props = { snapshot: CurveSnapshot; copy: CurveCopy; share?: ReactNode }
 
 const NAMES: Record<BillTenor, string> = { "1M": "1-month", "3M": "3-month", "6M": "6-month", "1Y": "1-year" }
 
@@ -53,12 +54,12 @@ function Rates({ bills }: { bills: Bills }) {
 }
 
 /** The bill ladder against SOFR, the 1-month spread over time, and how to read it: a shareable signal. */
-export function BillsVsSofr({ snapshot, copy }: Props) {
+export function BillsVsSofr({ snapshot, copy, share }: Props) {
   const bills = snapshot.bills
   if (!bills) return null
   const lead = bills.ladder.find((r) => r.tenor === "1M")
   return (
-    <section className="curve-card curve-front-card" aria-label="Bills vs SOFR">
+    <section id="bills" className="curve-card curve-front-card" aria-label="Bills vs SOFR">
       <CardHead eyebrow="Front end · funding" title="Bills vs SOFR" sub="Urgent borrowing comes through bills. The spread to SOFR shows it first." />
       <div className="curve-front-body curve-bills-body">
         <div className="curve-bills-ladder">
@@ -81,7 +82,7 @@ export function BillsVsSofr({ snapshot, copy }: Props) {
           </p>
         </div>
       </div>
-      <ShareSlot />
+      <ShareSlot>{share}</ShareSlot>
     </section>
   )
 }

@@ -270,7 +270,7 @@
   line-height: 16px;
   color: var(--curve-faint);
 }
-/* Task 12 puts the share menu here */
+/* The share menu, bottom right */
 .curve .curve-strip-share {
   position: absolute;
   right: 28px;

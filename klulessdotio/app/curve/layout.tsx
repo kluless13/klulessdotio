@@ -14,6 +14,7 @@ import "./front-phone.css"
 import "./belly.css"
 import "./long.css"
 import "./move.css"
+import "./share.css"
 
 /** The curve page's own styles. The top bar and footer share the writing pages' chrome. Numbers use Geist Mono, loaded for this route only. */
 export default function CurveLayout({ children }: { children: ReactNode }) {

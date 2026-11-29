@@ -37,7 +37,7 @@
   border-radius: 3px;
   background: var(--curve-front);
 }
-/* Task 12 puts the share menu here */
+/* The share menu, bottom right */
 .curve .curve-card-share {
   position: absolute;
   right: 28px;

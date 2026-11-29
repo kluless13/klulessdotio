@@ -1,0 +1,66 @@
+/**
+ * The share PNG for one curve card: GET /api/curve/card?id=…&asof=…&vs=… (blocks also reads preset, cut and blk).
+ * Built from the same snapshot as the page, so the numbers match it for the same dates.
+ * Reads only the allowlisted id and the keys parseQuery validates; nothing from the request reaches a file path.
+ */
+import { readFile } from "node:fs/promises"
+import path from "node:path"
+import { ImageResponse } from "next/og"
+import { cardContent } from "@/lib/curve/card/content"
+import { CARD_SIZE, CardImage, MONO, SANS } from "@/lib/curve/card/layout"
+import { loadSnapshot } from "@/lib/curve/load"
+import type { QueryParams } from "@/lib/curve/query"
+import { isShareId } from "@/lib/curve/share"
+
+export const runtime = "nodejs"
+export const dynamic = "force-dynamic"
+
+const CACHE = "public, s-maxage=86400, stale-while-revalidate=86400"
+const KEYS = ["asof", "vs", "preset", "cut", "blk"] as const
+const ASSETS = path.join(process.cwd(), "assets")
+const UNAVAILABLE = "The curve data is not available right now. Try again in a minute."
+
+const notFound = () => new Response(null, { status: 404 })
+const unavailable = () =>
+  new Response(UNAVAILABLE, { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } })
+
+function queryParams(url: URL): QueryParams {
+  return Object.fromEntries(KEYS.flatMap((key) => {
+    const value = url.searchParams.get(key)
+    return value === null ? [] : [[key, value]]
+  }))
+}
+
+async function readAssets() {
+  const [sans, mono, sky] = await Promise.all([
+    readFile(path.join(ASSETS, "fonts/InstrumentSans-Medium.ttf")),
+    readFile(path.join(ASSETS, "fonts/GeistMono-Medium.ttf")),
+    readFile(path.join(ASSETS, "og/sky-day.jpg")),
+  ])
+  return { sans, mono, sky: `data:image/jpeg;base64,${sky.toString("base64")}` }
+}
+
+export async function GET(request: Request): Promise<Response> {
+  const url = new URL(request.url)
+  const id = url.searchParams.get("id")
+  if (!isShareId(id)) return notFound()
+  const loaded = await loadSnapshot(queryParams(url))
+  if ("error" in loaded) return unavailable()
+  const content = cardContent(id, loaded)
+  if (!content) return notFound()
+  try {
+    const { sans, mono, sky } = await readAssets()
+    return new ImageResponse(<CardImage content={content} sky={sky} />, {
+      ...CARD_SIZE,
+      fonts: [
+        { name: SANS, data: sans, weight: 500, style: "normal" },
+        { name: MONO, data: mono, weight: 500, style: "normal" },
+      ],
+      // Lower case so it replaces the default that ImageResponse sets under the same key
+      headers: { "cache-control": CACHE },
+    })
+  } catch (error) {
+    console.error("Curve card image failed:", error)
+    return unavailable()
+  }
+}

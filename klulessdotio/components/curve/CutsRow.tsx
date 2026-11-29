@@ -15,7 +15,7 @@ type Props = {
   onToggleAdd: () => void
   onRemove: (cut: number) => void
   onPreset: (preset: Preset) => void
-  /** Slot for the share menu, bottom right of the card. Task 12 fills it. */
+  /** Slot for the share menu, bottom right of the card. */
   share?: ReactNode
 }
 

@@ -47,7 +47,7 @@ describe("segment switcher", () => {
   it("starts on the segment in the query", () => {
     render(<CurveView {...viewProps({ seg: "long" })} />)
     expect(tab(/^Long end/).getAttribute("aria-pressed")).toBe("true")
-    expect(strip().id).toBe("long")
+    expect(strip().id).toBe("long-signal")
   })
 
   it("puts the meter marker at the percentile", () => {
@@ -70,7 +70,7 @@ describe("segment switcher", () => {
     const replaceState = vi.spyOn(window.history, "replaceState")
     render(<CurveView {...viewProps()} />)
     fireEvent.click(tab(/^Belly/))
-    await waitFor(() => expect(strip().id).toBe("belly"))
+    await waitFor(() => expect(strip().id).toBe("belly-signal"))
     expect(strip().textContent).toContain("The 5Y yields 16bp less than the average of the 2Y and 10Y.")
     expect(tab(/^Belly/).getAttribute("aria-pressed")).toBe("true")
     expect(replaceState).toHaveBeenCalled()
@@ -92,7 +92,7 @@ describe("signal strip", () => {
   it("reads the signal and lists the alert", () => {
     render(<CurveView {...viewProps()} />)
     const s = within(strip())
-    expect(strip().id).toBe("front")
+    expect(strip().id).toBe("front-signal")
     expect(s.getByText(/^The 2Y sits 74bp above the Fed's 3.88% midpoint/)).toBeTruthy()
     expect(s.getByText("1 Sep")).toBeTruthy()
     expect(s.getByText("Became stretched at +77bp, 85th percentile")).toBeTruthy()
