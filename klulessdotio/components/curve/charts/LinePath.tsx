@@ -29,7 +29,14 @@ export function LinePath({ d, points = [], color, dashed = false, draw = true }:
     strokeLinecap: "round" as const,
     ...(dashed ? { strokeDasharray: "6 5" } : {}),
   }
-  if (reduced || !draw) return <path {...shape} />
-  if (dashed) return <motion.path {...shape} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={CURVE_DRAW} />
-  return <motion.path {...shape} initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ pathLength: CURVE_DRAW, opacity: FADE }} />
+  const still = reduced || !draw
+  if (dashed) return <motion.path {...shape} initial={still ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={CURVE_DRAW} />
+  return (
+    <motion.path
+      {...shape}
+      initial={still ? false : { pathLength: 0, opacity: 0 }}
+      animate={{ pathLength: 1, opacity: 1 }}
+      transition={{ pathLength: CURVE_DRAW, opacity: FADE }}
+    />
+  )
 }

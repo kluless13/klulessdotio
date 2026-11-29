@@ -34,14 +34,13 @@ export function Bars({ bars, slot, color, gap = 2, radius = 4 }: Props) {
         .filter((bar) => bar.height > 0)
         .map((bar, i) => {
           const d = barPath({ ...bar, x: bar.x + gap / 2 }, width, radius)
-          if (reduced) return <path key={bar.key} d={d} fill={color} />
           return (
             <motion.path
               key={bar.key}
               d={d}
               fill={color}
               style={{ originY: bar.down ? 0 : 1 }}
-              initial={{ scaleY: 0 }}
+              initial={reduced ? false : { scaleY: 0 }}
               animate={{ scaleY: 1 }}
               transition={{ ...CURVE_DRAW, delay: i * BAR_STAGGER }}
             />

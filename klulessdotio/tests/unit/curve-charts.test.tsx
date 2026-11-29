@@ -230,3 +230,35 @@ describe("Tooltip", () => {
     expect(tip.className).toContain("curve-tooltip")
   })
 })
+
+describe("reduced motion keeps marks visible and hydration-safe", () => {
+  // motion nodes write their resolved state to the DOM; a hidden initial state would show here
+  it("renders motion nodes in their final state", () => {
+    const { container } = render(
+      <svg>
+        <LinePath d="M0,0L9,9" color="#000" />
+        <LinePath d="M0,0L9,9" color="#000" dashed />
+        <Band upper={[[0, 0], [5, 0]]} lower={[[0, 4], [5, 4]]} color="#00f" opacity={0.2} />
+        <Marker cx={1} cy={1} color="#0a0" />
+        <Bars bars={[{ key: "a", x: 0, y: 5, height: 5 }]} slot={10} color="#f80" />
+      </svg>,
+    )
+    const solid = container.querySelectorAll("path")[0]
+    expect(solid.getAttribute("pathLength")).toBe("1")
+    expect(solid.getAttribute("style") ?? "").not.toMatch(/opacity:\s*0(;|$)/)
+    const [, dashed, band, bar] = Array.from(container.querySelectorAll("path"))
+    expect(dashed.getAttribute("style") ?? "").not.toMatch(/opacity:\s*0(;|$)/)
+    expect(band.getAttribute("fill-opacity") ?? band.getAttribute("style")).toMatch(/0\.2/)
+    expect(bar.getAttribute("style") ?? "").not.toMatch(/scale/)
+    expect((container.querySelector("circle")!.getAttribute("style") ?? "")).not.toMatch(/opacity:\s*0(;|$)/)
+  })
+
+  it("keys axis ticks by position so repeated labels do not collide", () => {
+    const { container } = render(
+      <svg>
+        <Axis orientation="y" length={10} ticks={[{ pos: 1, label: "4%" }, { pos: 2, label: "4%" }]} />
+      </svg>,
+    )
+    expect(container.querySelectorAll("line")).toHaveLength(2)
+  })
+})
