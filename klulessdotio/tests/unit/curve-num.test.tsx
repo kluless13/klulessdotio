@@ -72,3 +72,21 @@ describe("Num count-up", () => {
     expect(animateSpy).not.toHaveBeenCalled()
   })
 })
+
+describe("formatNum settles float noise before rounding", () => {
+  it("rounds a noisy half up as the half it stands for", async () => {
+    const { formatNum } = await import("@/lib/curve/num")
+    expect(formatNum(68.49999999, "bp")).toBe("+69bp")
+  })
+
+  it("keeps a noisy whole number whole", async () => {
+    const { formatNum } = await import("@/lib/curve/num")
+    expect(formatNum(-16.0000001, "bp")).toBe("−16bp")
+  })
+
+  it("settles to six decimals", async () => {
+    const { settle } = await import("@/lib/curve/num")
+    expect(settle(68.4999999999)).toBe(68.5)
+    expect(settle(-0.1234564)).toBe(-0.123456)
+  })
+})

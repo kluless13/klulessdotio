@@ -1,3 +1,4 @@
+import { settle } from "./num"
 import type { Series, SeriesId, Tenor } from "@/lib/curve/types"
 
 export type { Tenor }
@@ -139,7 +140,7 @@ export function labelHistory(
 }
 
 export function movesLabel(bp: number): string {
-  const n = Math.round(bp / 25)
+  const n = Math.round(settle(bp / 25))
   if (n === 0) return "No change"
   const k = Math.abs(n)
   return `~${k} ${n > 0 ? "hike" : "cut"}${k === 1 ? "" : "s"}`

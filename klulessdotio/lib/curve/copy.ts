@@ -1,3 +1,4 @@
+import { settle } from "./num"
 import type { CurveSnapshot, Signal, Steepener } from "./types"
 import { bp, dayShare, finite, fmtDay, fmtDayMonth, fmtFullDay, lowerFirst, ordinal, plural, rate } from "./copy/format"
 
@@ -33,7 +34,7 @@ const sentence = (text: string | null): string => (text ? ` ${text}.` : "")
 
 // "74bp above" / "16bp below"; "level with" at zero.
 function gap(value: number, above: string, below: string): string {
-  return Math.round(value) === 0 ? "level with" : `${bp(value)} ${value > 0 ? above : below}`
+  return Math.round(settle(value)) === 0 ? "level with" : `${bp(value)} ${value > 0 ? above : below}`
 }
 
 function frontRead(s: CurveSnapshot): string | null {
@@ -47,8 +48,8 @@ function frontRead(s: CurveSnapshot): string | null {
 function bellyRead(s: CurveSnapshot): string | null {
   const sig = s.signals.belly
   if (!finite(sig.value) || !finite(sig.pct)) return null
-  const rel = Math.round(sig.value) === 0 ? "the same as" : `${bp(sig.value)} ${sig.value > 0 ? "more" : "less"} than`
-  return `The 5Y yields ${rel} the average of the 2Y and 10Y. That's the ${ordinal(Math.round(sig.pct))} percentile of ${LOOKBACK}: ${lowerFirst(sig.label)}.`
+  const rel = Math.round(settle(sig.value)) === 0 ? "the same as" : `${bp(sig.value)} ${sig.value > 0 ? "more" : "less"} than`
+  return `The 5Y yields ${rel} the average of the 2Y and 10Y. That's the ${ordinal(Math.round(settle(sig.pct)))} percentile of ${LOOKBACK}: ${lowerFirst(sig.label)}.`
 }
 
 function longRead(s: CurveSnapshot): string | null {
@@ -77,7 +78,7 @@ function meetingChip(s: CurveSnapshot): string | null {
 
 // Net 25bp steps priced over the 2-year horizon, from the 1Y1Y rate vs the Fed midpoint.
 function steps(vsFed: number | null | undefined): number | null {
-  return finite(vsFed) ? Math.round(vsFed / HIKE_STEP_BP) : null
+  return finite(vsFed) ? Math.round(settle(vsFed / HIKE_STEP_BP)) : null
 }
 
 function fedPricing(s: CurveSnapshot): string | null {
@@ -101,7 +102,7 @@ function oneYearAgoRead(s: CurveSnapshot): string | null {
 function moveRead(s: CurveSnapshot): string | null {
   const sp = s.move.spreads["2s10s"]
   if (!finite(sp.now) || !finite(sp.change)) return null
-  if (Math.round(sp.change) === 0) return `The 2s10s spread was unchanged, at ${bp(sp.now)}.`
+  if (Math.round(settle(sp.change)) === 0) return `The 2s10s spread was unchanged, at ${bp(sp.now)}.`
   return `The 2s10s spread ${sp.change > 0 ? "widened" : "narrowed"} ${bp(sp.change)}, to ${bp(sp.now)}.`
 }
 

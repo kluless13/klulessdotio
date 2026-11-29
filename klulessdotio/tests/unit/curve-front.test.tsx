@@ -80,11 +80,11 @@ describe("2Y vs the Fed", () => {
     expect(c.getByText("Fed target range")).toBeTruthy()
   })
 
-  it("shows the Fed pricing beside the chart", () => {
+  it("shows the Fed pricing beside the chart, with float noise settled before rounding", () => {
     render(<CurveView {...viewProps()} />)
     const c = within(card("2Y vs the Fed"))
     expect(c.getByText("About 3 more 25bp hikes over the next 2 years.")).toBeTruthy()
-    expect(c.getByText("+68bp")).toBeTruthy()
+    expect(c.getByText("+69bp")).toBeTruthy()
     expect(c.getByText("+79bp")).toBeTruthy()
   })
 

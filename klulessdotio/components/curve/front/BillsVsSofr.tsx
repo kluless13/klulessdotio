@@ -1,7 +1,7 @@
 import type { CurveCopy } from "@/lib/curve/copy"
 import { ordinal } from "@/lib/curve/copy/format"
 import { signedInt } from "@/lib/curve/front/expect"
-import { formatNum } from "@/lib/curve/num"
+import { formatNum, settle } from "@/lib/curve/num"
 import type { BillTenor, Bills, CurveSnapshot } from "@/lib/curve/types"
 import { CardHead, ShareSlot } from "./parts"
 import { SpreadChart } from "./SpreadChart"
@@ -25,7 +25,7 @@ function Ladder({ ladder }: { ladder: Bills["ladder"] }) {
           <tr key={r.tenor} className={i === 0 ? "is-lead" : undefined}>
             <td>{NAMES[r.tenor]}</td>
             <td className="curve-num">{signedInt(r.spread)}</td>
-            <td className="curve-num">{ordinal(Math.round(r.pct))}</td>
+            <td className="curve-num">{ordinal(Math.round(settle(r.pct)))}</td>
           </tr>
         ))}
       </tbody>

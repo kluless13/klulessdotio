@@ -1,4 +1,5 @@
 import { fmtDay, plural } from "../copy/format"
+import { settle } from "../num"
 import type { CurveSnapshot, Point, StirRow } from "../types"
 import { lowPoint, movesIn, sliceWindow, type DayRange } from "./window"
 
@@ -48,7 +49,7 @@ export function oilShock(s: CurveSnapshot): OilShock | null {
   const mid = fedMidOn(s, low[0])
   const moves = peak ? movesIn(s.moves, { from: low[0], to: peak[0] }) : []
   if (!peak || mid === null || moves.length === 0) return null
-  const riseBp = Math.round((peak[1] - low[1]) * 100)
+  const riseBp = Math.round(settle((peak[1] - low[1]) * 100))
   const dollars = Math.round((riseBp * DV01_PER_10M) / 1000)
   const entryBp = (low[1] - mid) * 100
   return {
@@ -62,7 +63,7 @@ export function oilShock(s: CurveSnapshot): OilShock | null {
 
 /** Today's pricing as a trade, and whether it is the other side of the walkthrough's entry. */
 export function todaySide(vsFed: number, entryVsFed: number): { title: string; text: string } {
-  const n = Math.round(vsFed / STEP_BP)
+  const n = Math.round(settle(vsFed / STEP_BP))
   if (n === 0) return { title: "Today", text: "No change is priced. A view either way is the trade." }
   const k = Math.abs(n)
   const what = `${k} ${plural(k, n > 0 ? "hike" : "cut")} ${k === 1 ? "is" : "are"} priced`
