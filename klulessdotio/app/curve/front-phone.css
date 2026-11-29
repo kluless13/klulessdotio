@@ -1,0 +1,52 @@
+/* Front end cards at phone and tablet widths: bodies stack and charts scroll sideways. Loaded after the other front sheets. */
+
+@media (max-width: 960px) {
+  .curve .curve-front-card {
+    padding: 24px 20px 72px;
+  }
+  .curve .curve-front-head {
+    flex-direction: column;
+  }
+  .curve .curve-front-body {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .curve .curve-front-chart,
+  .curve .curve-bills-ladder,
+  .curve .curve-bills-chart,
+  .curve .curve-stir {
+    flex: none;
+    width: 100%;
+  }
+  /* Charts keep a readable size and scroll sideways, like the blocks chart */
+  .curve .curve-front-chart > .curve-chart-svg,
+  .curve .curve-stir-plot {
+    min-width: 560px;
+  }
+  .curve .curve-front-chart {
+    overflow-x: auto;
+  }
+  .curve .curve-expect-side,
+  .curve .curve-pricing,
+  .curve .curve-bills-read,
+  .curve .curve-walk {
+    flex: none;
+    width: 100%;
+    padding-top: 0;
+  }
+  .curve .curve-bills-read {
+    padding-bottom: 0;
+  }
+  .curve .curve-range {
+    max-width: 100%;
+  }
+  .curve .curve-range-pop {
+    right: auto;
+    left: 0;
+    width: min(340px, calc(100vw - 72px));
+  }
+  .curve .curve-card-share {
+    right: 20px;
+    bottom: 20px;
+  }
+}

@@ -1,0 +1,184 @@
+/* Front end section cards, matched to the Paper board "v2 / front end open". Colours come from the curve tokens, so day and night both hold AA. */
+
+.curve .curve-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Card shell and head */
+.curve .curve-front-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 32px 32px 28px 36px;
+}
+.curve .curve-front-head > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.curve .curve-front-head > div:first-child p {
+  margin-top: 0;
+}
+/* The card head styles every p in it; the eyebrow and the popover's lines outrank that */
+.curve .curve-front-head p.curve-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-eyebrow .curve-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--curve-front);
+}
+/* Task 12 puts the share menu here */
+.curve .curve-card-share {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+}
+.curve .curve-front-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+}
+.curve .curve-front-chart {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 760px;
+}
+.curve .curve-front-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-front-foot {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--curve-soft);
+}
+.curve .curve-front-empty {
+  padding: 40px 0;
+  font-size: 15px;
+  color: var(--curve-soft);
+}
+
+/* Chart marks */
+.curve .curve-zero {
+  stroke: color-mix(in srgb, var(--curve-ink) 35%, transparent);
+  stroke-width: 1;
+}
+.curve .curve-chart-label {
+  fill: var(--curve-soft);
+  font-size: 12px;
+}
+.curve .curve-step-label {
+  fill: var(--curve-ink);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.curve .curve-mark-line {
+  stroke: var(--curve-then);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+.curve .curve-mark-text {
+  fill: var(--curve-ink);
+  font-size: 12px;
+}
+.curve .curve-fed-band {
+  fill: color-mix(in srgb, var(--curve-ink) 8%, transparent);
+}
+.curve .curve-fed-mid {
+  stroke: var(--curve-then);
+  stroke-width: 1;
+}
+
+/* Tables: expectations and the bill ladder */
+.curve .curve-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 18px;
+}
+.curve .curve-table th {
+  padding: 0 0 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--curve-ink) 15%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--curve-soft);
+  text-align: right;
+}
+.curve .curve-table td {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--curve-line);
+  text-align: right;
+}
+.curve .curve-table :is(th, td):first-child {
+  text-align: left;
+}
+.curve .curve-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* What the market expects */
+.curve .curve-expect-side {
+  display: flex;
+  flex: 0 1 434px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 280px;
+  padding-top: 20px;
+}
+.curve .curve-expect-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.curve .curve-expect-headline {
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 44px;
+}
+.curve .curve-expect-sub {
+  font-size: 15px;
+  line-height: 22px;
+}
+.curve .curve-chip-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--curve-front) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--curve-front) 35%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.curve .curve-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--curve-front);
+}
+.curve .curve-expect-table td:first-child {
+  color: var(--curve-soft);
+}
+.curve .curve-expect-table tr.is-now td {
+  font-weight: 600;
+  color: var(--curve-ink);
+}

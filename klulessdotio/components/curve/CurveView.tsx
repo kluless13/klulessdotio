@@ -3,10 +3,11 @@
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
-import { toQuery, type CurveQuery } from "@/lib/curve/query"
+import { toQuery, type CurveQuery, type Fe } from "@/lib/curve/query"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { AnyForward } from "./AnyForward"
 import { BlocksCard } from "./BlocksCard"
+import { FrontEnd } from "./front/FrontEnd"
 import { Header } from "./Header"
 import { Section } from "./Section"
 import { SegmentSwitcher } from "./SegmentSwitcher"
@@ -25,7 +26,7 @@ export function curveHref(state: CurveQuery, latest: string): string {
 
 /**
  * The client root. Dates go through the router so the server rebuilds the snapshot;
- * cuts and preset stay on the client and only rewrite the URL, like CategoryFilter.
+ * cuts, preset, segment and the 2Y chart range stay on the client and only rewrite the URL, like CategoryFilter.
  */
 export function CurveView({ snapshot, copy, query }: Props) {
   const router = useRouter()
@@ -34,7 +35,7 @@ export function CurveView({ snapshot, copy, query }: Props) {
 
   const navigate = (next: Partial<Pick<CurveQuery, "asof" | "vs">>) =>
     router.push(curveHref({ ...state, ...next }, snapshot.latest), { scroll: false })
-  const replace = (next: Partial<Pick<CurveQuery, "preset" | "cuts" | "seg">>) => {
+  const replace = (next: Partial<Pick<CurveQuery, "preset" | "cuts" | "seg" | "fe">>) => {
     const updated = { ...state, ...next }
     setState(updated)
     window.history.replaceState(window.history.state, "", `${curveHref(updated, snapshot.latest)}${window.location.hash}`)
@@ -51,6 +52,7 @@ export function CurveView({ snapshot, copy, query }: Props) {
         <SegmentSwitcher snapshot={snapshot} seg={state.seg} onSelect={(seg) => replace({ seg })} />
         <Section id={state.seg}>
           <SignalStrip info={info} signal={signalFor(snapshot, state.seg)} read={readFor(copy, state.seg)} asof={snapshot.asof} />
+          {state.seg === "front" ? <FrontEnd snapshot={snapshot} copy={copy} fe={state.fe} onFe={(fe: Fe) => replace({ fe })} /> : null}
         </Section>
       </div>
     </main>

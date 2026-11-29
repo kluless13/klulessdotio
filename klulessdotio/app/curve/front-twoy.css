@@ -1,0 +1,193 @@
+/* 2Y vs the Fed card, matched to the Paper board "v2 / front end open" */
+
+/* 2Y vs the Fed: range chips and the custom range popover */
+.curve .curve-range {
+  position: relative;
+  flex-shrink: 0;
+}
+.curve .curve-range-pop p {
+  margin-top: 0;
+}
+.curve .curve-range-pop {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 340px;
+  padding: 18px;
+  border-radius: 16px;
+}
+.curve .curve-range-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.curve .curve-range-pop .curve-range-head p {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.curve .curve-range-head span,
+.curve .curve-range-field span,
+.curve .curve-range-pop .curve-range-pills p,
+.curve .curve-range-pop p.curve-range-note {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--curve-soft);
+}
+.curve .curve-range-fields {
+  display: flex;
+  gap: 10px;
+}
+.curve .curve-range-field {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.curve .curve-range-field input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--curve-surface);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--curve-ink) 12%, transparent);
+  color: var(--curve-ink);
+  font-size: 13px;
+  line-height: 16px;
+  color-scheme: light dark;
+}
+.curve .curve-range-field input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1.5px var(--curve-front);
+}
+.curve .curve-range-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.curve .curve-range-pills div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.curve .curve-range-pill {
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: var(--curve-well);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--curve-ink);
+}
+.curve .curve-range-pill[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--curve-front) 14%, transparent);
+}
+.curve .curve-range-pop p.curve-range-error {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--curve-ink);
+}
+.curve .curve-range-show {
+  padding: 10px 15px;
+  border-radius: 10px;
+  background: var(--curve-primary);
+  color: var(--curve-primary-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+/* 2Y vs the Fed: pricing panel and the jump row */
+.curve .curve-pricing {
+  flex: 0 1 438px;
+  gap: 18px;
+  min-width: 280px;
+}
+.curve .curve-pricing-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.curve .curve-pricing-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-pricing-value {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-pricing-value .curve-num {
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 44px;
+  color: var(--curve-ink);
+}
+.curve .curve-pricing-read {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--curve-soft);
+}
+.curve .curve-pricing-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--curve-line);
+  font-size: 14px;
+  line-height: 18px;
+}
+.curve .curve-pricing-rows div:last-child {
+  border-bottom: 0;
+}
+.curve .curve-pricing-rows dt {
+  color: var(--curve-soft);
+}
+.curve .curve-pricing-rows dd {
+  display: flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+.curve .curve-pricing-vs {
+  color: var(--curve-soft);
+}
+.curve .curve-front-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--curve-line);
+}
+.curve .curve-front-jump p {
+  padding-right: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.curve .curve-jump-pill {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--curve-chip) 60%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+.curve .curve-jump-pill[aria-pressed="true"] {
+  background: var(--curve-thumb);
+  box-shadow: var(--curve-ring);
+  color: var(--curve-ink);
+}
