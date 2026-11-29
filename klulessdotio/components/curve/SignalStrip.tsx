@@ -2,24 +2,19 @@ import type { ReactNode } from "react"
 import { fmtDay, ordinal } from "@/lib/curve/copy/format"
 import { alertText, ruleLine, type SegmentInfo } from "@/lib/curve/segments"
 import type { Signal } from "@/lib/curve/types"
+import { AlertList } from "./AlertList"
 import { Num } from "./Num"
 import { StretchMeter } from "./StretchMeter"
 
 type Props = { info: SegmentInfo; signal: Signal | null; read: string | null; asof: string; share?: ReactNode }
 
 function Alerts({ info, signal, asof }: { info: SegmentInfo; signal: Signal; asof: string }) {
-  if (signal.changes.length === 0) return null
-  return (
-    <ul className="curve-alerts">
-      {[...signal.changes].reverse().map((c) => (
-        <li key={c.day} className="curve-alert">
-          <span className="curve-alert-dot" aria-hidden="true" />
-          <span className="curve-alert-day">{fmtDay(c.day, asof)}</span>
-          <span>{alertText(c.to, c.value, c.pct, info.format)}</span>
-        </li>
-      ))}
-    </ul>
-  )
+  const rows = [...signal.changes].reverse().map((c) => ({
+    day: c.day,
+    when: fmtDay(c.day, asof),
+    text: alertText(c.to, c.value, c.pct, info.format),
+  }))
+  return <AlertList rows={rows} />
 }
 
 /** The signal that heads a segment's section: the number, a read, where it sits, and what changed since the compare date. */
