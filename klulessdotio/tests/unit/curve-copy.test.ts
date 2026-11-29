@@ -68,6 +68,25 @@ describe("copy", () => {
     expect(copy(at(-12.5)).meetingChip).toBe("Cut priced for 9 Dec")
     expect(copy(at(12.4)).meetingChip).toBe("Hold priced for 9 Dec")
   })
+  it("words low percentiles from the other side", () => {
+    const sig = (value: number, pct: number) => ({ ...snap.signals.front!, value, pct })
+    const lowFront = copy({ ...snap, signals: { ...snap.signals, front: sig(-10, 10) } })
+    expect(lowFront.frontRead).toContain("10bp below the Fed's 3.88% midpoint, lower than 90% of days in the last 10 years.")
+    const low = copy({ ...snap, signals: { ...snap.signals, long: sig(0.2, 20), bills: sig(5, 20) } })
+    expect(low.longRead).toContain("lower than 80% of days")
+    expect(low.billsRead).toContain("lower than 80% of days")
+  })
+  it("shows the chip date without a year across a year end", () => {
+    const jan: CurveSnapshot = {
+      ...snap,
+      nextMeeting: "2027-01-28",
+      expectations: {
+        ...snap.expectations!,
+        path: snap.expectations!.path.map((p) => (p.key === "m1to3" ? { ...p, vsFed: 30 } : p)),
+      },
+    }
+    expect(copy(jan).meetingChip).toBe("Hike priced for 28 Jan")
+  })
   it("states the expectations", () => {
     expect(c.expectHeadline).toBe("~3 hikes")
     expect(c.expectSub).toBe("priced within a year")

@@ -1,5 +1,5 @@
 import type { CurveSnapshot, Signal, Steepener } from "./types"
-import { bp, finite, fmtDay, fmtFullDay, lowerFirst, ordinal, plural, rate } from "./copy/format"
+import { bp, dayShare, finite, fmtDay, fmtDayMonth, fmtFullDay, lowerFirst, ordinal, plural, rate } from "./copy/format"
 
 export type CurveCopy = {
   frontRead: string | null
@@ -40,7 +40,7 @@ function frontRead(s: CurveSnapshot): string | null {
   const sig = s.signals.front
   if (!sig || !s.fed || !finite(sig.value) || !finite(sig.pct)) return null
   const where = gap(sig.value, "above", "below")
-  const head = `The 2Y sits ${where} the Fed's ${rate(s.fed.mid)} midpoint, ${sig.value >= 0 ? "higher" : "lower"} than ${Math.round(sig.pct)}% of days in ${LOOKBACK}.`
+  const head = `The 2Y sits ${where} the Fed's ${rate(s.fed.mid)} midpoint, ${dayShare(sig.pct)} in ${LOOKBACK}.`
   return head + sentence(sinceText(sig, s.asof))
 }
 
@@ -54,7 +54,7 @@ function bellyRead(s: CurveSnapshot): string | null {
 function longRead(s: CurveSnapshot): string | null {
   const sig = s.signals.long
   if (!sig || !finite(sig.value) || !finite(sig.pct)) return null
-  const head = `The 10Y term premium is ${rate(sig.value)}, ${sig.pct >= 50 ? "higher" : "lower"} than ${Math.round(sig.pct)}% of days in ${LOOKBACK}.`
+  const head = `The 10Y term premium is ${rate(sig.value)}, ${dayShare(sig.pct)} in ${LOOKBACK}.`
   return head + sentence(sinceText(sig, s.asof))
 }
 
@@ -62,7 +62,7 @@ function billsRead(s: CurveSnapshot): string | null {
   const sig = s.signals.bills
   if (!sig || !finite(sig.value) || !finite(sig.pct)) return null
   const where = gap(sig.value, "above", "below")
-  const head = `The 1M bill yields ${where} SOFR, ${sig.pct >= 50 ? "higher" : "lower"} than ${Math.round(sig.pct)}% of days in ${LOOKBACK}.`
+  const head = `The 1M bill yields ${where} SOFR, ${dayShare(sig.pct)} in ${LOOKBACK}.`
   return head + sentence(sinceText(sig, s.asof))
 }
 
@@ -72,7 +72,7 @@ function meetingChip(s: CurveSnapshot): string | null {
   const slice = s.expectations?.path.find((p) => p.key === "m1to3")
   if (!s.nextMeeting || !slice || !finite(slice.vsFed)) return null
   const word = slice.vsFed >= CHIP_THRESHOLD_BP ? "Hike" : slice.vsFed <= -CHIP_THRESHOLD_BP ? "Cut" : "Hold"
-  return `${word} priced for ${fmtDay(s.nextMeeting, s.asof)}`
+  return `${word} priced for ${fmtDayMonth(s.nextMeeting)}`
 }
 
 // Net 25bp steps priced over the 2-year horizon, from the 1Y1Y rate vs the Fed midpoint.

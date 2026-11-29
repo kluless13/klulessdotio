@@ -16,6 +16,16 @@ export function fmtDay(day: string, asof: string): string {
   return day.slice(0, 4) === asof.slice(0, 4) ? base : `${base} ${day.slice(0, 4)}`
 }
 
+// "9 Dec": day and month only, whatever the year.
+export function fmtDayMonth(day: string): string {
+  return `${Number(day.slice(8, 10))} ${MONTHS[Number(day.slice(5, 7)) - 1]}`
+}
+
+// "higher than 84% of days" / "lower than 90% of days"; pct is the share of days the value sits above.
+export function dayShare(pct: number): string {
+  return pct >= 50 ? `higher than ${Math.round(pct)}% of days` : `lower than ${Math.round(100 - pct)}% of days`
+}
+
 // Always with the year: used where the date stands alone as a caption.
 export function fmtFullDay(day: string): string {
   return `${Number(day.slice(8, 10))} ${MONTHS[Number(day.slice(5, 7)) - 1]} ${day.slice(0, 4)}`
