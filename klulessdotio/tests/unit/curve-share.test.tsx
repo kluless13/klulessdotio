@@ -16,7 +16,12 @@ beforeAll(() => {
   vi.stubGlobal("matchMedia", () => query)
 })
 afterAll(() => vi.unstubAllGlobals())
-beforeEach(() => window.history.replaceState(null, "", "/curve"))
+const BLOB_URL = "blob:http://localhost/card"
+beforeEach(() => {
+  window.history.replaceState(null, "", "/curve")
+  Object.defineProperty(URL, "createObjectURL", { value: vi.fn(() => BLOB_URL), configurable: true })
+  Object.defineProperty(URL, "revokeObjectURL", { value: vi.fn(), configurable: true })
+})
 afterEach(() => {
   cleanup()
   push.mockReset()
@@ -33,6 +38,7 @@ class FakeClipboardItem {
   constructor(readonly items: Record<string, Promise<Blob>>) {}
 }
 
+const missingResponse = () => new Response(null, { status: 404 })
 const pngResponse = () => new Response(new Uint8Array([137, 80, 78, 71]), { status: 200, headers: { "Content-Type": "image/png" } })
 
 const card = (anchor: string) => document.getElementById(anchor) as HTMLElement
@@ -109,15 +115,41 @@ describe("share images", () => {
 
   it("downloads instead, with no error, when ClipboardItem is missing", async () => {
     setClipboard({ write: vi.fn() })
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(pngResponse())
+    const saved: { href: string | null; download: string | null }[] = []
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
-      expect(this.getAttribute("download")).toBe(`curve-long-${LATEST}.png`)
-      expect(this.getAttribute("href")).toBe(IMAGE_LONG)
+      saved.push({ href: this.getAttribute("href"), download: this.getAttribute("download") })
     })
     render(<CurveView {...viewProps({ seg: "long" })} />)
     fireEvent.click(item(openMenu("long-signal"), /^Copy as image/))
     await waitFor(() => expect(click).toHaveBeenCalledTimes(1))
+    expect(fetchSpy).toHaveBeenCalledWith(IMAGE_LONG)
+    expect(saved).toEqual([{ href: BLOB_URL, download: `curve-long-${LATEST}.png` }])
     expect(screen.queryByRole("alert")).toBeNull()
     expect(await within(card("long-signal")).findByRole("status")).toHaveProperty("textContent", "Downloaded")
+  })
+
+  it("saves nothing and says so when the fallback image is not available", async () => {
+    setClipboard({ write: vi.fn() })
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(missingResponse())
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {})
+    render(<CurveView {...viewProps({ seg: "long" })} />)
+    fireEvent.click(item(openMenu("long-signal"), /^Copy as image/))
+    expect(await within(card("long-signal")).findByText("Image not available")).toBeTruthy()
+    expect(click).not.toHaveBeenCalled()
+    expect(URL.createObjectURL).not.toHaveBeenCalled()
+  })
+
+  it("says the image is not available when the write fails because the PNG did", async () => {
+    setClipboard({ write: vi.fn().mockRejectedValue(new Error("denied")) })
+    vi.stubGlobal("ClipboardItem", FakeClipboardItem)
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(missingResponse())
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {})
+    render(<CurveView {...viewProps()} />)
+    fireEvent.click(item(openMenu("move"), /^Copy as image/))
+    expect(await within(card("move")).findByText("Image not available")).toBeTruthy()
+    expect(click).not.toHaveBeenCalled()
+    vi.stubGlobal("ClipboardItem", undefined)
   })
 
   it("downloads instead when the clipboard write rejects", async () => {
@@ -139,6 +171,36 @@ describe("share images", () => {
     expect(download.tagName).toBe("A")
     expect(download.getAttribute("download")).toBe(`curve-expect-${LATEST}.png`)
     expect(download.getAttribute("href")).toBe(`/api/curve/card?id=expect&asof=${LATEST}`)
+  })
+
+  it("downloads through the checked response and closes the menu only after the click", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(pngResponse())
+    const saved: (string | null)[] = []
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
+      saved.push(this.getAttribute("href"))
+    })
+    render(<CurveView {...viewProps()} />)
+    const download = item(openMenu("expect"), /^Download PNG/)
+    const notPrevented = fireEvent.click(download)
+    expect(notPrevented).toBe(false)
+    expect(download.isConnected).toBe(true)
+    expect(within(card("expect")).getByRole("menu")).toBeTruthy()
+    await act(async () => {})
+    act(() => vi.advanceTimersByTime(0))
+    expect(within(card("expect")).queryByRole("menu")).toBeNull()
+    expect(saved).toEqual([BLOB_URL])
+    expect(within(card("expect")).getByRole("status").textContent).toBe("Downloaded")
+  })
+
+  it("saves nothing from Download PNG when the image is not available", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(missingResponse())
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {})
+    render(<CurveView {...viewProps()} />)
+    fireEvent.click(item(openMenu("bills"), /^Download PNG/))
+    expect(await within(card("bills")).findByText("Image not available")).toBeTruthy()
+    expect(click).not.toHaveBeenCalled()
+    expect(URL.createObjectURL).not.toHaveBeenCalled()
   })
 })
 
@@ -197,6 +259,24 @@ describe("share menu", () => {
 
 describe("which cards share", () => {
   const shareCount = () => screen.getAllByRole("button", { name: "Share" }).length
+
+  it("shows no menu on a card whose headline is missing, as the route would 404", () => {
+    const signals = { ...fixtureSnapshot.signals, front: null, bills: null }
+    const snapshot = { ...fixtureSnapshot, signals, expectations: null }
+    render(<CurveView {...viewProps({}, snapshot)} />)
+    expect(within(card("front-signal")).queryByRole("button", { name: "Share" })).toBeNull()
+    expect(document.getElementById("expect")).toBeNull()
+    expect(within(card("bills")).queryByRole("button", { name: "Share" })).toBeNull()
+    expect(shareButton("move")).toBeTruthy()
+    expect(shareCount()).toBe(2)
+  })
+
+  it("shows no menu on the long end strip when its signal is missing", () => {
+    const snapshot = { ...fixtureSnapshot, signals: { ...fixtureSnapshot.signals, long: null } }
+    render(<CurveView {...viewProps({ seg: "long" }, snapshot)} />)
+    expect(within(card("long-signal")).queryByRole("button", { name: "Share" })).toBeNull()
+    expect(shareButton("steepener")).toBeTruthy()
+  })
 
   it("puts a menu on the front end signals and none on the 2Y chart or the STIR walkthrough", () => {
     render(<CurveView {...viewProps()} />)

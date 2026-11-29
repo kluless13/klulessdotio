@@ -1,11 +1,10 @@
 import { finite, fmtFullDay } from "../copy/format"
 import { addDays, monthYear } from "../dates"
-import type { Loaded } from "../load"
 import { formatNum, type NumFormat } from "../num"
 import { readFor, segmentInfo } from "../segments"
 import type { Seg } from "../query"
 import type { Point, Signal } from "../types"
-import type { CardContent, Tone, Visual } from "./types"
+import type { CardContent, CardInput, Tone, Visual } from "./types"
 
 export const SITE_LABEL = "1tx.dev/curve"
 
@@ -37,7 +36,7 @@ function signalCard(sig: Signal | null, card: SignalCard, format: NumFormat, aso
 }
 
 // The 2Y minus the Fed's midpoint over the last year, in bp, joined by day.
-function twoYOverFed({ snapshot }: Loaded): Point[] {
+function twoYOverFed({ snapshot }: CardInput): Point[] {
   const start = addDays(snapshot.asof, -365)
   const { twoY, fedUpper, fedLower } = snapshot.history
   const upper = new Map(fedUpper)
@@ -50,11 +49,11 @@ function twoYOverFed({ snapshot }: Loaded): Point[] {
 const WHAT: Record<Seg, string> = {
   front: "DGS2 minus the Fed target midpoint",
   belly: "5Y minus the average of the 2Y and 10Y",
-  long: "FRED THREEFYTP10, Kim–Wright model",
+  long: "FRED THREEFYTP10, Kim-Wright model",
 }
 
 /** A segment's signal: the same number, label and read as its strip on the page. */
-export function segmentCard(seg: Seg, loaded: Loaded): CardContent | null {
+export function segmentCard(seg: Seg, loaded: CardInput): CardContent | null {
   const { snapshot, copy } = loaded
   const info = segmentInfo(seg)
   const points = seg === "front" ? twoYOverFed(loaded) : seg === "belly" ? snapshot.history.fly : snapshot.history.tp
@@ -63,7 +62,7 @@ export function segmentCard(seg: Seg, loaded: Loaded): CardContent | null {
 }
 
 /** The 1-month bill against SOFR. */
-export function billsCard({ snapshot, copy }: Loaded): CardContent | null {
+export function billsCard({ snapshot, copy }: CardInput): CardContent | null {
   const points = snapshot.history.billSpread
   const card = { tone: "front" as const, title: "Bills vs SOFR", caption: "1-month bill minus SOFR", read: copy.billsRead, points, what: "DGS1MO minus SOFR" }
   return signalCard(snapshot.signals.bills, card, "bp", snapshot.asof)

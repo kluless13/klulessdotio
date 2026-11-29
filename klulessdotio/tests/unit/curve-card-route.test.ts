@@ -4,7 +4,7 @@ import { copy } from "@/lib/curve/copy"
 import { cardContent } from "@/lib/curve/card/content"
 import type { Loaded } from "@/lib/curve/load"
 import { parseQuery, type QueryParams } from "@/lib/curve/query"
-import { SHARE_IDS } from "@/lib/curve/share"
+import { cardImagePath, SHARE_IDS } from "@/lib/curve/share"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { fixtureSnapshot } from "./curve-fixture"
 
@@ -22,13 +22,19 @@ const get = async (qs: string) => {
   const { GET } = await import("@/app/api/curve/card/route")
   return GET(new Request(`https://1tx.dev/api/curve/card?${qs}`))
 }
+const LATEST = fixtureSnapshot.latest
+// The canonical url's query, as the share menu builds it.
+const canonical = (id: (typeof SHARE_IDS)[number], params: QueryParams = {}) => cardImagePath(id, loaded(params).query).split("?")[1]
 
-afterEach(() => loadSnapshot.mockReset())
+afterEach(() => {
+  loadSnapshot.mockReset()
+  vi.restoreAllMocks()
+})
 
 describe("GET /api/curve/card", () => {
   it("renders the long end signal as a cached 1200×675 PNG", async () => {
     loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
-    const response = await get("id=long&asof=2026-11-25&vs=3m")
+    const response = await get(canonical("long"))
     expect(response.status).toBe(200)
     expect(response.headers.get("content-type")).toBe("image/png")
     expect(response.headers.get("cache-control")).toBe(CACHE)
@@ -41,7 +47,7 @@ describe("GET /api/curve/card", () => {
   it("renders every shareable id", async () => {
     loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
     for (const id of SHARE_IDS) {
-      const response = await get(`id=${id}`)
+      const response = await get(canonical(id))
       expect(response.status, id).toBe(200)
       expect(response.headers.get("content-type"), id).toBe("image/png")
       expect((await response.arrayBuffer()).byteLength, id).toBeGreaterThan(1000)
@@ -63,20 +69,61 @@ describe("GET /api/curve/card", () => {
     expect(loadSnapshot).toHaveBeenCalledWith({ asof: "2026-11-20", vs: "1y", preset: "custom", cut: "3", blk: "3Y27Y" })
   })
 
+  it("redirects any other spelling of a card's url to the canonical one, so extra params can't bypass the cache", async () => {
+    loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
+    const target = `/api/curve/card?id=blocks&asof=2026-11-20&vs=1y&preset=custom&cut=3&blk=3Y27Y`
+    for (const qs of [
+      "id=blocks&asof=2026-11-20&vs=1y&preset=custom&cut=3&blk=3Y27Y&seg=long&url=http://evil.test",
+      "id=blocks&asof=2026-11-20&vs=1y&preset=custom&cut=3&blk=3Y27Y&x=123",
+      "asof=2026-11-20&id=blocks&vs=1y&preset=custom&cut=3&blk=3Y27Y",
+      "id=blocks&asof=2026-11-20&vs=1y&preset=custom&cut=03&blk=3Y27Y",
+    ]) {
+      const response = await get(qs)
+      expect(response.status, qs).toBe(308)
+      expect(response.headers.get("location"), qs).toBe(target)
+      expect(response.headers.get("content-type"), qs).toBeNull()
+    }
+    expect(await get(target.split("?")[1])).toHaveProperty("status", 200)
+  })
+
+  it("redirects a long end card with no asof, or junk dates, to the validated day", async () => {
+    loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
+    for (const qs of ["id=long", "id=long&asof=banana&vs=3m", "id=long&vs=10y&asof=2026-11-25"]) {
+      const response = await get(qs)
+      expect(response.status, qs).toBe(308)
+      expect(response.headers.get("location"), qs).toBe(`/api/curve/card?id=long&asof=${LATEST}`)
+    }
+  })
+
   it("returns 503 with one plain line when the data cannot be loaded", async () => {
     loadSnapshot.mockResolvedValue({ error: true })
     const response = await get("id=long")
     expect(response.status).toBe(503)
     expect(response.headers.get("cache-control")).toBe("no-store")
-    const text = await response.text()
-    expect(text.length).toBeGreaterThan(0)
-    expect(text).not.toContain("\n")
+    expect(await response.text()).toBe("Something went wrong on my end. Try again in a minute.")
+  })
+
+  it("returns the same 503 line when building the card throws", async () => {
+    const broken = { ...fixtureSnapshot, history: undefined } as unknown as CurveSnapshot
+    loadSnapshot.mockResolvedValue(loaded({}, broken))
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const response = await get(canonical("long"))
+    expect(response.status).toBe(503)
+    expect(await response.text()).toBe("Something went wrong on my end. Try again in a minute.")
+  })
+
+  it("returns the same 503 line when the loader itself throws", async () => {
+    loadSnapshot.mockRejectedValue(new Error("boom"))
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const response = await get(canonical("long"))
+    expect(response.status).toBe(503)
+    expect(await response.text()).toBe("Something went wrong on my end. Try again in a minute.")
   })
 
   it("returns 404 when the card's headline value is missing", async () => {
     const snapshot = { ...fixtureSnapshot, signals: { ...fixtureSnapshot.signals, front: null } }
     loadSnapshot.mockResolvedValue(loaded({}, snapshot))
-    expect((await get("id=front")).status).toBe(404)
+    expect((await get(canonical("front"))).status).toBe(404)
   })
 })
 
@@ -115,12 +162,21 @@ describe("card content", () => {
     expect(cardContent("steepener", loaded())).toMatchObject({ title: "Steepener watch", value: "+6bp", chip: "No warning" })
   })
 
-  it("hides a missing read and has no em dashes anywhere", () => {
+  it("hides a missing read", () => {
     const base = loaded()
     expect(cardContent("long", { ...base, copy: { ...base.copy, longRead: null } })!.read).toBeNull()
-    for (const id of SHARE_IDS) {
-      const text = JSON.stringify(cardContent(id, base))
-      expect(text, id).not.toContain("—")
+  })
+
+  it("writes ranges in words, with no em or en dashes on any card", () => {
+    expect(cardContent("expect", loaded())!.visual).toMatchObject({
+      kind: "bars",
+      bars: [{ label: "Next" }, { label: "1 to 3M" }, { label: "3 to 6M" }, { label: "6 to 12M" }, { label: "Year 2" }, { label: "Year 3" }],
+    })
+    for (const params of [{}, { blk: "2Y3Y" }, { preset: "custom", cut: "1.5,7" }, { vs: "1y" }]) {
+      for (const id of SHARE_IDS) {
+        const text = JSON.stringify(cardContent(id, loaded(params)))
+        expect(text, id).not.toMatch(/[—–]/)
+      }
     }
   })
 })

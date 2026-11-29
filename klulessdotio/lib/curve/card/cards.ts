@@ -1,20 +1,19 @@
 import { describeBlock, resolveBlock, spanText } from "../blockView"
 import { finite, fmtDay, fmtFullDay } from "../copy/format"
-import type { Loaded } from "../load"
 import { blocks, segmentOf, TENOR_YEARS } from "../math"
 import { formatNum } from "../num"
 import { presetCuts } from "../tenor"
 import type { SliceKey, Tenor } from "../types"
 import { frame } from "./signals"
-import type { Bar, CardContent } from "./types"
+import type { Bar, CardContent, CardInput } from "./types"
 
-const SLICE_LABELS: Record<SliceKey, string> = { next: "Next", m1to3: "1–3M", m3to6: "3–6M", m6to12: "6–12M", y2: "Year 2", y3: "Year 3" }
+const SLICE_LABELS: Record<SliceKey, string> = { next: "Next", m1to3: "1 to 3M", m3to6: "3 to 6M", m6to12: "6 to 12M", y2: "Year 2", y3: "Year 3" }
 const TENORS = Object.keys(TENOR_YEARS) as Tenor[]
 
 const finiteBars = (bars: readonly Bar[]): Bar[] => bars.filter((b) => finite(b.value))
 
 /** What the curve has priced for the Fed: the headline, the meeting chip and the path against the Fed today. */
-export function expectCard({ snapshot, copy }: Loaded): CardContent | null {
+export function expectCard({ snapshot, copy }: CardInput): CardContent | null {
   const e = snapshot.expectations
   if (!e || !copy.expectHeadline) return null
   const bars = finiteBars(e.path.map((s) => ({ label: SLICE_LABELS[s.key], value: s.vsFed, tone: "front" as const })))
@@ -32,7 +31,7 @@ export function expectCard({ snapshot, copy }: Loaded): CardContent | null {
 }
 
 /** The curve move: the 2s10s change as the headline, every tenor's change as bars. */
-export function moveCard({ snapshot, copy }: Loaded): CardContent | null {
+export function moveCard({ snapshot, copy }: CardInput): CardContent | null {
   const spread = snapshot.move.spreads["2s10s"]
   if (!finite(spread.change)) return null
   const bars = finiteBars(TENORS.map((t) => ({ label: t, value: snapshot.move.changes[t], tone: segmentOf(TENOR_YEARS[t]) })))
@@ -50,7 +49,7 @@ export function moveCard({ snapshot, copy }: Loaded): CardContent | null {
 }
 
 /** The steepener watch for the live window: the Fed, the 3M bill and the 30Y. */
-export function steepenerCard({ snapshot, copy }: Loaded): CardContent | null {
+export function steepenerCard({ snapshot, copy }: CardInput): CardContent | null {
   const st = snapshot.steepener
   if (!finite(st.thirtyY)) return null
   const bars = finiteBars([
@@ -72,7 +71,7 @@ export function steepenerCard({ snapshot, copy }: Loaded): CardContent | null {
 }
 
 /** The chain of blocks for the query's preset and cuts, with the selected block as the headline. */
-export function blocksCard({ snapshot, query }: Loaded): CardContent | null {
+export function blocksCard({ snapshot, query }: CardInput): CardContent | null {
   const plan = presetCuts(query.preset, query.cuts)
   const list = blocks(snapshot.curve, plan.cuts, plan.smooth).filter((b) => finite(b.rate))
   const chosen = resolveBlock(list, query.blk)

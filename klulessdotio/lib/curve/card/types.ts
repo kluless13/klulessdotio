@@ -1,3 +1,4 @@
+import type { Loaded } from "../load"
 import type { Segment } from "../math"
 
 export type Tone = Segment
@@ -28,3 +29,6 @@ export type CardContent = {
   note: string | null
   visual: Visual
 }
+
+/** What a card is built from: the page's snapshot, copy and query. The page and the route pass the same three. */
+export type CardInput = Pick<Loaded, "snapshot" | "copy" | "query">

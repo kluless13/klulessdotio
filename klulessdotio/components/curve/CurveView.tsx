@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import type { CurveCopy } from "@/lib/curve/copy"
 import { toQuery, type CurveQuery, type Fe } from "@/lib/curve/query"
 import type { CurveSnapshot } from "@/lib/curve/types"
@@ -19,7 +19,8 @@ import { Section } from "./Section"
 import { SegmentSwitcher } from "./SegmentSwitcher"
 import { SignalStrip } from "./SignalStrip"
 import { readFor, segmentInfo, signalFor } from "@/lib/curve/segments"
-import { cardImagePath, shareFileName, shareLink, type ShareId } from "@/lib/curve/share"
+import { canShare } from "@/lib/curve/card/content"
+import { cardImagePath, SHARE_IDS, shareFileName, shareLink, type ShareId } from "@/lib/curve/share"
 import { ShareCard } from "./ShareCard"
 
 type Props = { snapshot: CurveSnapshot; copy: CurveCopy; query: CurveQuery; timeframes?: readonly Timeframe[] }
@@ -50,9 +51,15 @@ export function CurveView({ snapshot, copy, query, timeframes = [] }: Props) {
   }
 
   const info = segmentInfo(state.seg)
-  const shareFor = (id: ShareId) => (
-    <ShareCard image={cardImagePath(id, state)} file={shareFileName(id, state.asof)} link={shareLink(id, state, snapshot.latest)} />
+  // A card whose headline is missing has no PNG (the route answers 404), so it gets no menu. Same check as the route.
+  const shareable = useMemo(
+    () => new Set(SHARE_IDS.filter((id) => canShare(id, { snapshot, copy, query: state }))),
+    [snapshot, copy, state],
   )
+  const shareFor = (id: ShareId) =>
+    shareable.has(id) ? (
+      <ShareCard image={cardImagePath(id, state)} file={shareFileName(id, state.asof)} link={shareLink(id, state, snapshot.latest)} />
+    ) : null
 
   return (
     <main className="curve-main">

@@ -1,8 +1,8 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
-import { canWriteText, copyImage, copyText, type ShareToast } from "@/lib/curve/shareActions"
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react"
+import { canWriteText, copyImage, copyText, downloadImage, type ShareToast } from "@/lib/curve/shareActions"
 import { GROW } from "@/lib/motion"
 import type { ShareId } from "@/lib/curve/share"
 import { useDismiss } from "./useDismiss"
@@ -83,7 +83,16 @@ function ItemText({ id, icon, label, hint }: ItemProps) {
 
 const named = (id: string) => ({ role: "menuitem", className: "curve-share-item", "aria-labelledby": `${id}-label`, "aria-describedby": `${id}-hint` }) as const
 
-type MenuProps = { id: string; labelledBy: string; image: string; file: string; onImage: () => void; onDownload: () => void; onLink: () => void; onClose: () => void }
+type MenuProps = {
+  id: string
+  labelledBy: string
+  image: string
+  file: string
+  onImage: () => void
+  onDownload: (e: MouseEvent<HTMLAnchorElement>) => void
+  onLink: () => void
+  onClose: () => void
+}
 
 /** The three share actions. Focus moves to the first on open. */
 function Menu({ id, labelledBy, image, file, onImage, onDownload, onLink, onClose }: MenuProps) {
@@ -148,9 +157,12 @@ function useShareMenu({ image, file, link }: Props) {
     setOpen(false)
     void copyImage(image, file).then(show)
   }
-  const onDownload = () => {
-    setOpen(false)
-    show("Downloaded")
+  // The link keeps its href and download name, but the click checks the response first so an error page is never saved.
+  // The menu closes on the next tick so the link is still in the page while its click runs.
+  const onDownload = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    setTimeout(() => setOpen(false), 0)
+    void downloadImage(image, file).then(show)
   }
   const onLink = () => {
     setOpen(false)

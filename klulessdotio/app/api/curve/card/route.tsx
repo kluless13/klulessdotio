@@ -2,6 +2,7 @@
  * The share PNG for one curve card: GET /api/curve/card?id=…&asof=…&vs=… (blocks also reads preset, cut and blk).
  * Built from the same snapshot as the page, so the numbers match it for the same dates.
  * Reads only the allowlisted id and the keys parseQuery validates; nothing from the request reaches a file path.
+ * Any other spelling of a card's url is redirected to its one canonical url, so extra params can't dodge the CDN cache.
  */
 import { readFile } from "node:fs/promises"
 import path from "node:path"
@@ -10,7 +11,7 @@ import { cardContent } from "@/lib/curve/card/content"
 import { CARD_SIZE, CardImage, MONO, SANS } from "@/lib/curve/card/layout"
 import { loadSnapshot } from "@/lib/curve/load"
 import type { QueryParams } from "@/lib/curve/query"
-import { isShareId } from "@/lib/curve/share"
+import { cardImagePath, isShareId } from "@/lib/curve/share"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -18,20 +19,26 @@ export const dynamic = "force-dynamic"
 const CACHE = "public, s-maxage=86400, stale-while-revalidate=86400"
 const KEYS = ["asof", "vs", "preset", "cut", "blk"] as const
 const ASSETS = path.join(process.cwd(), "assets")
-const UNAVAILABLE = "The curve data is not available right now. Try again in a minute."
+const UNAVAILABLE = "Something went wrong on my end. Try again in a minute."
+
+type Assets = { sans: Buffer; mono: Buffer; sky: string }
 
 const notFound = () => new Response(null, { status: 404 })
 const unavailable = () =>
   new Response(UNAVAILABLE, { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } })
+// Not cached: a url without asof points at the latest day, which moves.
+const redirect = (location: string) => new Response(null, { status: 308, headers: { Location: location, "Cache-Control": "no-store" } })
 
 function queryParams(url: URL): QueryParams {
-  return Object.fromEntries(KEYS.flatMap((key) => {
-    const value = url.searchParams.get(key)
-    return value === null ? [] : [[key, value]]
-  }))
+  return Object.fromEntries(
+    KEYS.flatMap((key) => {
+      const value = url.searchParams.get(key)
+      return value === null ? [] : [[key, value]]
+    }),
+  )
 }
 
-async function readAssets() {
+async function readAssets(): Promise<Assets> {
   const [sans, mono, sky] = await Promise.all([
     readFile(path.join(ASSETS, "fonts/InstrumentSans-Medium.ttf")),
     readFile(path.join(ASSETS, "fonts/GeistMono-Medium.ttf")),
@@ -40,16 +47,28 @@ async function readAssets() {
   return { sans, mono, sky: `data:image/jpeg;base64,${sky.toString("base64")}` }
 }
 
+// Read once per server instance. A failed read is dropped so the next request tries again.
+let assetsOnce: Promise<Assets> | null = null
+function assets(): Promise<Assets> {
+  assetsOnce ??= readAssets().catch((error: unknown) => {
+    assetsOnce = null
+    throw error
+  })
+  return assetsOnce
+}
+
 export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url)
   const id = url.searchParams.get("id")
   if (!isShareId(id)) return notFound()
-  const loaded = await loadSnapshot(queryParams(url))
-  if ("error" in loaded) return unavailable()
-  const content = cardContent(id, loaded)
-  if (!content) return notFound()
   try {
-    const { sans, mono, sky } = await readAssets()
+    const loaded = await loadSnapshot(queryParams(url))
+    if ("error" in loaded) return unavailable()
+    const canonical = cardImagePath(id, loaded.query)
+    if (`${url.pathname}${url.search}` !== canonical) return redirect(canonical)
+    const content = cardContent(id, loaded)
+    if (!content) return notFound()
+    const { sans, mono, sky } = await assets()
     return new ImageResponse(<CardImage content={content} sky={sky} />, {
       ...CARD_SIZE,
       fonts: [
