@@ -1,4 +1,4 @@
-import { glowPosition, rgbCss, skyStops, skyView, SKY_MID_STOP, WEATHER_KEYS, weathered, type SkyView, type Weather } from "@/lib/sky/model"
+import { glowPosition, rgbCss, sceneFor, skyStops, skyView, WEATHER_KEYS, weathered, type SkyView, type Weather } from "@/lib/sky/model"
 import { roundAway, roundTo } from "../num"
 
 /** The sky a share PNG is drawn under: the hour in Coimbatore and the weather, as the page's sky shows them. */
@@ -50,12 +50,41 @@ function glow(view: SkyView): string {
   return `radial-gradient(circle at ${pct(x)} ${pct(1 - y)}, ${rgba(colour, strength)} 0%, ${rgba(colour, 0)} ${GLOW_REACH})`
 }
 
+/** Every photo sceneFor can pick, by name. The route reads exactly these files and nothing built from a request. */
+export const SCENES = [
+  "early-morning-1-0",
+  "stormy-midday-4",
+  "stormy-morning-2",
+  "misty-morning-1-1",
+  "stormy-evening-5",
+  "stormy-evening-3",
+  "stormy-night-6",
+  "clear-night-7",
+] as const
+export type Scene = (typeof SCENES)[number]
+
+/** The weather photo behind a card, as the page picks it: the weather's day scene, or the clear or stormy night after sunset. */
+export function cardScene(sky: CardSky, view: SkyView): Scene {
+  const url = sceneFor(sky.weather, view.afterSunset)
+  return SCENES.find((name) => url === `/weather/${name}.jpg`) ?? (view.afterSunset ? "clear-night-7" : "early-morning-1-0")
+}
+
+// The sky gradient covers the top of the photo and is gone by 60% down, so the photo shows in the lower part.
+const FADE = [
+  [1, "0%"],
+  [0.6, "30%"],
+  [0, "60%"],
+] as const
+
+/** The layers laid over the photo, bottom first: the sky's gradient fading out downwards, then the sun or moon's glow. */
+export type SkyLayers = { fade: string; glow: string }
+
 /**
- * The card's background, from the same model as the page's sky: the flat gradient's colours, greyed and darkened by the weather
- * by day (the gradient already dims for it by night), with the sun or moon's glow over the top. CSS background layers, top first.
+ * The card's sky, from the same model as the page's: the flat gradient's colours, greyed and darkened by the weather by day
+ * (the gradient already dims for it by night), each stop more see-through towards the horizon so the photo comes through.
  */
-export function cardBackground(view: SkyView): string {
+export function cardSkyLayers(view: SkyView): SkyLayers {
   const stops = skyStops(view).map((stop) => (view.light ? weathered(stop, view.base) : stop))
-  const [top, mid, hor] = stops.map(rgbCss)
-  return `${glow(view)}, linear-gradient(180deg, ${top}, ${mid} ${SKY_MID_STOP}, ${hor})`
+  const fade = stops.map((stop, i) => `${rgba(stop, FADE[i][0])} ${FADE[i][1]}`).join(", ")
+  return { fade: `linear-gradient(180deg, ${fade})`, glow: glow(view) }
 }

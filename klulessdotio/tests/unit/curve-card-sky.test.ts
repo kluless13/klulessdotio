@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest"
-import { cardBackground, cardSkyView, DEFAULT_SKY, parseCardSky, skyQuery, snapHour, type CardSky } from "@/lib/curve/card/sky"
+import { cardScene, cardSkyLayers, cardSkyView, DEFAULT_SKY, parseCardSky, SCENES, skyQuery, snapHour, type CardSky } from "@/lib/curve/card/sky"
 import { cardTheme } from "@/lib/curve/card/theme"
-import { contrast, palette, skyStops, WEATHER_KEYS, type Rgb } from "@/lib/sky/model"
+import { contrast, palette, sceneFor, skyStops, weathered, WEATHER_KEYS, type Rgb } from "@/lib/sky/model"
 
 const ASOF = "2026-11-25"
 const view = (hour: number, weather: CardSky["weather"] = "clear") => cardSkyView({ hour, weather }, ASOF)
@@ -54,45 +54,64 @@ describe("card sky view", () => {
   })
 })
 
-describe("card background", () => {
-  it("is a glow over the model's flat gradient, with the same stops as the page's fallback on a clear night", () => {
-    const night = view(22)
-    const background = cardBackground(night)
-    expect(background).toMatch(/^radial-gradient\(circle at -?\d+% -?\d+%, rgba\([^)]+\) 0%, rgba\([^)]+, 0\) 48%\), linear-gradient\(180deg, rgb/)
-    expect(rgbStops(background.slice(background.indexOf("linear-gradient")))).toEqual(
-      skyStops(night).map((stop) => stop.map((v) => Math.round(v * 255) / 255)),
-    )
+describe("card scene", () => {
+  it("covers every photo sceneFor can pick, by day and after sunset, with nothing extra", () => {
+    const picked = new Set(WEATHER_KEYS.flatMap((weather) => [false, true].map((after) => sceneFor(weather, after))))
+    expect([...picked].sort()).toEqual(SCENES.map((name) => `/weather/${name}.jpg`).sort())
   })
 
-  it("greys and darkens an overcast day, and dims a noon storm far below a clear noon", () => {
-    const linear = (background: string) => rgbStops(background.slice(background.indexOf("linear-gradient")))
-    const lum = (stops: Rgb[]) => stops.reduce((sum, [r, g, b]) => sum + r * 0.3 + g * 0.59 + b * 0.11, 0)
-    const clear = linear(cardBackground(view(12)))
-    expect(lum(linear(cardBackground(view(12, "overcast"))))).toBeLessThan(lum(clear))
-    expect(lum(linear(cardBackground(view(12, "storm"))))).toBeLessThan(lum(clear) / 2)
-  })
-
-  it("makes the sun's glow stronger than the moon's", () => {
-    const strength = (background: string) => Number(background.match(/^radial-gradient\([^,]+, rgba\(\d+, ?\d+, ?\d+, ?([\d.]+)\)/)?.[1])
-    expect(strength(cardBackground(view(12)))).toBeGreaterThan(strength(cardBackground(view(22))))
-  })
-
-  it("holds AA for every card text and 3:1 for the segment colours, over every hour and weather", () => {
+  it("picks the weather's day scene by day and the clear or stormy night after sunset", () => {
+    expect(cardScene({ hour: 12, weather: "clear" }, view(12))).toBe("early-morning-1-0")
+    expect(cardScene({ hour: 12, weather: "fog" }, view(12, "fog"))).toBe("misty-morning-1-1")
+    expect(cardScene({ hour: 12, weather: "storm" }, view(12, "storm"))).toBe("stormy-evening-3")
+    expect(cardScene({ hour: 22, weather: "clear" }, view(22))).toBe("clear-night-7")
+    expect(cardScene({ hour: 22, weather: "partly" }, view(22, "partly"))).toBe("clear-night-7")
+    expect(cardScene({ hour: 22, weather: "rain" }, view(22, "rain"))).toBe("stormy-night-6")
     for (const weather of WEATHER_KEYS) {
-      for (let hour = 0; hour < 24; hour += 0.5) {
+      for (const hour of [6.5, 12, 18.5, 22]) {
         const v = view(hour, weather)
-        const theme = cardTheme(v.light ? "day" : "night")
-        const [glow, ...stops] = rgbStops(cardBackground(v))
-        const glowAlpha = Number(cardBackground(v).match(/rgba\(\d+, ?\d+, ?\d+, ?([\d.]+)\)/)?.[1])
-        for (const stop of [...stops, ...stops.map((s) => over(glow, glowAlpha, s))]) {
-          const base = paint(theme.card, stop)
-          const card = theme.cardTint ? over([1, 1, 1], 0.06, base) : base
-          const label = `${weather} ${hour}`
-          for (const text of [theme.ink, theme.soft, theme.faint, theme.muted, theme.label]) {
-            expect(contrast(paint(text, card), card), `${label} ${text}`).toBeGreaterThanOrEqual(4.5)
-          }
-          for (const seg of Object.values(theme.seg)) expect(contrast(channels(seg), card), `${label} ${seg}`).toBeGreaterThanOrEqual(3)
+        expect(`/weather/${cardScene({ hour, weather }, v)}.jpg`, `${weather} ${hour}`).toBe(sceneFor(weather, v.afterSunset))
+      }
+    }
+  })
+})
+
+describe("card sky layers", () => {
+  const alphas = (gradient: string) => [...gradient.matchAll(/rgba\(\d+, ?\d+, ?\d+, ?([\d.]+)\) (\d+)%/g)].map((m) => [Number(m[1]), Number(m[2])])
+
+  it("fades the sky gradient from opaque at the top to clear by 60% down", () => {
+    for (const v of [view(6.5), view(12), view(22), view(12, "storm")]) {
+      const { fade } = cardSkyLayers(v)
+      expect(fade).toMatch(/^linear-gradient\(180deg, /)
+      expect(alphas(fade)).toEqual([[1, 0], [0.6, 30], [0, 60]])
+    }
+  })
+
+  it("uses the page fallback's stops, greyed for the weather by day", () => {
+    const stops = (fade: string) => rgbStops(fade).map((c) => c.map((v) => Math.round(v * 255)))
+    const night = view(22)
+    expect(stops(cardSkyLayers(night).fade)).toEqual(skyStops(night).map((c) => c.map((v) => Math.round(v * 255))))
+    const fog = view(12, "fog")
+    expect(stops(cardSkyLayers(fog).fade)).toEqual(skyStops(fog).map((c) => weathered(c, fog.base).map((v) => Math.round(v * 255))))
+  })
+
+  it("keeps a glow, stronger for the sun than the moon", () => {
+    const strength = (glow: string) => Number(glow.match(/^radial-gradient\(circle at -?\d+% -?\d+%, rgba\(\d+, ?\d+, ?\d+, ?([\d.]+)\)/)?.[1])
+    expect(strength(cardSkyLayers(view(12)).glow)).toBeGreaterThan(strength(cardSkyLayers(view(22)).glow))
+    expect(strength(cardSkyLayers(view(22)).glow)).toBeGreaterThan(0)
+  })
+
+  it("holds AA for every card text and 3:1 for the segment colours over any backdrop, black to white", () => {
+    // The photo, gradient and glow behind a card can be any colour, so the card's own fill sets the floor: check both extremes.
+    for (const tone of ["day", "night"] as const) {
+      const theme = cardTheme(tone)
+      for (const backdrop of [[0, 0, 0], [1, 1, 1]]) {
+        const base = paint(theme.card, backdrop)
+        const card = theme.cardTint ? over([1, 1, 1], 0.06, base) : base
+        for (const text of [theme.ink, theme.soft, theme.faint, theme.muted, theme.label]) {
+          expect(contrast(paint(text, card), card), `${tone} ${backdrop} ${text}`).toBeGreaterThanOrEqual(4.5)
         }
+        for (const seg of Object.values(theme.seg)) expect(contrast(channels(seg), card), `${tone} ${backdrop} ${seg}`).toBeGreaterThanOrEqual(3)
       }
     }
   })

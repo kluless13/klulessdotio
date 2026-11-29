@@ -9,7 +9,7 @@ import path from "node:path"
 import { ImageResponse } from "next/og"
 import { cardContent } from "@/lib/curve/card/content"
 import { CARD_SIZE, CardImage, MONO, SANS } from "@/lib/curve/card/layout"
-import { cardBackground, cardSkyView, parseCardSky } from "@/lib/curve/card/sky"
+import { cardScene, cardSkyLayers, cardSkyView, parseCardSky, SCENES, type Scene } from "@/lib/curve/card/sky"
 import { cardTheme } from "@/lib/curve/card/theme"
 import { loadSnapshot } from "@/lib/curve/load"
 import type { QueryParams } from "@/lib/curve/query"
@@ -23,7 +23,11 @@ const KEYS = ["asof", "vs", "preset", "cut", "blk"] as const
 const ASSETS = path.join(process.cwd(), "assets")
 const UNAVAILABLE = "Something went wrong on my end. Try again in a minute."
 
-type Assets = { sans: Buffer; mono: Buffer }
+// The weather photos, one per scene sceneFor can pick. Each is public/weather/{scene}.jpg (1488×816) scaled to 675 high and
+// cropped to 1200 wide about the centre (about 15px off each side), saved as a quality 60 JPEG under assets/og/scenes.
+const sceneFile = (scene: Scene) => path.join(ASSETS, "og/scenes", `${scene}.jpg`)
+
+type Assets = { sans: Buffer; mono: Buffer; scenes: Readonly<Record<Scene, string>> }
 
 const notFound = () => new Response(null, { status: 404 })
 const unavailable = () =>
@@ -40,12 +44,16 @@ function queryParams(url: URL): QueryParams {
   )
 }
 
+const jpeg = (data: Buffer) => `data:image/jpeg;base64,${data.toString("base64")}`
+
 async function readAssets(): Promise<Assets> {
-  const [sans, mono] = await Promise.all([
+  const [sans, mono, ...photos] = await Promise.all([
     readFile(path.join(ASSETS, "fonts/InstrumentSans-Medium.ttf")),
     readFile(path.join(ASSETS, "fonts/GeistMono-Medium.ttf")),
+    ...SCENES.map((scene) => readFile(sceneFile(scene))),
   ])
-  return { sans, mono }
+  const scenes = Object.fromEntries(SCENES.map((scene, i) => [scene, jpeg(photos[i])])) as Record<Scene, string>
+  return { sans, mono, scenes }
 }
 
 // Read once per server instance. A failed read is dropped so the next request tries again.
@@ -71,10 +79,10 @@ export async function GET(request: Request): Promise<Response> {
     if (`${url.pathname}${url.search}` !== canonical) return redirect(canonical)
     const content = cardContent(id, loaded)
     if (!content) return notFound()
-    const { sans, mono } = await assets()
+    const { sans, mono, scenes } = await assets()
     const view = cardSkyView(sky, loaded.query.asof)
     const theme = cardTheme(view.light ? "day" : "night")
-    return new ImageResponse(<CardImage content={content} background={cardBackground(view)} theme={theme} />, {
+    return new ImageResponse(<CardImage content={content} scene={scenes[cardScene(sky, view)]} sky={cardSkyLayers(view)} theme={theme} />, {
       ...CARD_SIZE,
       fonts: [
         { name: SANS, data: sans, weight: 500, style: "normal" },

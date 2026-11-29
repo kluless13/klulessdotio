@@ -1,3 +1,4 @@
+import type { SkyLayers } from "./sky"
 import type { CardTheme } from "./theme"
 import type { CardContent } from "./types"
 import { CardVisual } from "./visuals"
@@ -68,21 +69,42 @@ const cardStyle = (theme: CardTheme) =>
     boxShadow: theme.shadow,
   }) as const
 
-/**
- * One share card, matched to the Paper board "Share PNG / long end signal": a frosted card on the sky with the headline, a read,
- * a chart and the source. The layout is the same under every sky; the background is the sky and the theme sets every colour.
- */
-export function CardImage({ content, background, theme }: { content: CardContent; background: string; theme: CardTheme }) {
+const FILL = { position: "absolute", top: 0, left: 0, width: CARD_SIZE.width, height: CARD_SIZE.height } as const
+
+/** The weather photo with the sky laid over it: the gradient fading out downwards, then the sun or moon's glow. */
+function Backdrop({ scene, sky }: { scene: string; sky: SkyLayers }) {
   const { width, height } = CARD_SIZE
   return (
-    <div style={{ display: "flex", width, height, padding: 40, fontFamily: SANS, backgroundColor: theme.backdrop, backgroundImage: background }}>
-      <div style={cardStyle(theme)}>
-        <Head content={content} theme={theme} />
-        <Headline content={content} theme={theme} />
-        <div style={{ display: "flex", flexShrink: 0 }}>
-          <CardVisual visual={content.visual} tone={content.tone} theme={theme} />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={scene} alt="" width={width} height={height} style={{ ...FILL, objectFit: "cover" }} />
+      <div style={{ ...FILL, display: "flex", backgroundImage: sky.fade }} />
+      <div style={{ ...FILL, display: "flex", backgroundImage: sky.glow }} />
+    </>
+  )
+}
+
+type CardImageProps = { content: CardContent; scene: string; sky: SkyLayers; theme: CardTheme }
+
+/**
+ * One share card, matched to the Paper board "Share PNG / long end signal": a frosted card on the sky with the headline, a read,
+ * a chart and the source. The layout is the same under every sky; the backdrop is the page's sky and the theme sets every colour.
+ */
+export function CardImage({ content, scene, sky, theme }: CardImageProps) {
+  const { width, height } = CARD_SIZE
+  return (
+    <div style={{ display: "flex", position: "relative", width, height, fontFamily: SANS, backgroundColor: theme.backdrop }}>
+      <Backdrop scene={scene} sky={sky} />
+      {/* The padding sits on this inner box, so the backdrop's layers above fill the whole image from its corner. */}
+      <div style={{ display: "flex", flex: 1, padding: 40 }}>
+        <div style={cardStyle(theme)}>
+          <Head content={content} theme={theme} />
+          <Headline content={content} theme={theme} />
+          <div style={{ display: "flex", flexShrink: 0 }}>
+            <CardVisual visual={content.visual} tone={content.tone} theme={theme} />
+          </div>
+          <Footer content={content} theme={theme} />
         </div>
-        <Footer content={content} theme={theme} />
       </div>
     </div>
   )

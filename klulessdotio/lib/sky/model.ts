@@ -152,7 +152,7 @@ export function skyStops(view: SkyView): number[][] {
 }
 
 /** Where the middle stop sits in the flat gradient, from the top. */
-export const SKY_MID_STOP = "58%"
+const SKY_MID_STOP = "58%"
 
 /** A colour greyed and darkened by the weather's base values, as the shader does to the whole sky. */
 export function weathered(colour: Rgb, base: Pick<(typeof WEATHER)[Weather], "gray" | "dark">): number[] {
