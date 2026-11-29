@@ -5,7 +5,7 @@ import { fitFrame, MIN_CHART_H } from "@/components/curve/charts/fitFrame"
 import { keepStepLabels } from "@/components/curve/front/ExpectChart"
 import { placeLabels } from "@/lib/curve/front/annotations"
 import { DAY_SEGMENT, NIGHT_SEGMENT } from "@/lib/curve/colors"
-import { TONES } from "@/lib/curve/card/visuals"
+import { cardTheme } from "@/lib/curve/card/theme"
 
 const DESIGN = { w: 760, h: 300, plot: { left: 8, right: 700, top: 24, bottom: 266 } } as const
 
@@ -100,7 +100,8 @@ describe("segment colours", () => {
     }
   })
 
-  it("are the share card's colours, which sit on the day sky", () => {
-    expect(TONES).toEqual(DAY_SEGMENT)
+  it("are the share card's colours, day on the day sky and night on the night sky", () => {
+    expect(cardTheme("day").seg).toEqual(DAY_SEGMENT)
+    expect(cardTheme("night").seg).toEqual(NIGHT_SEGMENT)
   })
 })

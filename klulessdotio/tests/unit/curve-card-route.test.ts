@@ -4,7 +4,7 @@ import { copy } from "@/lib/curve/copy"
 import { cardContent } from "@/lib/curve/card/content"
 import type { Loaded } from "@/lib/curve/load"
 import { parseQuery, type QueryParams } from "@/lib/curve/query"
-import { cardImagePath, SHARE_IDS } from "@/lib/curve/share"
+import { cardImagePath, parseSkyTone, SHARE_IDS, type SkyTone } from "@/lib/curve/share"
 import type { CurveSnapshot } from "@/lib/curve/types"
 import { fixtureSnapshot } from "./curve-fixture"
 
@@ -24,7 +24,12 @@ const get = async (qs: string) => {
 }
 const LATEST = fixtureSnapshot.latest
 // The canonical url's query, as the share menu builds it.
-const canonical = (id: (typeof SHARE_IDS)[number], params: QueryParams = {}) => cardImagePath(id, loaded(params).query).split("?")[1]
+const canonical = (id: (typeof SHARE_IDS)[number], params: QueryParams = {}, tone: SkyTone = "day") =>
+  cardImagePath(id, loaded(params).query, tone).split("?")[1]
+const size = (bytes: Uint8Array) => {
+  const view = new DataView(bytes.buffer)
+  return [view.getUint32(16), view.getUint32(20)]
+}
 
 afterEach(() => {
   loadSnapshot.mockReset()
@@ -149,6 +154,59 @@ describe("GET /api/curve/card", () => {
     const snapshot = { ...fixtureSnapshot, signals: { ...fixtureSnapshot.signals, front: null } }
     loadSnapshot.mockResolvedValue(loaded({}, snapshot))
     expect((await get(canonical("front"))).status).toBe(404)
+  })
+})
+
+describe("GET /api/curve/card in the night tone", () => {
+  it("renders tone=night as a cached 1200×675 PNG that differs from the day one", async () => {
+    loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
+    const response = await get(canonical("long", {}, "night"))
+    expect(canonical("long", {}, "night")).toBe(`id=long&asof=${LATEST}&tone=night`)
+    expect(response.status).toBe(200)
+    expect(response.headers.get("content-type")).toBe("image/png")
+    expect(response.headers.get("cache-control")).toBe(CACHE)
+    const night = new Uint8Array(await response.arrayBuffer())
+    expect([...night.slice(0, 8)]).toEqual(PNG_SIGNATURE)
+    expect(size(night)).toEqual([1200, 675])
+    const day = new Uint8Array(await (await get(canonical("long"))).arrayBuffer())
+    expect(Buffer.from(night).equals(Buffer.from(day))).toBe(false)
+  })
+
+  it("redirects tone=day and any junk tone to the canonical url, which has no tone", async () => {
+    loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
+    const target = `/api/curve/card?id=long&asof=${LATEST}`
+    for (const tone of ["dusk", "day", "NIGHT", "", "night%20", "1", "../sky-day"]) {
+      const response = await get(`id=long&asof=${LATEST}&tone=${tone}`)
+      expect(response.status, tone).toBe(308)
+      expect(response.headers.get("location"), tone).toBe(target)
+    }
+  })
+
+  it("redirects a night url with its params out of order, or repeated, to the canonical night url", async () => {
+    loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
+    const target = `/api/curve/card?id=blocks&asof=${LATEST}&preset=custom&cut=3&tone=night`
+    for (const qs of [
+      `tone=night&id=blocks&asof=${LATEST}&preset=custom&cut=3`,
+      `id=blocks&asof=${LATEST}&preset=custom&cut=3&tone=night&tone=day`,
+      `id=blocks&preset=custom&cut=3&tone=night`,
+    ]) {
+      const response = await get(qs)
+      expect(response.status, qs).toBe(308)
+      expect(response.headers.get("location"), qs).toBe(target)
+    }
+  })
+
+  it("serves every canonical night url without a redirect: it parses back to itself", async () => {
+    loadSnapshot.mockImplementation(async (params: QueryParams) => loaded(params))
+    for (const params of [{}, { preset: "custom", cut: "3", vs: "1y", blk: "3Y27Y" }, { asof: "2026-11-20", vs: "1y" }] as QueryParams[]) {
+      for (const id of SHARE_IDS) {
+        const qs = canonical(id, params, "night")
+        const back = new URLSearchParams(qs)
+        const again = cardImagePath(id, loaded(Object.fromEntries(back)).query, parseSkyTone(back.get("tone")))
+        expect(again, `${id} ${qs}`).toBe(`/api/curve/card?${qs}`)
+        expect((await get(qs)).status, `${id} ${qs}`).toBe(200)
+      }
+    }
   })
 })
 

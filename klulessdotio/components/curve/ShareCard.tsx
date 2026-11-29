@@ -2,9 +2,9 @@
 
 import { motion, useReducedMotion } from "framer-motion"
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react"
-import { canWriteText, copyImage, copyText, downloadImage, type ShareToast } from "@/lib/curve/shareActions"
+import { canWriteText, copyImage, copyText, currentTone, downloadImage, type ShareToast } from "@/lib/curve/shareActions"
 import { GROW } from "@/lib/motion"
-import type { ShareId } from "@/lib/curve/share"
+import type { ShareId, SkyTone } from "@/lib/curve/share"
 import { useDismiss } from "./useDismiss"
 import { useReturnFocus } from "./useReturnFocus"
 
@@ -12,11 +12,11 @@ import { useReturnFocus } from "./useReturnFocus"
 export type ShareFor = (id: ShareId) => ReactNode
 
 type Props = {
-  /** The card's PNG on this site. */
-  image: string
-  /** The PNG's download name. */
-  file: string
-  /** The page link that reopens this card. */
+  /** The card's PNG on this site, in the day or night look. */
+  image: (tone: SkyTone) => string
+  /** The PNG's download name for that look. */
+  file: (tone: SkyTone) => string
+  /** The page link that reopens this card. It names no tone: the page takes its own from the visitor's sky. */
   link: string
 }
 
@@ -140,9 +140,13 @@ function ManualLink({ link }: { link: string }) {
   )
 }
 
-/** The menu's state and actions. Each action closes the menu and reports through the toast. */
+/**
+ * The menu's state and actions. Each action closes the menu and reports through the toast.
+ * The PNG follows the tone the page shows at the moment of the click; the download link's href is set from it when the menu opens.
+ */
 function useShareMenu({ image, file, link }: Props) {
   const [open, setOpen] = useState(false)
+  const [tone, setTone] = useState<SkyTone>("day")
   const [manual, setManual] = useState(false)
   const { toast, show } = useToast()
   const close = useCallback(() => {
@@ -153,16 +157,19 @@ function useShareMenu({ image, file, link }: Props) {
   const trigger = useRef<HTMLButtonElement>(null)
   useReturnFocus(open, trigger)
   useReturnFocus(manual, trigger)
+  const toneNow = () => currentTone(trigger.current)
   const onImage = () => {
+    const now = toneNow()
     setOpen(false)
-    void copyImage(image, file).then(show)
+    void copyImage(image(now), file(now)).then(show)
   }
   // The link keeps its href and download name, but the click checks the response first so an error page is never saved.
   // The menu closes on the next tick so the link is still in the page while its click runs.
   const onDownload = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
+    const now = toneNow()
     setTimeout(() => setOpen(false), 0)
-    void downloadImage(image, file).then(show)
+    void downloadImage(image(now), file(now)).then(show)
   }
   const onLink = () => {
     setOpen(false)
@@ -171,14 +178,15 @@ function useShareMenu({ image, file, link }: Props) {
   }
   const toggle = () => {
     setManual(false)
+    if (!open) setTone(toneNow())
     setOpen(!open)
   }
-  return { open, manual, toast, ref, trigger, close, toggle, onImage, onDownload, onLink }
+  return { open, manual, toast, ref, trigger, close, toggle, onImage, onDownload, onLink, href: image(tone), name: file(tone) }
 }
 
 /** The share button and its menu: copy the card as a PNG, download it, or copy a link that reopens it. */
 export function ShareCard({ image, file, link }: Props) {
-  const { open, manual, toast, ref, trigger, close, toggle, onImage, onDownload, onLink } = useShareMenu({ image, file, link })
+  const { open, manual, toast, ref, trigger, close, toggle, onImage, onDownload, onLink, href, name } = useShareMenu({ image, file, link })
   const menuId = useId()
   const triggerId = useId()
   return (
@@ -196,7 +204,7 @@ export function ShareCard({ image, file, link }: Props) {
       >
         <ShareIcon />
       </button>
-      {open ? <Menu id={menuId} labelledBy={triggerId} image={image} file={file} onImage={onImage} onDownload={onDownload} onLink={onLink} onClose={close} /> : null}
+      {open ? <Menu id={menuId} labelledBy={triggerId} image={href} file={name} onImage={onImage} onDownload={onDownload} onLink={onLink} onClose={close} /> : null}
       {manual ? <ManualLink link={link} /> : null}
       <p role="status" aria-live="polite" className="curve-share-toast">
         {toast}

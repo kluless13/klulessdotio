@@ -7,6 +7,15 @@ export type ShareId = (typeof SHARE_IDS)[number]
 
 export const isShareId = (value: unknown): value is ShareId => SHARE_IDS.some((id) => id === value)
 
+/** The site's day or night look, which a share PNG follows. Day is the default and is never written in a url. */
+export const SKY_TONES = ["day", "night"] as const
+export type SkyTone = (typeof SKY_TONES)[number]
+
+export const isSkyTone = (value: unknown): value is SkyTone => SKY_TONES.some((tone) => tone === value)
+
+/** A card url's tone: exactly "day" or "night"; anything else, or nothing, is day. */
+export const parseSkyTone = (value: unknown): SkyTone => (isSkyTone(value) ? value : "day")
+
 /** The element id each shareable card carries, used as the link's #anchor. */
 export const SHARE_ANCHORS: Readonly<Record<ShareId, string>> = {
   front: "front-signal",
@@ -50,11 +59,12 @@ function imageView(id: ShareId, state: CurveQuery): CurveQuery {
 
 /**
  * The card's PNG on this site, and its one canonical url: parsing it back gives the same url.
- * Always names the as-of day, so a cached image never outlives its date.
+ * Always names the as-of day, so a cached image never outlives its date. tone=night comes last, and day is left out.
  */
-export function cardImagePath(id: ShareId, state: CurveQuery): string {
+export function cardImagePath(id: ShareId, state: CurveQuery, tone: SkyTone = "day"): string {
   const qs = toQuery(imageView(id, state))
-  return `/api/curve/card?id=${id}&asof=${state.asof}${qs ? `&${qs}` : ""}`
+  return `/api/curve/card?id=${id}&asof=${state.asof}${qs ? `&${qs}` : ""}${tone === "night" ? "&tone=night" : ""}`
 }
 
-export const shareFileName = (id: ShareId, asof: string): string => `curve-${id}-${asof}.png`
+export const shareFileName = (id: ShareId, asof: string, tone: SkyTone = "day"): string =>
+  `curve-${id}-${asof}${tone === "night" ? "-night" : ""}.png`

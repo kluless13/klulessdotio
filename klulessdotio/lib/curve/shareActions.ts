@@ -1,5 +1,20 @@
 // Browser-only helpers for the share menu. Each runs from a click handler, never on load.
 
+import { isSkyTone, type SkyTone } from "./share"
+
+/**
+ * The tone the page is showing around an element, read when the menu is used so the PNG matches what the visitor sees.
+ * The nearest data-tone wins (ToneShell sets it from the live sky). Inside the curve page before the sky is ready, the head
+ * script's day class on the root decides, as the CSS does: day if present, else night. Anywhere else, and on the server, day.
+ */
+export function currentTone(el: Element | null | undefined): SkyTone {
+  if (!el || typeof document === "undefined") return "day"
+  const marked = el.closest("[data-tone]")?.getAttribute("data-tone")
+  if (isSkyTone(marked)) return marked
+  if (!el.closest(".curve")) return "day"
+  return document.documentElement.classList.contains("day") ? "day" : "night"
+}
+
 export type ShareToast = "Image copied" | "Link copied" | "Downloaded" | "Image not available"
 
 const REVOKE_MS = 1000
