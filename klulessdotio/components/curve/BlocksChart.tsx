@@ -33,11 +33,30 @@ export type BlocksChartProps = {
 }
 
 const TIP_HALF = 100
+// The tooltip is about 82px tall and sits 10px above its point; nearer the top than this it would be cut off.
+const TIP_ROOM = 110
 
-/** Centre a tooltip of half-width `half` on x, but never past either edge of a box `width` wide. */
-export function clampTip(x: number, width: number, half: number): number {
-  if (width <= half * 2) return width / 2
-  return Math.min(Math.max(x, half), width - half)
+type View = { left: number; right: number }
+
+/**
+ * Centre a tooltip of half-width `half` on x, but never past either edge of a box `width` wide,
+ * nor of the part of it on screen (`view`) when the chart scrolls sideways on a phone.
+ */
+export function clampTip(x: number, width: number, half: number, view: View = { left: 0, right: width }): number {
+  const lo = Math.max(0, view.left)
+  const hi = Math.min(width, view.right)
+  const inView = hi - lo <= half * 2 ? (lo + hi) / 2 : Math.min(Math.max(x, lo + half), hi - half)
+  return width <= half * 2 ? width / 2 : Math.min(Math.max(inView, half), width - half)
+}
+
+/** Above its point, or below it when the point is too near the top of the chart for the tooltip to fit. */
+export const tipPlace = (y: number): "above" | "below" => (y < TIP_ROOM ? "below" : "above")
+
+/** The part of the chart box on screen, in the box's own pixels. All of it unless the chart scrolls inside its card. */
+function onScreen(box: HTMLElement): View {
+  const inner = box.getBoundingClientRect()
+  const outer = (box.parentElement ?? box).getBoundingClientRect()
+  return { left: outer.left - inner.left, right: outer.right - inner.left }
 }
 
 function blockPath(x0: number, x1: number, top: number): string {
@@ -137,13 +156,14 @@ function Overlay({ f, top, guide, dots }: OverlayProps) {
   )
 }
 
-type TipProps = { block: Block; f: ChartFrame; width: number; spot: (t: number) => number }
+type TipProps = { block: Block; f: ChartFrame; width: number; view: View; spot: (t: number) => number }
 
-/** The hover tooltip over a block's top edge, kept inside the chart's width. */
-function BlockTip({ block, f, width, spot }: TipProps) {
+/** The hover tooltip over a block's top edge, kept inside the chart's width and the part of it on screen. */
+function BlockTip({ block, f, width, view, spot }: TipProps) {
   const scale = width / W
+  const y = f.y(block.rate) * scale
   return (
-    <Tooltip x={clampTip(((f.x(block.from) + f.x(block.to)) / 2) * scale, width, TIP_HALF)} y={f.y(block.rate) * scale}>
+    <Tooltip x={clampTip(((f.x(block.from) + f.x(block.to)) / 2) * scale, width, TIP_HALF, view)} y={y} place={tipPlace(y)}>
       <span className="curve-tip-head">
         <strong>{block.name}</strong>
         <span className="curve-num">{`${block.rate.toFixed(2)}%`}</span>
@@ -158,11 +178,12 @@ export function BlocksChart(props: BlocksChartProps) {
   const { now, then, spot, emphasis, pressed, labels, dots, guide, motionKey, onSelect, onHover } = props
   const f = chartFrame(props.curve, props.curveThen, [...now, ...then].map((b) => b.rate))
   const box = useRef<HTMLDivElement>(null)
-  const [tip, setTip] = useState<{ name: string; width: number } | null>(null)
+  const [tip, setTip] = useState<{ name: string; width: number; view: View } | null>(null)
   const tipBlock = tip ? now.find((b) => b.name === tip.name) : undefined
   const top = labels === "top" && now.length > 0 ? now.reduce((a, b) => (b.rate > a.rate ? b : a)) : null
   const hover = (name: string | null) => {
-    setTip(name === null ? null : { name, width: box.current?.clientWidth ?? 0 })
+    const el = box.current
+    setTip(name === null || !el ? null : { name, width: el.clientWidth, view: onScreen(el) })
     onHover(name)
   }
   return (
@@ -188,7 +209,7 @@ export function BlocksChart(props: BlocksChartProps) {
           </g>
           <Overlay f={f} top={top} guide={guide} dots={dots} />
         </svg>
-        {tip && tipBlock && <BlockTip block={tipBlock} f={f} width={tip.width} spot={spot} />}
+        {tip && tipBlock && <BlockTip block={tipBlock} f={f} width={tip.width} view={tip.view} spot={spot} />}
       </div>
     </figure>
   )

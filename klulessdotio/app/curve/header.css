@@ -55,7 +55,8 @@
   margin-top: 6px;
   font-size: 18px;
   line-height: 26px;
-  color: var(--curve-soft);
+  /* On the sky, not a card: the site's sky soft, which holds 4.5:1 over the brightest sky */
+  color: var(--soft);
 }
 
 .curve .curve-dates {
@@ -97,7 +98,7 @@
   gap: 8px;
   font-size: 13px;
   line-height: 16px;
-  color: var(--curve-soft);
+  color: var(--soft);
 }
 
 /* Popovers: the calendar and the add-a-cut picker */

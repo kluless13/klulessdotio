@@ -70,7 +70,8 @@
   font-weight: 500;
   line-height: 24px;
 }
-.curve .curve-split-id {
+.curve .curve-split-id,
+.curve .curve-belly-chart-head .curve-split-id {
   font-size: 13px;
   line-height: 18px;
   color: var(--curve-soft);
@@ -160,5 +161,17 @@
   .curve .curve-steep-trade {
     margin-right: 0;
     margin-bottom: 44px;
+  }
+}
+
+/* The term premium chart is drawn about 650 wide and scales down to fit, so its text is set larger to read at 9 to 14px once scaled */
+@media (max-width: 680px) {
+  .curve .curve-tp-chart text {
+    font-size: 15px;
+  }
+}
+@media (max-width: 520px) {
+  .curve .curve-tp-chart text {
+    font-size: 21px;
   }
 }

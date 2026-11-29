@@ -189,4 +189,8 @@
   .curve .curve-chart-inner {
     min-width: 620px;
   }
+  /* The scroller clips above its top, so a tooltip for a tall block drops below the block's top edge instead */
+  .curve .curve-chart .curve-tooltip[data-place="below"] {
+    transform: translate(-50%, 10px);
+  }
 }

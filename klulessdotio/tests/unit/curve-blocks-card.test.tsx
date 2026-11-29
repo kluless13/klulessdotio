@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
-import { clampTip } from "@/components/curve/BlocksChart"
+import { clampTip, tipPlace } from "@/components/curve/BlocksChart"
 import { CurveView } from "@/components/curve/CurveView"
 import { parseTenor, tenorLabel } from "@/lib/curve/tenor"
 import { viewProps } from "./curve-fixture"
@@ -88,6 +88,20 @@ describe("blocks chart", () => {
     expect(clampTip(590, 600, 100)).toBe(500)
     expect(clampTip(300, 600, 100)).toBe(300)
     expect(clampTip(50, 150, 100)).toBe(75)
+  })
+
+  it("keeps the tooltip inside the part of a scrolled chart that is on screen", () => {
+    // A 620px chart scrolled so 200 to 556 shows: the tip stays in that window, and in the chart.
+    expect(clampTip(250, 620, 100, { left: 200, right: 556 })).toBe(300)
+    expect(clampTip(540, 620, 100, { left: 200, right: 556 })).toBe(456)
+    expect(clampTip(600, 620, 100, { left: 480, right: 836 })).toBe(520)
+  })
+
+  it("drops the tooltip below a block whose top is too near the top of the chart", () => {
+    expect(tipPlace(20)).toBe("below")
+    expect(tipPlace(109)).toBe("below")
+    expect(tipPlace(110)).toBe("above")
+    expect(tipPlace(240)).toBe("above")
   })
 })
 
