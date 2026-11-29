@@ -3,7 +3,7 @@ import { ordinal } from "./copy/format"
 import { RULE_ENTER_HIGH, RULE_ENTER_LOW, RULE_LEAVE_HIGH, RULE_LEAVE_LOW } from "./math"
 import type { Seg } from "./query"
 import type { CurveSnapshot, Signal } from "./types"
-import { formatNum, type NumFormat } from "@/components/curve/Num"
+import { formatNum, type NumFormat } from "./num"
 
 export type SegmentInfo = {
   seg: Seg

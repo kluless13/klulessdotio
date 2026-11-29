@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react"
 import { CurveView } from "@/components/curve/CurveView"
@@ -115,5 +116,16 @@ describe("signal strip", () => {
   it("leaves a share slot", () => {
     render(<CurveView {...viewProps()} />)
     expect(strip().querySelector("[data-slot='share']")).not.toBeNull()
+  })
+})
+
+describe("keyboard focus", () => {
+  // jsdom does not load the stylesheets, so check the rule's source: it must keep the ring and the glow on the selected tab.
+  it("keeps the focus ring on the selected tab", () => {
+    const css = readFileSync("app/curve/segments.css", "utf8")
+    const rule = css.match(/\.curve \.curve-tab\[aria-pressed="true"\]:focus-visible\s*\{([^}]*)\}/)
+    expect(rule).not.toBeNull()
+    expect(rule![1]).toContain("var(--curve-focus)")
+    expect(rule![1]).toContain("var(--seg)")
   })
 })

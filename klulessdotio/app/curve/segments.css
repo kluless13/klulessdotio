@@ -39,6 +39,10 @@
   background: var(--curve-panel);
   box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--seg) 55%, transparent), 0 10px 28px color-mix(in srgb, var(--seg) 22%, transparent);
 }
+/* Keeps the segment glow and adds the keyboard ring; the controls.css focus rule alone is outranked by the selected state */
+.curve .curve-tab[aria-pressed="true"]:focus-visible {
+  box-shadow: var(--curve-focus), 0 10px 28px color-mix(in srgb, var(--seg) 22%, transparent);
+}
 .curve .curve-tab-head,
 .curve .curve-meter-head,
 .curve .curve-meter-scale,
