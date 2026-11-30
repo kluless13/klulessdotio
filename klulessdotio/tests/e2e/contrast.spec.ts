@@ -265,3 +265,127 @@ function measureFace(el: Element) {
   const text = rgb(style.color)
   return Math.min(...stops.map((stop) => ratio(text, stop)))
 }
+
+type Layer = number[][]
+
+// Runs in the page: like measureSheet, but reads color(srgb …) from color-mix, gradient stops, SVG fills and opacity,
+// which the curve's tinted fills and charts use. Returns the worst text ratio per element and the worst ratio of each
+// non-text mark (the focus ring and the segment lines) over the card.
+function measureCurve({ skies, selector }: { skies: number[][]; selector: string }) {
+  const one = (value: string): number[] | null => {
+    const srgb = value.match(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.e-]+))?\)/)
+    if (srgb) return [Number(srgb[1]) * 255, Number(srgb[2]) * 255, Number(srgb[3]) * 255, srgb[4] === undefined ? 1 : Number(srgb[4])]
+    const m = value.match(/rgba?\(([^)]+)\)/)
+    if (!m) return null
+    const [r, g, b, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number)
+    return [r, g, b, a]
+  }
+  const all = (value: string): number[][] => (value.match(/color\(srgb[^)]*\)|rgba?\([^)]*\)/g) ?? []).map((c) => one(c)!)
+  const over = (top: number[], under: number[]) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3]))
+  const lum = (c: number[]) => {
+    const [r, g, b] = c.map((v) => {
+      const s = v / 255
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const ratio = (a: number[], b: number[]) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05)
+  const sheet = document.querySelector(selector) as HTMLElement
+  // Each element's own background: its colour, or every stop of its gradient.
+  const layerOf = (el: Element): Layer => {
+    const style = getComputedStyle(el)
+    const stops = style.backgroundImage.includes("gradient") ? all(style.backgroundImage) : []
+    if (stops.length) return stops
+    const colour = one(style.backgroundColor)
+    return colour && colour[3] > 0 ? [colour] : []
+  }
+  const chain = (el: Element) => {
+    const out: Element[] = []
+    for (let cur: Element | null = el; cur; cur = cur === sheet ? null : cur.parentElement) out.push(cur)
+    return out
+  }
+  const backs = (el: Element) =>
+    skies.flatMap((sky) =>
+      [...chain(el)].reverse().reduce<number[][]>((bgs, cur) => {
+        const layer = layerOf(cur)
+        return layer.length ? bgs.flatMap((bg) => layer.map((c) => over(c, bg))) : bgs
+      }, [sky]),
+    )
+  const opacity = (el: Element) => chain(el).reduce((a, cur) => a * Number(getComputedStyle(cur).opacity), 1)
+
+  const text: { label: string; worst: number }[] = []
+  const walker = document.createTreeWalker(sheet, NodeFilter.SHOW_TEXT)
+  const seen = new Set<Element>()
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement
+    if (!el || seen.has(el) || !node.textContent?.trim() || el.getClientRects().length === 0) continue
+    seen.add(el)
+    const style = getComputedStyle(el)
+    // Screen-reader-only text is not seen; disabled controls (grey calendar days) are exempt from 1.4.3
+    if (style.visibility === "hidden" || el.closest(".curve-visually-hidden, .sr-only, :disabled")) continue
+    const svg = el instanceof SVGElement
+    const ink = one(svg ? style.fill : style.color)
+    if (!ink) continue
+    const alpha = ink[3] * (svg ? Number(style.fillOpacity) : 1) * opacity(el)
+    if (alpha === 0) continue
+    const colour = [ink[0], ink[1], ink[2], alpha]
+    const worst = Math.min(...backs(el).map((bg) => ratio(over(colour, bg), bg)))
+    text.push({ label: `${el.tagName.toLowerCase()}.${String(el.getAttribute("class") ?? "")} "${(el.textContent ?? "").trim().slice(0, 30)}"`, worst })
+  }
+
+  // Non-text marks on a card: the keyboard focus ring and each segment's line colour.
+  const card = sheet.querySelector(".curve-card") as HTMLElement
+  const vars = getComputedStyle(card)
+  const hex = (value: string) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16)).concat(1)
+  const marks: [string, number[]][] = [
+    ["focus ring", one(vars.getPropertyValue("--curve-focus"))!],
+    ["selection ring", one(vars.getPropertyValue("--curve-ring"))!],
+    ...["front", "belly", "long"].map((seg): [string, number[]] => [`${seg} line`, hex(vars.getPropertyValue(`--curve-${seg}`).trim())]),
+  ]
+  const nonText = marks.map(([label, colour]) => ({ label, worst: Math.min(...backs(card).map((bg) => ratio(over(colour, bg), bg))) }))
+  return { text, nonText }
+}
+
+test.describe("Curve contrast", () => {
+  for (const [tone, hour] of [["day", 12], ["night", 22]] as const) {
+    test(`curve text passes 4.5:1 and its marks 3:1 in ${tone}`, async ({ page }) => {
+      await page.goto(`/curve?hour=${hour}&weather=clear`)
+      await expect(page.locator(".curve")).toHaveAttribute("data-tone", tone)
+      await page.locator("[data-block]").nth(1).click({ force: true })
+      await expect(page.locator("#blocks .curve-side")).toBeVisible()
+      for (const seg of ["Front end", "Belly", "Long end"]) {
+        await page.getByRole("group", { name: "Segment" }).getByRole("button").filter({ hasText: seg }).click()
+        await expect(page.getByRole("heading", { name: `${seg} signal` })).toBeVisible()
+        await expect(async () => {
+          const skies = await sampleSky(page, ".curve-main")
+          const { text, nonText } = await page.evaluate(measureCurve, { skies, selector: ".curve-main" })
+          expect(text.length, `${tone} ${seg} text count`).toBeGreaterThan(60)
+          const failing = text.filter((r) => r.worst < 4.5).map((r) => `${r.label} ${r.worst.toFixed(2)}`)
+          expect(failing, `${tone} ${seg} text`).toEqual([])
+          expect(nonText.filter((r) => r.worst < 3).map((r) => `${r.label} ${r.worst.toFixed(2)}`), `${tone} ${seg} marks`).toEqual([])
+        }).toPass({ timeout: 15000 })
+      }
+
+      // Popovers and the tooltip sit over the page, so each is measured while open
+      const measureOpen = async (name: string, min: number) => {
+        await expect(async () => {
+          const skies = await sampleSky(page, ".curve-main")
+          const { text } = await page.evaluate(measureCurve, { skies, selector: ".curve-main" })
+          expect(text.length, `${tone} ${name} text count`).toBeGreaterThan(min)
+          expect(text.filter((r) => r.worst < 4.5).map((r) => `${r.label} ${r.worst.toFixed(2)}`), `${tone} ${name}`).toEqual([])
+        }).toPass({ timeout: 15000 })
+      }
+      await page.locator(".curve-asof").click()
+      await expect(page.locator("#curve-asof-picker")).toBeVisible()
+      await measureOpen("date picker", 60)
+      await page.keyboard.press("Escape")
+      await page.locator("#blocks").getByRole("button", { name: "Share" }).click()
+      await expect(page.getByRole("menuitem", { name: "Copy as image" })).toBeVisible()
+      await measureOpen("share menu", 60)
+      await page.keyboard.press("Escape")
+      await page.locator("[data-block]").nth(2).locator(".curve-block-fill").hover({ force: true, position: { x: 10, y: 6 } })
+      await expect(page.locator(".curve-chart .curve-tooltip")).toBeVisible()
+      await measureOpen("tooltip", 60)
+    })
+  }
+})

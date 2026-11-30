@@ -1,0 +1,130 @@
+.curve .curve-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 70px 64px;
+}
+
+.curve .curve-note {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px 64px;
+}
+
+@media (max-width: 760px) {
+  .curve .curve-main {
+    padding: 0 16px 48px;
+  }
+}
+
+/* Chart colours follow the sky: night by default, day when the tone says so. Axis text is kept at 0.66 or more so it passes AA on the tiles. */
+.curve {
+  --curve-ink: #fff;
+  --curve-grid: rgba(255, 255, 255, 0.1);
+  --curve-axis: rgba(255, 255, 255, 0.66);
+  --curve-surface: #10162a;
+  --curve-tip-bg: #1d2845;
+  --curve-tip-ink: #fff;
+  --curve-tip-border: rgba(255, 255, 255, 0.16);
+  /* Text: soft is kept at 0.72 or more so it passes AA on the frosted cards */
+  --curve-soft: rgba(255, 255, 255, 0.74);
+  --curve-faint: rgba(255, 255, 255, 0.66);
+  --curve-line: rgba(255, 255, 255, 0.1);
+  --curve-then: rgba(255, 255, 255, 0.5);
+  /* Segments: night tints are lighter so lines and swatches hold 3:1 on the dark cards. Kept equal to lib/curve/colors.ts by a unit test */
+  --curve-front: #f08a55;
+  --curve-belly: #4fbf8c;
+  --curve-long: #8c9bf5;
+  /* Surfaces */
+  --curve-card: rgba(255, 255, 255, 0.06);
+  --curve-card-border: rgba(255, 255, 255, 0.1);
+  --curve-card-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  --curve-panel: rgba(255, 255, 255, 0.06);
+  --curve-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --curve-well: rgba(255, 255, 255, 0.05);
+  --curve-pop: #1d2845;
+  --curve-pop-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 16px 40px rgba(0, 0, 0, 0.4);
+  /* Controls */
+  --curve-track: rgba(255, 255, 255, 0.07);
+  --curve-thumb: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1));
+  --curve-control: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.08));
+  --curve-control-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --curve-chip: rgba(255, 255, 255, 0.1);
+  --curve-chip-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  /* Neutral selection: a soft ink ring and a lift, never a black outline. The ring holds 3:1 on the cards */
+  --curve-ring: 0 0 0 1.5px rgba(255, 255, 255, 0.46), 0 2px 6px rgba(0, 0, 0, 0.3);
+  /* Keyboard focus: the same soft ring, wider and stronger, in place of the site's ink outline */
+  --curve-focus: 0 0 0 2px rgba(255, 255, 255, 0.72), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --curve-solid: #fff;
+  --curve-solid-ink: #101a2e;
+  --curve-primary: linear-gradient(180deg, #fff, #e3e8f0);
+  --curve-primary-ink: #101a2e;
+}
+:root.day .curve:not([data-tone]),
+.curve[data-tone="day"] {
+  --curve-ink: #101a2e;
+  --curve-grid: rgba(16, 26, 46, 0.08);
+  --curve-axis: rgba(16, 26, 46, 0.66);
+  --curve-surface: #fff;
+  --curve-tip-bg: #101a2e;
+  --curve-tip-ink: #fff;
+  --curve-tip-border: transparent;
+  --curve-soft: rgba(16, 26, 46, 0.74);
+  --curve-faint: rgba(16, 26, 46, 0.66);
+  --curve-line: rgba(16, 26, 46, 0.08);
+  --curve-then: rgba(16, 26, 46, 0.4);
+  /* Day tints are deep enough that lines, swatches and markers hold 3:1 on the frosted cards. Equal to lib/curve/colors.ts, which the share PNG uses */
+  --curve-front: #b84d1c;
+  --curve-belly: #2a7a57;
+  --curve-long: #3b4fc4;
+  --curve-card: #ffffff8c;
+  --curve-card-border: #ffffffcc;
+  --curve-card-shadow: 0 1px 2px rgba(20, 30, 60, 0.06), 0 12px 30px rgba(20, 30, 60, 0.08);
+  --curve-panel: rgba(255, 255, 255, 0.72);
+  --curve-panel-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(20, 30, 60, 0.06);
+  --curve-well: rgba(16, 26, 46, 0.04);
+  --curve-pop: #fff;
+  --curve-pop-shadow: 0 0 0 1px rgba(16, 26, 46, 0.12), 0 16px 40px rgba(20, 30, 60, 0.16);
+  --curve-track: rgba(255, 255, 255, 0.35);
+  --curve-thumb: linear-gradient(180deg, #fff, #f3f5f8);
+  --curve-control: linear-gradient(180deg, #fff, #f3f5f8);
+  --curve-control-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(16, 26, 46, 0.12), 0 1px 2px rgba(16, 26, 46, 0.1);
+  --curve-chip: rgba(255, 255, 255, 0.85);
+  --curve-chip-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --curve-ring: 0 0 0 1.5px rgba(16, 26, 46, 0.55), 0 2px 6px rgba(20, 30, 60, 0.14);
+  --curve-focus: 0 0 0 2px rgba(16, 26, 46, 0.75), 0 2px 6px rgba(20, 30, 60, 0.14);
+  --curve-solid: #101a2e;
+  --curve-solid-ink: #fff;
+  --curve-primary: linear-gradient(180deg, #2b3650, #141b2c);
+  --curve-primary-ink: #fff;
+}
+
+/* Numbers are the one place the site uses a mono face */
+.curve .curve-num {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.curve .curve-grid {
+  stroke: var(--curve-grid);
+  stroke-width: 1;
+}
+.curve .curve-axis-text {
+  fill: var(--curve-axis);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.curve .curve-tooltip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 10px));
+  padding: 6px 10px;
+  border: 1px solid var(--curve-tip-border);
+  border-radius: 8px;
+  background: var(--curve-tip-bg);
+  color: var(--curve-tip-ink);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}

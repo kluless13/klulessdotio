@@ -1,0 +1,55 @@
+/* Front end cards at phone and tablet widths: bodies stack and charts fit the card (drawn in real pixels by fitFrame). Loaded after the other front sheets. */
+
+@media (max-width: 960px) {
+  .curve .curve-front-card {
+    padding: 24px 20px;
+  }
+  .curve .curve-front-head {
+    flex-direction: column;
+  }
+  .curve .curve-front-body {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .curve .curve-front-chart,
+  .curve .curve-bills-ladder,
+  .curve .curve-bills-chart,
+  .curve .curve-stir {
+    flex: none;
+    width: 100%;
+  }
+  .curve .curve-expect-side,
+  .curve .curve-pricing,
+  .curve .curve-bills-read,
+  .curve .curve-walk {
+    flex: none;
+    width: 100%;
+    padding-top: 0;
+  }
+  .curve .curve-bills-read {
+    padding-bottom: 0;
+  }
+  .curve .curve-range {
+    max-width: 100%;
+  }
+  .curve .curve-range-pop {
+    right: auto;
+    left: 0;
+    width: min(340px, calc(100vw - 72px));
+  }
+}
+
+/* Chart notes, here and in the long end's term premium chart. A phone's narrow plot leaves room for one row of Fed
+   move labels, so the stacked rows drop like any label that doesn't fit: the dashed line stays, and the full list
+   stays in each chart's accessible notes. A halo in the card colour keeps a note readable where it crosses the line. */
+@media (max-width: 520px) {
+  .curve .curve-chart-svg .curve-mark-text[data-row]:not([data-row="0"]) {
+    display: none;
+  }
+  .curve .curve-chart-svg :is(.curve-mark-text, .curve-chart-label) {
+    stroke: var(--curve-surface);
+    stroke-width: 6px;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+}

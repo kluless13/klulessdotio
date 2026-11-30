@@ -1,0 +1,131 @@
+/* The share button, its menu and toast, matched to the Paper board "v2 / front end open". Colours come from the curve tokens, so day and night both hold AA. */
+
+/* Shared cards are link targets: keep them clear of the top edge when a link scrolls to them */
+.curve :is(#blocks, #front-signal, #belly-signal, #long-signal, #expect, #bills, #steepener, #move) {
+  scroll-margin-top: 24px;
+}
+
+.curve .curve-share {
+  position: relative;
+  display: flex;
+}
+.curve .curve-share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--curve-control);
+  box-shadow: var(--curve-control-shadow);
+  color: var(--curve-ink);
+}
+.curve .curve-share-button[aria-expanded="true"] {
+  box-shadow: var(--curve-ring);
+}
+
+/* The menu opens upward from the button, which sits bottom right on every card */
+.curve .curve-share-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(260px, calc(100vw - 64px));
+  padding: 6px;
+  border-radius: 14px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transform-origin: bottom right;
+}
+.curve .curve-share-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--curve-ink);
+  text-align: left;
+  text-decoration: none;
+}
+.curve .curve-share-item:hover {
+  background: var(--curve-well);
+}
+.curve .curve-share-item:focus-visible {
+  outline: none;
+  background: var(--curve-well);
+  box-shadow: var(--curve-focus);
+}
+.curve .curve-share-item svg {
+  flex-shrink: 0;
+}
+.curve .curve-share-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.curve .curve-share-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.curve .curve-share-hint {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+
+/* Where the clipboard is out of reach: the link, selected, to copy by hand */
+.curve .curve-share-manual {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  width: min(340px, calc(100vw - 64px));
+  padding: 6px;
+  border-radius: 12px;
+}
+.curve .curve-share-manual input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--curve-well);
+  color: var(--curve-ink);
+  font-size: 12px;
+  line-height: 16px;
+}
+.curve .curve-share-manual input:focus-visible {
+  outline: none;
+  box-shadow: var(--curve-focus);
+}
+
+/* Always in the page so screen readers hear it change; only drawn while it has text */
+.curve .curve-share-toast {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--curve-solid);
+  color: var(--curve-solid-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+}
+.curve .curve-share-toast:empty {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .curve .curve-share-toast {
+    transition: none;
+  }
+}

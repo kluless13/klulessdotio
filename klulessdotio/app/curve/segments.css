@@ -1,0 +1,330 @@
+/* Segment switcher and signal strips, matched to the Paper boards "v2 / front end open", "v2 / belly open" and "v2 / long end open" */
+
+.curve .curve-tabs {
+  display: flex;
+  gap: 14px;
+  padding-top: 12px;
+}
+.curve .curve-tab--front,
+.curve .curve-strip--front {
+  --seg: var(--curve-front);
+}
+.curve .curve-tab--belly,
+.curve .curve-strip--belly {
+  --seg: var(--curve-belly);
+}
+.curve .curve-tab--long,
+.curve .curve-strip--long {
+  --seg: var(--curve-long);
+}
+.curve .curve-tab {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--curve-card-border);
+  border-radius: 28px;
+  background: var(--curve-card);
+  box-shadow: var(--curve-card-shadow);
+  color: var(--curve-ink);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
+}
+.curve .curve-tab[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--curve-panel);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--seg) 55%, transparent), 0 10px 28px color-mix(in srgb, var(--seg) 22%, transparent);
+}
+/* Keeps the segment glow and adds the keyboard ring; the controls.css focus rule alone is outranked by the selected state */
+.curve .curve-tab[aria-pressed="true"]:focus-visible {
+  box-shadow: var(--curve-focus), 0 10px 28px color-mix(in srgb, var(--seg) 22%, transparent);
+}
+.curve .curve-tab-head,
+.curve .curve-meter-head,
+.curve .curve-meter-scale,
+.curve .curve-strip-pct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.curve .curve-tab-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.curve .curve-swatch {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--seg);
+}
+.curve .curve-tab-range {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--curve-faint);
+}
+.curve .curve-tab-value,
+.curve .curve-strip-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+.curve .curve-tab-value .curve-num {
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 40px;
+}
+.curve .curve-tab-caption,
+.curve .curve-strip-caption {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-tab-empty {
+  font-size: 22px;
+  line-height: 40px;
+  color: var(--curve-soft);
+}
+
+/* Meter */
+.curve .curve-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.curve .curve-meter-head {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--curve-faint);
+}
+.curve .curve-meter-label {
+  font-weight: 600;
+  color: var(--curve-ink);
+}
+.curve .curve-meter-track {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--curve-well);
+}
+.curve .curve-meter-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--seg) 30%, transparent);
+}
+.curve .curve-meter-band--low {
+  left: 0;
+  border-radius: 4px 0 0 4px;
+}
+.curve .curve-meter-band--high {
+  border-radius: 0 4px 4px 0;
+}
+.curve .curve-meter-edge {
+  position: absolute;
+  top: -2px;
+  width: 1px;
+  height: 12px;
+  background: var(--curve-then);
+}
+.curve .curve-meter-marker {
+  position: absolute;
+  top: -4px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--curve-surface);
+  border-radius: 50%;
+  background: var(--seg);
+  box-shadow: 0 1px 3px rgba(16, 26, 46, 0.25);
+  transform: translateX(-50%);
+}
+.curve .curve-meter-scale {
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--curve-faint);
+}
+
+/* Section and strip */
+.curve .curve-strip {
+  position: relative;
+  display: flex;
+  gap: 40px;
+  padding: 28px 32px 28px 36px;
+  border: 1px solid var(--curve-card-border);
+  border-radius: 28px;
+  background: var(--curve-card);
+  box-shadow: var(--curve-card-shadow);
+}
+.curve .curve-strip-main {
+  display: flex;
+  flex: 0 0 520px;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 100%;
+}
+.curve .curve-strip-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.curve .curve-strip-title h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--curve-soft);
+}
+.curve .curve-pill {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in srgb, var(--seg) 35%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--seg) 12%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.curve .curve-strip-value .curve-num {
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 48px;
+}
+.curve .curve-strip-caption {
+  font-size: 16px;
+  line-height: 20px;
+}
+.curve .curve-strip-read {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+.curve .curve-strip-side {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 0 52px 0 32px;
+  border-left: 1px solid var(--curve-line);
+}
+.curve .curve-strip-pct {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+.curve .curve-strip-pct .curve-num {
+  color: var(--curve-ink);
+  font-weight: 400;
+}
+.curve .curve-strip-side .curve-meter-head {
+  display: none;
+}
+.curve .curve-strip-side .curve-meter-track {
+  height: 12px;
+  border-radius: 6px;
+}
+.curve .curve-alerts-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 4px;
+}
+/* One grid for every row, so the dates line up whether or not they carry a year */
+.curve .curve-alerts {
+  display: grid;
+  grid-template-columns: 6px max-content minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 6px;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.curve .curve-alerts.is-open {
+  max-height: 168px;
+  padding-right: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.curve .curve-alert {
+  display: contents;
+  font-size: 13px;
+  line-height: 16px;
+}
+.curve .curve-alert > span {
+  align-self: center;
+  font-size: 13px;
+  line-height: 16px;
+}
+.curve .curve-alerts-more {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--curve-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.curve .curve-alerts-more:hover {
+  color: var(--curve-ink);
+}
+.curve .curve-alert-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--seg);
+}
+.curve .curve-alert-day {
+  white-space: nowrap;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  color: var(--curve-faint);
+}
+.curve .curve-strip-rule {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--curve-faint);
+}
+/* The share menu, bottom right */
+.curve .curve-strip-share {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+}
+
+@media (max-width: 960px) {
+  .curve .curve-tabs {
+    flex-direction: column;
+  }
+  .curve .curve-strip {
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 20px 72px;
+  }
+  .curve .curve-strip-main {
+    flex-basis: auto;
+  }
+  .curve .curve-strip-side {
+    padding: 20px 0 0;
+    border-top: 1px solid var(--curve-line);
+    border-left: 0;
+  }
+}

@@ -17,6 +17,8 @@ const nextConfig = {
       "/writing/[slug]/opengraph-image": ["./assets/**/*", "./content/posts/**/*", "./public/writing/**/*"],
       // Reads the posts at request time to build the sitemap list
       "/api/cron/indexnow": ["./content/posts/**/*"],
+      // The curve share PNGs read their fonts and the weather photos at request time
+      "/api/curve/card": ["./assets/fonts/**/*", "./assets/og/scenes/*.jpg"],
     },
   },
   images: {

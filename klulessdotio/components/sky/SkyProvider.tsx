@@ -98,3 +98,8 @@ export function useSky(): Sky {
   if (!sky) throw new Error("useSky must be used inside SkyProvider")
   return sky
 }
+
+/** The sky where a SkyProvider is above, or null where none is, for parts that also render on their own. */
+export function useOptionalSky(): Sky | null {
+  return useContext(Context)
+}

@@ -1,0 +1,231 @@
+/* Bills vs SOFR and STIR priced vs delivered, matched to the Paper board "v2 / front end open" */
+
+/* Bills vs SOFR */
+.curve .curve-bills-body {
+  flex-wrap: wrap;
+  gap: 32px 40px;
+}
+.curve .curve-bills-ladder {
+  flex: 0 0 340px;
+  min-width: 0;
+}
+.curve .curve-ladder td {
+  padding: 10px 8px;
+  font-size: 15px;
+}
+.curve .curve-ladder td:last-child {
+  font-size: 13px;
+  color: var(--curve-soft);
+}
+.curve .curve-ladder tr.is-lead td {
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--curve-front) 8%, transparent);
+  color: var(--curve-ink);
+}
+.curve .curve-ladder tr.is-lead td:first-child {
+  border-radius: 8px 0 0 8px;
+  font-weight: 600;
+}
+.curve .curve-ladder tr.is-lead td:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.curve .curve-ladder th {
+  padding: 0 8px 8px;
+}
+.curve .curve-rates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 12px 8px 0;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+.curve .curve-rate .curve-num {
+  color: var(--curve-ink);
+}
+.curve .curve-bills-chart {
+  display: flex;
+  flex: 1 1 320px;
+  max-width: 400px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.curve .curve-bills-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.curve .curve-bills-chart-head .curve-num {
+  font-size: 22px;
+  line-height: 28px;
+}
+.curve .curve-bills-read {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding-bottom: 44px;
+  font-size: 15px;
+  line-height: 23px;
+}
+.curve .curve-front-source {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--curve-well);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--curve-soft);
+}
+
+/* STIR priced vs delivered */
+.curve .curve-stir {
+  display: flex;
+  flex: 1 1 0;
+  max-width: 700px;
+  flex-direction: column;
+  gap: 12px;
+}
+.curve .curve-stir .curve-front-label {
+  color: var(--curve-ink);
+}
+.curve .curve-stir-plot {
+  position: relative;
+}
+.curve .curve-stir-unknown {
+  position: absolute;
+  width: 88px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--curve-soft);
+  text-align: right;
+}
+.curve .curve-stir-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  line-height: 16px;
+}
+.curve .curve-stir-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.curve .curve-stir-key {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--curve-front);
+}
+.curve .curve-stir-key.is-down {
+  background: color-mix(in srgb, var(--curve-front) 45%, transparent);
+}
+.curve .curve-walk {
+  flex: 0 1 490px;
+  gap: 14px;
+  min-width: 280px;
+  padding: 22px;
+}
+.curve .curve-walk-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.curve .curve-walk-head h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+}
+.curve .curve-walk-head span {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+.curve .curve-walk ol {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.curve .curve-walk-step {
+  display: flex;
+  gap: 12px;
+}
+.curve .curve-walk-n {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  background: var(--curve-solid);
+  color: var(--curve-solid-ink);
+  font-size: 12px;
+  line-height: 16px;
+}
+.curve .curve-walk-n.is-last {
+  box-shadow: 0 0 0 2px var(--curve-surface), 0 0 0 3.5px var(--curve-front);
+}
+.curve .curve-walk-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.curve .curve-walk-text {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--curve-soft);
+}
+.curve .curve-walk-text .curve-num {
+  color: var(--curve-ink);
+}
+.curve .curve-walk-today {
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--curve-front) 25%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--curve-front) 8%, transparent);
+}
+.curve .curve-walk-today .curve-walk-title {
+  font-size: 13px;
+  line-height: 16px;
+}
+.curve .curve-walk-today .curve-walk-text {
+  font-size: 13px;
+  line-height: 19px;
+}
+.curve .curve-walk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Ladder rows pick the tenor the chart shows */
+.curve .curve-ladder tbody tr {
+  cursor: pointer;
+}
+.curve .curve-ladder tbody tr:not(.is-lead):hover td {
+  background: color-mix(in srgb, var(--curve-ink) 4%, transparent);
+}
+.curve .curve-ladder-pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}

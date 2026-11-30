@@ -5,12 +5,10 @@ import { Check, ChevronLeft, ChevronRight, X } from "lucide-react"
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from "react"
 import { ButtonSheet } from "@/components/library/ButtonSheet"
 import { FontSheet } from "@/components/library/FontSheet"
+import { FADE, GROW } from "@/lib/motion"
 import { positionLabel, stepIndex } from "@/lib/library/navigation"
 import type { LibraryItem } from "@/lib/library/types"
 
-/** How the tile grows into the sheet and shrinks back. Tiles use it too, through LibraryView. */
-export const GROW = { duration: 0.3, ease: [0.2, 0, 0, 1] } as const
-const FADE = { duration: 0.2, ease: "easeOut" } as const
 const SWIPE_PX = 50
 const TOAST_MS = 2000
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"]), input, select, textarea'
