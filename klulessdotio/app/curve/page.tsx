@@ -4,6 +4,9 @@ import { loadSnapshot } from "@/lib/curve/load"
 import type { QueryParams } from "@/lib/curve/query"
 import { pageMetadata } from "@/lib/writing/seo"
 
+// Room for a slow FRED: each series gets up to three bounded tries before the page gives up.
+export const maxDuration = 30
+
 export const metadata = pageMetadata(
   "/curve",
   "Curve blocks",
