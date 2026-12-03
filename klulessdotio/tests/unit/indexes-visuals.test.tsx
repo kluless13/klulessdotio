@@ -1,6 +1,7 @@
-import { cleanup, render } from "@testing-library/react"
+import { cleanup, fireEvent, render } from "@testing-library/react"
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest"
 import { ChampagneBars } from "@/components/indexes/ChampagneBars"
+import { ShareButton } from "@/components/indexes/ShareButton"
 import { StormList } from "@/components/indexes/StormList"
 import { SuperBowlStrip } from "@/components/indexes/SuperBowlStrip"
 import { Timeline } from "@/components/indexes/Timeline"
@@ -85,6 +86,18 @@ describe("ChampagneBars", () => {
     expect(container.textContent).toContain("322.6")
     expect(container.textContent).toContain("down 18% on 2019")
     allHttps(container)
+  })
+})
+
+describe("ShareButton", () => {
+  it("opens the share menu with the index's card and page link", () => {
+    const { getByRole, getAllByRole } = render(<ShareButton slug="rv-shipments" />)
+    fireEvent.click(getByRole("button", { name: "Share" }))
+    const items = getAllByRole("menuitem")
+    expect(items).toHaveLength(3)
+    expect(items[1].getAttribute("href")).toBe("/api/indexes/card?id=rv-shipments")
+    expect(items[1].getAttribute("download")).toBe("1tx-rv-shipments-index.png")
+    expect(items[2].textContent).toContain("Opens this index with the latest data")
   })
 })
 

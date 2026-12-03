@@ -1,0 +1,158 @@
+/* The share button, menu and toast from the curve page, restyled for the folk indexes. The rules below copy app/curve/share.css;
+   these aliases point the curve tokens they use at the indexes tokens. On these pages the menu opens downward from the chip row. */
+
+.indexes {
+  --curve-ink: var(--ix-ink);
+  --curve-soft: var(--ix-soft);
+  --curve-well: var(--ix-well);
+  --curve-control: var(--ix-thumb);
+  --curve-control-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --curve-ring: var(--ix-ring);
+  --curve-focus: var(--ix-focus);
+  --curve-solid: #fff;
+  --curve-solid-ink: #101a2e;
+}
+:root.day .indexes:not([data-tone]),
+.indexes[data-tone="day"] {
+  --curve-control-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(16, 26, 46, 0.12), 0 1px 2px rgba(16, 26, 46, 0.1);
+  --curve-solid: #101a2e;
+  --curve-solid-ink: #fff;
+}
+.indexes .curve-pop {
+  background: var(--ix-pop);
+  box-shadow: var(--ix-pop-shadow);
+}
+
+.indexes .curve-share {
+  position: relative;
+  display: flex;
+}
+.indexes .curve-share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--curve-control);
+  box-shadow: var(--curve-control-shadow);
+  color: var(--curve-ink);
+}
+.indexes .curve-share-button[aria-expanded="true"] {
+  box-shadow: var(--curve-ring);
+}
+
+/* The menu opens upward from the button, which sits bottom right on every card */
+.indexes .curve-share-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(260px, calc(100vw - 64px));
+  padding: 6px;
+  border-radius: 14px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transform-origin: bottom right;
+}
+.indexes .curve-share-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--curve-ink);
+  text-align: left;
+  text-decoration: none;
+}
+.indexes .curve-share-item:hover {
+  background: var(--curve-well);
+}
+.indexes .curve-share-item:focus-visible {
+  outline: none;
+  background: var(--curve-well);
+  box-shadow: var(--curve-focus);
+}
+.indexes .curve-share-item svg {
+  flex-shrink: 0;
+}
+.indexes .curve-share-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.indexes .curve-share-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.indexes .curve-share-hint {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--curve-soft);
+}
+
+/* Where the clipboard is out of reach: the link, selected, to copy by hand */
+.indexes .curve-share-manual {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  width: min(340px, calc(100vw - 64px));
+  padding: 6px;
+  border-radius: 12px;
+}
+.indexes .curve-share-manual input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--curve-well);
+  color: var(--curve-ink);
+  font-size: 12px;
+  line-height: 16px;
+}
+.indexes .curve-share-manual input:focus-visible {
+  outline: none;
+  box-shadow: var(--curve-focus);
+}
+
+/* Always in the page so screen readers hear it change; only drawn while it has text */
+.indexes .curve-share-toast {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--curve-solid);
+  color: var(--curve-solid-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s ease-out;
+}
+.indexes .curve-share-toast:empty {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .indexes .curve-share-toast {
+    transition: none;
+  }
+}
+
+/* Downward here: the button sits at the top right of the chart card */
+.indexes :is(.curve-share-menu, .curve-share-manual, .curve-share-toast) {
+  top: calc(100% + 8px);
+  bottom: auto;
+}
+.indexes .curve-share-menu {
+  transform-origin: top right;
+}

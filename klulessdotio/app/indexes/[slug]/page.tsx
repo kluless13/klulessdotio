@@ -3,6 +3,7 @@ import { ChartCard } from "@/components/indexes/ChartCard"
 import { IndexHeader } from "@/components/indexes/IndexHeader"
 import { LeadTiles } from "@/components/indexes/LeadTiles"
 import { PageHead } from "@/components/indexes/PageHead"
+import { ShareButton } from "@/components/indexes/ShareButton"
 import { SideList } from "@/components/indexes/SideList"
 import { Slide } from "@/components/indexes/Slide"
 import { Sources } from "@/components/indexes/Sources"
@@ -10,6 +11,7 @@ import { StaticVisual } from "@/components/indexes/StaticVisual"
 import { StoryCard } from "@/components/indexes/StoryCard"
 import { Timeline } from "@/components/indexes/Timeline"
 import { ToneShell } from "@/components/ToneShell"
+import { isCardSlug } from "@/lib/indexes/card"
 import { INDEXES, indexBySlug } from "@/lib/indexes/catalogue"
 import { FAILED_LINE, loadIndex, loadRecessions, loadScoreboard, type IndexView } from "@/lib/indexes/load"
 import type { Recession } from "@/lib/indexes/recessions"
@@ -39,7 +41,7 @@ function Chart({ view, towerRecessions }: { view: IndexView; towerRecessions: Re
   const { def, panels, recessions, first, last, peak } = view
   if (def.panels.length === 0) return <StaticVisual def={def} recessions={towerRecessions} />
   if (!first || !last) return <p className="ix-chart-empty">{FAILED_LINE}</p>
-  return <ChartCard slug={def.slug} label={panels[0]?.panel.label ?? def.name} panels={panels} recessions={recessions} first={first} last={last} peak={peak} note={def.chartNote} />
+  return <ChartCard slug={def.slug} label={panels[0]?.panel.label ?? def.name} panels={panels} recessions={recessions} first={first} last={last} peak={peak} note={def.chartNote} actions={isCardSlug(def.slug) && view.headline ? <ShareButton slug={def.slug} /> : undefined} />
 }
 
 export default async function IndexPage({ params }: Params) {
