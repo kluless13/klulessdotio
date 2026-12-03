@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest"
 import { fixtureFetch } from "@/lib/indexes/fixtureFetch"
 import { fetchFred } from "@/lib/indexes/fred"
-import { leadSummary, peakLeads, shareRose, troughLeads, troughSummary, type Lead } from "@/lib/indexes/leads"
+import { leadSummary, peakLeads, shareMoves, shareRose, troughLeads, troughSummary, type Lead } from "@/lib/indexes/leads"
 import { addMonths, monthsBetween, ratio, smooth3 } from "@/lib/indexes/months"
 import { recessions, type Recession } from "@/lib/indexes/recessions"
 import type { Series } from "@/lib/indexes/types"
@@ -175,5 +175,17 @@ describe("lipstick", () => {
   it("the share of spending rose in 3 of 3 recessions since 1992", async () => {
     const share = ratio(await load("RSHPCS"), await load("RSXFS"))
     expect(shareRose(share, recs)).toEqual({ rose: 3, total: 3 })
+  })
+
+  it("says, per recession since 1980, whether the share rose", async () => {
+    const share = ratio(await load("RSHPCS"), await load("RSXFS"))
+    expect(shareMoves(share, recs).map((m) => [m.recession.label, m.result])).toEqual([
+      ["1980", "no data"],
+      ["1981", "no data"],
+      ["1990", "no data"],
+      ["2001", "rose"],
+      ["2008", "rose"],
+      ["2020", "rose"],
+    ])
   })
 })

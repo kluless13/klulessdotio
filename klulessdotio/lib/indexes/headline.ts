@@ -5,6 +5,9 @@ import type { Point, Series } from "./types"
 
 export type Headline = { value: string; caption: string; noRecession: boolean } | null
 
+/** The headline plus what the page needs around it: the month it counts from and the rounded change. */
+export type Turn = { headline: NonNullable<Headline>; month: string; change: number; label: string }
+
 /** Just enough of a loaded panel for the headline; `load.ts` builds the full type. */
 type Loaded = { panel: { label: string }; series: Series; failed: boolean }
 
@@ -23,25 +26,31 @@ function pick(points: Point[], better: (a: number, b: number) => boolean): Point
 }
 
 /**
- * The big number beside an index's title. Lead indexes: the change from the high of the last 5 years to the latest reading,
- * or from the 5-year low when the latest reading is the high. The Sahm rule: its latest reading. Everything else: none.
+ * Lead indexes: the change from the high of the last 5 years to the latest reading, or from the 5-year low when the latest
+ * reading is the high. The Sahm rule: its latest reading. Everything else: none.
  */
-export function headline(def: IndexDef, panels: readonly Loaded[], recs: readonly Recession[]): Headline {
+export function headlineTurn(def: IndexDef, panels: readonly Loaded[], recs: readonly Recession[]): Turn | null {
   const main = panels[0]
   if (!main || main.failed || main.series.length === 0) return null
   const latest = main.series[main.series.length - 1]
-  if (def.tier === "yardstick") return { value: signed(latest.value, 2), caption: `latest reading, ${monthLabel(latest.month)}`, noRecession: false }
+  const label = lowerFirst(main.panel.label)
+  if (def.tier === "yardstick") {
+    return { headline: { value: signed(latest.value, 2), caption: `latest reading, ${monthLabel(latest.month)}`, noRecession: false }, month: latest.month, change: 0, label }
+  }
   if (def.tier !== "lead" || def.leadMode !== "peak") return null
 
   const recent = main.series.filter((p) => p.month >= addMonths(latest.month, -(LOOKBACK - 1)))
   const high = pick(recent, (a, b) => a > b)
-  const label = lowerFirst(main.panel.label)
   if (high.month === latest.month) {
     const low = pick(recent, (a, b) => a < b)
     const change = Math.round(((latest.value - low.value) / low.value) * 100)
-    return { value: `+${change}%`, caption: `${label} since ${monthLabel(low.month)}`, noRecession: false }
+    return { headline: { value: `+${change}%`, caption: `${label} since ${monthLabel(low.month)}`, noRecession: false }, month: low.month, change, label }
   }
   const change = Math.round(((latest.value - high.value) / high.value) * 100)
   const noRecession = !recs.some((r) => r.start > high.month)
-  return { value: `${signed(change, 0)}%`, caption: `${label} since ${monthLabel(high.month)}${noRecession ? ", with no recession" : ""}`, noRecession }
+  const caption = `${label} since ${monthLabel(high.month)}${noRecession ? ", with no recession" : ""}`
+  return { headline: { value: `${signed(change, 0)}%`, caption, noRecession }, month: high.month, change, label }
 }
+
+/** The big number beside an index's title. */
+export const headline = (def: IndexDef, panels: readonly Loaded[], recs: readonly Recession[]): Headline => headlineTurn(def, panels, recs)?.headline ?? null

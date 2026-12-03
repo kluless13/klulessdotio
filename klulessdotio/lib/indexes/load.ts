@@ -1,8 +1,8 @@
 import { INDEXES, indexBySlug, type IndexDef, type Panel } from "./catalogue"
 import { fixtureDir, fixtureFetch } from "./fixtureFetch"
 import { fetchFred } from "./fred"
-import { headline, type Headline } from "./headline"
-import { peakLeads, shareRose, troughLeads, type Lead } from "./leads"
+import { headlineTurn, type Headline, type Turn } from "./headline"
+import { peakLeads, shareMoves, shareRose, troughLeads, type Lead, type Move } from "./leads"
 import { ratio } from "./months"
 import { recessions, type Recession } from "./recessions"
 import { fetchRevenue } from "./sec"
@@ -20,12 +20,16 @@ export type IndexView = {
   leads: Lead[] | null
   troughs: Lead[] | null
   rose: Rose | null
+  moves: Move[] | null
   headline: Headline
+  /** The month the headline counts from, circled on the chart. */
+  peak: string | null
+  turn: Turn | null
   first: string | null
   last: string | null
 }
 
-export type ScoreRow = { slug: string; name: string; leads: Lead[] | null; rose: Rose | null }
+export type ScoreRow = { slug: string; name: string; leads: Lead[] | null; rose: Rose | null; moves: Move[] | null }
 
 /** Saved fixtures in dev and tests when INDEXES_FIXTURE_DIR is set, the network otherwise. */
 function defaultFetcher(): typeof fetch {
@@ -52,20 +56,20 @@ function span(panels: PanelData[]): { first: string | null; last: string | null 
 }
 
 function scores(def: IndexDef, main: PanelData | undefined, recs: Recession[], haveRecs: boolean) {
-  const none = { leads: null, troughs: null, rose: null }
+  const none = { leads: null, troughs: null, rose: null, moves: null }
   if (!haveRecs || !main || main.failed || def.tier !== "lead") return none
-  if (def.leadMode === "share-rose") return { ...none, rose: shareRose(main.series, recs) }
+  if (def.leadMode === "share-rose") return { ...none, rose: shareRose(main.series, recs), moves: shareMoves(main.series, recs) }
   const opts = { smooth: !main.panel.quarterly }
-  return { leads: peakLeads(main.series, recs, opts), troughs: troughLeads(main.series, recs, opts), rose: null }
+  return { ...none, leads: peakLeads(main.series, recs, opts), troughs: troughLeads(main.series, recs, opts) }
 }
+
+const EMPTY = { panels: [], recessions: [], leads: null, troughs: null, rose: null, moves: null, headline: null, peak: null, turn: null, first: null, last: null }
 
 /** Everything an index page needs. Null for an unknown slug. Never throws: a source that fails marks its own panel. */
 export async function loadIndex(slug: string, fetcher: typeof fetch = defaultFetcher()): Promise<IndexView | null> {
   const def = indexBySlug(slug)
   if (!def) return null
-  if (def.panels.length === 0) {
-    return { def, panels: [], recessions: [], leads: null, troughs: null, rose: null, headline: null, first: null, last: null }
-  }
+  if (def.panels.length === 0) return { def, ...EMPTY }
   const [usrec, ...results] = await Promise.allSettled([fetchFred("USREC", fetcher), ...def.panels.map((p) => fetchPanel(p, fetcher))])
   const panels = def.panels.map((panel, i): PanelData => {
     const series = settled(results[i])
@@ -73,12 +77,15 @@ export async function loadIndex(slug: string, fetcher: typeof fetch = defaultFet
   })
   const recs = recessions(settled(usrec))
   const haveRecs = usrec.status === "fulfilled" && usrec.value.length > 0
+  const turn = headlineTurn(def, panels, recs)
   return {
     def,
     panels,
     recessions: recs,
     ...scores(def, panels[0], recs, haveRecs),
-    headline: headline(def, panels, recs),
+    headline: turn?.headline ?? null,
+    peak: turn && def.tier === "lead" ? turn.month : null,
+    turn,
     ...span(panels),
   }
 }
@@ -87,5 +94,5 @@ export async function loadIndex(slug: string, fetcher: typeof fetch = defaultFet
 export async function loadScoreboard(fetcher: typeof fetch = defaultFetcher()): Promise<ScoreRow[]> {
   const lead = INDEXES.filter((def) => def.tier === "lead")
   const views = await Promise.all(lead.map((def) => loadIndex(def.slug, fetcher)))
-  return lead.map((def, i) => ({ slug: def.slug, name: def.name, leads: views[i]?.leads ?? null, rose: views[i]?.rose ?? null }))
+  return lead.map((def, i) => ({ slug: def.slug, name: def.name, leads: views[i]?.leads ?? null, rose: views[i]?.rose ?? null, moves: views[i]?.moves ?? null }))
 }

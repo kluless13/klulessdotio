@@ -66,7 +66,20 @@ export function shareRose(share: Series, recs: Recession[]): { rose: number; tot
   return { rose: covered.filter(Boolean).length, total: covered.length }
 }
 
-const plural = (n: number) => (n === 1 ? "1 month" : `${n} months`)
+export type Move = { recession: Recession; result: "rose" | "fell" | "no data" }
+
+/** The same test as `shareRose`, one result per recession since 1980, for the scoreboard. */
+export function shareMoves(share: Series, recs: Recession[]): Move[] {
+  const values = new Map(share.map((p) => [p.month, p.value]))
+  return since1980(recs).map((recession): Move => {
+    const a = values.get(recession.peak)
+    const b = values.get(recession.trough)
+    if (a === undefined || b === undefined) return { recession, result: "no data" }
+    return { recession, result: b > a ? "rose" : "fell" }
+  })
+}
+
+const plural =(n: number) => (n === 1 ? "1 month" : `${n} months`)
 const span = (a: number, b: number) => (a === b ? plural(a) : `${a} to ${b} months`)
 
 function scope(leads: Lead[], first: string): { counted: number[]; covered: number; when: string } {

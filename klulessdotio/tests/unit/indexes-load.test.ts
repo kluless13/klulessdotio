@@ -128,6 +128,19 @@ describe("loadScoreboard", () => {
   })
 })
 
+describe("turn month and moves", () => {
+  it("RV's view carries the month its headline counts from", async () => {
+    expect((await loadIndex("rv-shipments"))?.peak).toBe("2022-01")
+    expect((await loadIndex("hemline"))?.peak).toBeNull()
+  })
+
+  it("lipstick's scoreboard row carries its per-recession moves", async () => {
+    const rows = await loadScoreboard()
+    expect(rows[2].moves?.filter((m) => m.result === "rose")).toHaveLength(3)
+    expect(rows[0].moves).toBeNull()
+  })
+})
+
 it("has the plain failure line", () => {
   expect(FAILED_LINE).toBe("The data source didn't answer. Try again later.")
 })
