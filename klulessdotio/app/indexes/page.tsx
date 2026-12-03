@@ -33,7 +33,7 @@ export default async function IndexesPage() {
   return (
     <ToneShell className="indexes">
       <main className="ix-main">
-        <PageHead />
+        <PageHead latest={last} />
         <div className="ix-layout">
           <SideList current="sahm" notes={listNotes(rows, headline)} />
           <Slide id="sahm">

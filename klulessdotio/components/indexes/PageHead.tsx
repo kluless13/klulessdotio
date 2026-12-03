@@ -1,11 +1,12 @@
-import { fmtDay, INDEX_COUNT, LIVE_COUNT } from "@/lib/indexes/view"
+import { monthLabel } from "@/lib/indexes/headline"
+import { INDEX_COUNT, LIVE_COUNT } from "@/lib/indexes/view"
 
-/** Title, one-line pitch, and the counts on the right. The date is when this cached page was last built. */
-export function PageHead() {
+/** Title, one-line pitch, and the counts on the right. `latest` is the month of the newest reading shown, left out when nothing loaded. */
+export function PageHead({ latest }: { latest: string | null }) {
   const stats = [
     { value: String(INDEX_COUNT), label: "folk indexes" },
     { value: String(LIVE_COUNT), label: "with live data" },
-    { value: fmtDay(new Date()), label: "last refreshed" },
+    ...(latest ? [{ value: monthLabel(latest), label: "latest data" }] : []),
   ]
   return (
     <header className="ix-page-head">

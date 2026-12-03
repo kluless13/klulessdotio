@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest"
 import { IndexChart } from "@/components/indexes/IndexChart"
 import { LeadTiles } from "@/components/indexes/LeadTiles"
+import { PageHead } from "@/components/indexes/PageHead"
 import { RangeChips } from "@/components/indexes/RangeChips"
 import { Scoreboard } from "@/components/indexes/Scoreboard"
 import { SideList } from "@/components/indexes/SideList"
@@ -229,11 +230,37 @@ describe("Scoreboard", () => {
     noDashes(container)
   })
 
+  it("gives a newly dated recession its own column", () => {
+    const next = { peak: "2029-12", start: "2030-01", trough: "2030-06", label: "2030" }
+    const later = rows.map((r) =>
+      r.leads ? { ...r, leads: [...r.leads, { recession: next, months: null, result: "no clear peak" as const }] } : r.moves ? { ...r, moves: [...r.moves, { recession: next, result: "rose" as const }] } : r,
+    )
+    const { container } = render(<Scoreboard rows={later} />)
+    expect([...container.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(["Index", "1980", "1981", "1990", "2001", "2008", "2020", "2030", "How early"])
+    for (const tr of container.querySelectorAll("tbody tr")) expect(tr.querySelectorAll("td.ix-pip-cell")).toHaveLength(7)
+  })
+
   it("keys an empty dot as 'no data'", () => {
     const { container } = render(<Scoreboard rows={rows} />)
     const key = container.querySelector(".ix-score-key")!.textContent ?? ""
     expect(key).toContain("no data")
     expect(key).not.toMatch(/no data yet/i)
+  })
+})
+
+describe("PageHead", () => {
+  // The page rebuilds hourly but the data is cached a day, so the build time would overstate how fresh it is.
+  it("shows the month of the latest data, not when the page was built", () => {
+    const { container } = render(<PageHead latest="2026-10" />)
+    expect(container.textContent).toContain("Oct 2026")
+    expect(container.textContent).toContain("latest data")
+    expect(container.textContent).not.toContain("last refreshed")
+  })
+
+  it("leaves the date out when no data loaded", () => {
+    const { container } = render(<PageHead latest={null} />)
+    expect(container.textContent).not.toContain("latest data")
+    expect(container.querySelectorAll(".ix-stats > div")).toHaveLength(2)
   })
 })
 

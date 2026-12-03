@@ -59,7 +59,8 @@ export default async function IndexPage({ params }: Params) {
   return (
     <ToneShell className="indexes">
       <main className="ix-main">
-        <PageHead />
+        {/* Story indexes have no series of their own, so they show the yardstick's latest month. */}
+        <PageHead latest={view.last ?? sahm?.last ?? null} />
         <div className="ix-layout">
           <SideList current={def.slug} notes={listNotes(rows, sahm?.headline ?? null)} />
           <Slide id={def.slug}>

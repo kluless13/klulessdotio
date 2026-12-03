@@ -11,6 +11,13 @@ export function called(leads: readonly Lead[]): { count: number; covered: number
   return { count: covered.filter((l) => l.result === "lead").length, covered: covered.length }
 }
 
+/** The scoreboard's columns: every recession any row was scored against, oldest first. */
+export function scoreYears(rows: readonly ScoreRow[]): string[] {
+  const recs = rows.flatMap((row) => [...(row.leads ?? []), ...(row.moves ?? [])].map((x) => x.recession))
+  const byStart = new Map(recs.map((r) => [r.start, r.label]))
+  return [...byStart.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, label]) => label)
+}
+
 /** "6 to 18 mo", "7 mo", or null when nothing counted. */
 export function leadRange(leads: readonly Lead[]): string | null {
   const months = leads.flatMap((l) => (l.result === "lead" && l.months !== null ? [l.months] : []))
