@@ -10,7 +10,7 @@ import { Sources } from "@/components/indexes/Sources"
 import { StoryCard } from "@/components/indexes/StoryCard"
 import { indexBySlug } from "@/lib/indexes/catalogue"
 import { OUR_METHOD, SHARE_METHOD } from "@/lib/indexes/content"
-import { isFalseAlarm } from "@/lib/indexes/headline"
+import { isFalseAlarm, monthLabel } from "@/lib/indexes/headline"
 import { fixtureFetch } from "@/lib/indexes/fixtureFetch"
 import { FAILED_LINE, loadIndex, loadScoreboard, type IndexView, type ScoreRow } from "@/lib/indexes/load"
 import { jumpPills, parseRange, presetsFor } from "@/lib/indexes/range"
@@ -59,6 +59,30 @@ describe("SideList", () => {
     expect((screen.getByRole("link", { name: /Sahm rule/ })).getAttribute("href")).toBe("/indexes")
   })
 
+  // On phones the list is one swipeable row; an index far down it would otherwise open with its chip off screen.
+  it("scrolls the phone chip row so the current index is in view", () => {
+    const spies = [
+      vi.spyOn(HTMLElement.prototype, "scrollWidth", "get").mockReturnValue(1200),
+      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(375),
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+        const current = this.getAttribute("aria-current") === "page"
+        const [left, width] = current ? [900, 100] : [0, 375]
+        return { left, width, right: left + width, top: 0, bottom: 0, height: 0, x: left, y: 0, toJSON: () => ({}) } as DOMRect
+      }),
+    ]
+    const set = vi.spyOn(Element.prototype, "scrollLeft", "set")
+    render(<SideList current="hemline" notes={{}} />)
+    expect(set).toHaveBeenCalledWith(900 - (375 - 100) / 2)
+    for (const s of [...spies, set]) s.mockRestore()
+  })
+
+  it("leaves the list alone when it doesn't scroll sideways, as on desktop", () => {
+    const set = vi.spyOn(Element.prototype, "scrollLeft", "set")
+    render(<SideList current="hemline" notes={{}} />)
+    expect(set).not.toHaveBeenCalled()
+    set.mockRestore()
+  })
+
   // The lead group's heading says "called", but lipstick counts something else: whether its share rose.
   it("says what lipstick's count is, since it sits under 'called'", () => {
     render(<SideList current={null} notes={listNotes(rows, null)} />)
@@ -93,6 +117,23 @@ describe("IndexChart", () => {
     expect(old.container.querySelector("circle.ix-peak")).toBeNull()
   })
 
+  it("breaks the line where months are missing instead of joining across them", () => {
+    const series = rv.panels[0].series.filter((p) => p.month < "2015-01" || p.month > "2015-12")
+    const panels = [{ ...rv.panels[0], series }]
+    const { container } = render(<IndexChart panels={panels} recessions={[]} range={range()} label="RV shipments" />)
+    const d = container.querySelector("path.ix-line")!.getAttribute("d") ?? ""
+    expect(d.match(/M/g)).toHaveLength(2)
+  })
+
+  // The svg is one image to a screen reader, so the circled points have to be in its label.
+  it("names the latest reading and the circled month in the chart's label", () => {
+    const { container } = render(<IndexChart panels={rv.panels} recessions={rv.recessions} range={range()} label="RV shipments" peak="2022-01" />)
+    const label = container.querySelector("svg")!.getAttribute("aria-label") ?? ""
+    const last = rv.panels[0].series.at(-1)!.month
+    expect(label).toMatch(new RegExp(`latest reading, ${monthLabel(last)}: \\S+`, "i"))
+    expect(label).toContain("Jan 2022")
+  })
+
   it("puts very different units on their own scales", () => {
     const panels = [rv.panels[0], { ...rv.panels[1], series: rv.panels[1].series.map((p) => ({ ...p, value: p.value * 1e6 })) }]
     const { container } = render(<IndexChart panels={panels} recessions={[]} range={range()} label="test" />)
@@ -116,6 +157,18 @@ describe("RangeChips", () => {
     expect(push).toHaveBeenCalledWith("/indexes/rv-shipments?range=10y", { scroll: false })
     fireEvent.click(screen.getByRole("button", { name: "20Y" }))
     expect(push).toHaveBeenLastCalledWith("/indexes/rv-shipments", { scroll: false })
+  })
+
+  it("opens Custom with the range on screen and the cursor in From", () => {
+    const props = { slug: "rv-shipments", presets: presetsFor(rv.first!, rv.last!), pills: [], first: rv.first!, last: rv.last! }
+    const { rerender } = render(<RangeChips {...props} range={parseRange({ range: "custom", from: "2005-01", to: "2010-01" }, rv.first!, rv.last!)} />)
+    const tenYears = parseRange({ range: "10y" }, rv.first!, rv.last!)
+    rerender(<RangeChips {...props} range={tenYears} />)
+    fireEvent.click(screen.getByRole("button", { name: "Custom" }))
+    const from = within(screen.getByRole("dialog")).getByLabelText("From") as HTMLInputElement
+    expect(from.value).toBe(tenYears.from)
+    expect((within(screen.getByRole("dialog")).getByLabelText("To") as HTMLInputElement).value).toBe(tenYears.to)
+    expect(document.activeElement).toBe(from)
   })
 
   it("custom range: rejects a bad pick with one plain line, applies a good one", () => {

@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion"
 import { linear } from "@/components/curve/charts/scale"
 import { pathFromPoints } from "@/components/curve/charts/LinePath"
-import { shareAxis, tickLabel, yScale } from "@/lib/indexes/chartScale"
+import { runs, shareAxis, tickLabel, yScale } from "@/lib/indexes/chartScale"
 import { monthLabel } from "@/lib/indexes/headline"
 import { FAILED_LINE } from "@/lib/indexes/failed"
 import type { PanelData } from "@/lib/indexes/load"
@@ -27,6 +27,7 @@ type Props = {
 const W = 820
 const H = 280
 const TWO_SCALE_LEFT = 44
+const QUARTER = 3
 
 const inRange = (series: readonly Point[], range: Range) => series.filter((p) => p.month >= range.from && p.month <= range.to)
 
@@ -35,12 +36,13 @@ function yearStep(range: Range): number {
   return months < 48 ? 1 : months < 120 ? 2 : 4
 }
 
-function Line({ points, className }: { points: readonly (readonly [number, number])[]; className: string }) {
+/** One path per source. Each unbroken stretch is its own subpath, so gaps in the data stay gaps. */
+function Line({ parts, className }: { parts: readonly (readonly (readonly [number, number])[])[]; className: string }) {
   const reduced = useReducedMotion()
   return (
     <motion.path
       className={`ix-line ${className}`}
-      d={pathFromPoints(points)}
+      d={parts.map(pathFromPoints).join("")}
       fill="none"
       strokeLinejoin="round"
       strokeLinecap="round"
@@ -109,11 +111,17 @@ export function IndexChart({ panels, recessions, range, label, peak, threshold }
   const recs = recessions.filter((r) => r.trough >= range.from && r.start <= range.to)
   const peakPoint = peak && peak >= range.from && peak <= range.to ? a.points.find((p) => p.month === peak) : undefined
   const latest = a.points[a.points.length - 1]
+  // The svg reads as one image, so the two circled points are described here.
+  const description = [
+    `${label}, ${monthLabel(range.from)} to ${monthLabel(range.to)}.`,
+    latest ? `Latest reading, ${monthLabel(latest.month)}: ${tickLabel(latest.value)}.` : "",
+    peakPoint ? `Circled: ${monthLabel(peakPoint.month)}, the month the headline counts from.` : "",
+  ]
 
   return (
     <div className="ix-chart">
       <Legend panels={panels} recessions={hasRecessions} />
-      <svg viewBox="0 0 870 310" width="100%" role="img" aria-label={`${label}, ${monthLabel(range.from)} to ${monthLabel(range.to)}`}>
+      <svg viewBox="0 0 870 310" width="100%" role="img" aria-label={description.filter(Boolean).join(" ")}>
         {recs.map((r) => {
           const x1 = x(r.start < range.from ? range.from : r.start)
           const end = addMonths(r.trough, 1)
@@ -152,7 +160,8 @@ export function IndexChart({ panels, recessions, range, label, peak, threshold }
           .sort((p, q) => (p === a ? 1 : q === a ? -1 : 0))
           .map((p) => {
             const y = yFor(p)
-            return <Line key={p.panel.label} className={`ix-line-${p.panel.color}`} points={p.points.map((pt) => [x(pt.month), y(pt.value)] as const)} />
+            const parts = runs(p.points, p.panel.quarterly ? QUARTER : 1).map((run) => run.map((pt) => [x(pt.month), y(pt.value)] as const))
+            return <Line key={p.panel.label} className={`ix-line-${p.panel.color}`} parts={parts} />
           })}
         {peakPoint ? <circle className="ix-peak" cx={x(peakPoint.month)} cy={yA(peakPoint.value)} r={4} /> : null}
         {latest ? <circle className="ix-latest" cx={x(latest.month)} cy={yA(latest.value)} r={4.5} /> : null}

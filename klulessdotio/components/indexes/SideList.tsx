@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { INDEXES, type IndexDef, type Tier } from "@/lib/indexes/catalogue"
+import { ScrollToCurrent } from "./ScrollToCurrent"
 
 type Props = { current: string | null; notes: Record<string, string> }
 
@@ -43,6 +44,7 @@ export function SideList({ current, notes }: Props) {
           </ul>
         </div>
       ))}
+      <ScrollToCurrent current={current} />
     </nav>
   )
 }

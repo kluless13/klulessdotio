@@ -28,6 +28,15 @@ export function RangeChips({ slug, range, presets, pills, first, last }: Props) 
     router.push(`/indexes/${slug}${rangeQuery(next, defaultPreset(first, last))}`, { scroll: false })
     setOpen(false)
   }
+  // Opening starts from the range on screen, not whatever was typed last time.
+  const toggle = () => {
+    if (!open) {
+      setFrom(range.from)
+      setTo(range.to)
+      setError(null)
+    }
+    setOpen(!open)
+  }
   const pickPreset = (preset: Preset) => go(parseRange({ range: preset }, first, last))
   const tryCustom = (f: string, t: string) => {
     const next = parseRange({ range: "custom", from: f, to: t }, first, last)
@@ -54,7 +63,7 @@ export function RangeChips({ slug, range, presets, pills, first, last }: Props) 
           aria-pressed={range.preset === "custom"}
           aria-expanded={open}
           aria-controls={open ? id : undefined}
-          onClick={() => setOpen((v) => !v)}
+          onClick={toggle}
         >
           Custom
         </button>
@@ -64,7 +73,8 @@ export function RangeChips({ slug, range, presets, pills, first, last }: Props) 
           <div className="ix-pop-fields">
             <label>
               <span>From</span>
-              <input type="month" value={from} min={first} max={last} onChange={(e) => setFrom(e.target.value)} />
+              {/* Focus moves into the popover the visitor just opened. */}
+              <input type="month" value={from} min={first} max={last} onChange={(e) => setFrom(e.target.value)} autoFocus />
             </label>
             <label>
               <span>To</span>

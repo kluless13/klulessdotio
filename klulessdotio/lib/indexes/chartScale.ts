@@ -1,4 +1,12 @@
 import { niceDomain } from "@/components/curve/charts/scale"
+import { monthsBetween } from "./months"
+import type { Point } from "./types"
+
+/** Unbroken stretches of a series: a step longer than `step` months starts a new one, so a line never bridges missing data. */
+export function runs(points: readonly Point[], step: number): Point[][] {
+  const starts = points.flatMap((p, i) => (i === 0 || monthsBetween(points[i - 1].month, p.month) > step ? [i] : []))
+  return starts.map((start, k) => points.slice(start, starts[k + 1]))
+}
 
 /** A round step that gives about four gridlines over `span`. */
 export function niceStep(span: number): number {
