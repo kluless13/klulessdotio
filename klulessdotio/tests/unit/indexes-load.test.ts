@@ -1,0 +1,133 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { fixtureFetch } from "@/lib/indexes/fixtureFetch"
+import { headline } from "@/lib/indexes/headline"
+import { FAILED_LINE, loadIndex, loadScoreboard, type PanelData } from "@/lib/indexes/load"
+import { indexBySlug } from "@/lib/indexes/catalogue"
+import { addMonths } from "@/lib/indexes/months"
+import type { Series } from "@/lib/indexes/types"
+
+const DIR = "tests/fixtures/indexes"
+const fixtures = fixtureFetch(DIR)
+
+/** The fixtures, except urls containing `broken` answer 500. */
+const failing = (broken: string): typeof fetch => async (input, init) => {
+  const href = typeof input === "string" ? input : input instanceof URL ? input.href : input.url
+  return href.includes(broken) ? new Response("down", { status: 500 }) : fixtures(input, init)
+}
+
+beforeEach(() => vi.stubEnv("INDEXES_FIXTURE_DIR", DIR))
+afterEach(() => vi.unstubAllEnvs())
+
+describe("loadIndex", () => {
+  it("loads RV with its headline and lead times", async () => {
+    const view = await loadIndex("rv-shipments")
+    expect(view?.headline).toEqual({ value: "−59%", caption: "travel trailers since Jan 2022, with no recession", noRecession: true })
+    expect(view?.leads?.map((l) => (l.result === "lead" ? l.months : l.result))).toEqual([18, 9, 6, 15, "no clear peak", 10])
+    expect(view?.troughs).toHaveLength(6)
+    expect(view?.panels.map((p) => p.failed)).toEqual([false, false])
+    expect(view?.first).toBe("1972-01")
+    expect(view?.recessions.length).toBeGreaterThan(6)
+  })
+
+  it("returns null for an unknown slug", async () => {
+    expect(await loadIndex("big-mac")).toBeNull()
+  })
+
+  it("marks one failed panel and still loads the other", async () => {
+    const view = await loadIndex("rv-shipments", failing("IPN336213S"))
+    expect(view?.panels[0]).toMatchObject({ failed: false })
+    expect(view?.panels[0].series.length).toBeGreaterThan(500)
+    expect(view?.panels[1]).toMatchObject({ failed: true, series: [] })
+    expect(view?.leads).not.toBeNull()
+  })
+
+  it("shows the panels without shading or leads when USREC fails", async () => {
+    const view = await loadIndex("rv-shipments", failing("USREC"))
+    expect(view?.recessions).toEqual([])
+    expect(view?.leads).toBeNull()
+    expect(view?.troughs).toBeNull()
+    expect(view?.panels.every((p) => !p.failed)).toBe(true)
+    expect(view?.headline?.value).toBe("−59%")
+  })
+
+  it("has no headline when the main panel fails", async () => {
+    const view = await loadIndex("rv-shipments", failing("IPG336214S"))
+    expect(view?.headline).toBeNull()
+    expect(view?.leads).toBeNull()
+    expect(view?.first).toBe("1972-01")
+  })
+
+  it("loads a story index with no fetch at all", async () => {
+    const spy = vi.fn(fixtures)
+    const view = await loadIndex("hemline", spy)
+    expect(spy).not.toHaveBeenCalled()
+    expect(view).toMatchObject({ panels: [], recessions: [], leads: null, headline: null, first: null, last: null })
+  })
+
+  it("lipstick reads the spending share and Estée Lauder from SEC filings", async () => {
+    const view = await loadIndex("lipstick")
+    expect(view?.rose).toEqual({ rose: 3, total: 3 })
+    expect(view?.leads).toBeNull()
+    expect(view?.panels[1].series.length).toBeGreaterThan(40)
+    expect(view?.first).toBe("1992-01")
+  })
+
+  it("the Sahm rule shows its latest reading", async () => {
+    const view = await loadIndex("sahm")
+    expect(view?.headline?.caption).toMatch(/^latest reading, [A-Z][a-z]{2} \d{4}$/)
+    expect(view?.headline?.value).toMatch(/^−?\d\.\d{2}$/)
+    expect(view?.headline?.noRecession).toBe(false)
+  })
+
+  it("never throws when every source is down", async () => {
+    const view = await loadIndex("copper", async () => new Response("down", { status: 404 }))
+    expect(view?.panels[0].failed).toBe(true)
+    expect(view?.headline).toBeNull()
+  })
+}, 20_000)
+
+describe("headline", () => {
+  const def = indexBySlug("copper")!
+  const panel = (series: Series): PanelData[] => [{ panel: def.panels[0], series, failed: false }]
+  const monthly = (from: string, values: number[]): Series => values.map((value, i) => ({ month: addMonths(from, i), value }))
+
+  it("uses a true minus sign and no decimals", () => {
+    expect(headline(def, panel(monthly("2024-01", [100, 120, 80.4])), [])?.value).toBe("−33%")
+  })
+
+  it("says nothing about recessions when one began after the peak", () => {
+    const rec = [{ peak: "2024-02", start: "2024-03", trough: "2024-04", label: "2024" }]
+    expect(headline(def, panel(monthly("2024-01", [100, 120, 90, 80])), rec)).toEqual({
+      value: "−33%",
+      caption: "copper price since Feb 2024",
+      noRecession: false,
+    })
+  })
+
+  it("counts up from the 5-year low when the latest reading is the high", () => {
+    expect(headline(def, panel(monthly("2024-01", [100, 80, 120])), [])).toEqual({ value: "+50%", caption: "copper price since Feb 2024", noRecession: false })
+  })
+
+  it("only looks back 5 years", () => {
+    const values = [500, ...Array(70).fill(100), 50]
+    expect(headline(def, panel(monthly("2015-01", values)), [])?.value).toBe("−50%")
+  })
+
+  it("is null for data and story tiers", () => {
+    expect(headline(indexBySlug("stripper")!, panel(monthly("2024-01", [1, 2])), [])).toBeNull()
+    expect(headline(indexBySlug("hemline")!, [], [])).toBeNull()
+  })
+})
+
+describe("loadScoreboard", () => {
+  it("has the 7 lead indexes in catalogue order", async () => {
+    const rows = await loadScoreboard()
+    expect(rows.map((r) => r.slug)).toEqual(["rv-shipments", "heavy-trucks", "lipstick", "copper", "cardboard-boxes", "truck-freight", "haircuts"])
+    expect(rows[2]).toMatchObject({ name: "Lipstick", leads: null, rose: { rose: 3, total: 3 } })
+    expect(rows[0].leads).toHaveLength(6)
+  })
+})
+
+it("has the plain failure line", () => {
+  expect(FAILED_LINE).toBe("The data source didn't answer. Try again later.")
+})
