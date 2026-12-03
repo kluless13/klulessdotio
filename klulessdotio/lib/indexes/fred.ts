@@ -3,11 +3,11 @@ import { fetchText } from "./fetch"
 import { CACHED, type Series } from "./types"
 
 const FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
-const FROM = "1970-01-01"
+export const FRED_FROM = "1970-01-01"
 const ID = /^[A-Z0-9]+$/
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 
-export const fredUrl = (id: string, from: string = FROM) => `${FRED_URL}?id=${id}&cosd=${from}`
+export const fredUrl = (id: string, from: string = FRED_FROM) => `${FRED_URL}?id=${id}&cosd=${from}`
 
 const toSeries = (csv: string): Series =>
   [...parseFredCsv(csv)].map(([date, value]) => ({ month: date.slice(0, 7), value })).sort((a, b) => a.month.localeCompare(b.month))
@@ -29,7 +29,7 @@ function shared(url: string, fetcher: typeof fetch): Promise<Series> {
 }
 
 /** A FRED series from 1970, or from `from` (YYYY-MM-DD), cached a day under the "indexes" tag. Callers asking at the same moment share one request. */
-export async function fetchFred(id: string, fetcher: typeof fetch = fetch, from: string = FROM): Promise<Series> {
+export async function fetchFred(id: string, fetcher: typeof fetch = fetch, from: string = FRED_FROM): Promise<Series> {
   if (!ID.test(id)) throw new Error(`Not a FRED series id: ${id}`)
   if (!DATE.test(from)) throw new Error(`Not a date: ${from}`)
   return shared(fredUrl(id, from), fetcher)

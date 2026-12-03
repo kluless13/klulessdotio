@@ -13,7 +13,7 @@ import { loadIndex } from "@/lib/indexes/load"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
-export const maxDuration = 30
+export const maxDuration = 60
 
 const CACHE = "public, s-maxage=86400, stale-while-revalidate=86400"
 const UNAVAILABLE = "Something went wrong on my end. Try again in a minute."

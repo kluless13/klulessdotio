@@ -1,9 +1,10 @@
 import { INDEXES, indexBySlug, type IndexDef, type Panel } from "./catalogue"
 import { fixtureDir, fixtureFetch } from "./fixtureFetch"
-import { fetchFred } from "./fred"
+import { FRED_FROM, fetchFred } from "./fred"
 import { headlineTurn, type Headline, type Turn } from "./headline"
 import { peakLeads, shareMoves, shareRose, troughLeads, type Lead, type Move } from "./leads"
 import { ratio } from "./months"
+import { NBER } from "./nber"
 import { recessions, type Recession } from "./recessions"
 import { fetchRevenue } from "./sec"
 import type { Series } from "./types"
@@ -45,7 +46,22 @@ async function fetchPanel(panel: Panel, fetcher: typeof fetch): Promise<Series> 
   return ratio(num, den)
 }
 
-const settled = (r: PromiseSettledResult<Series>): Series => (r.status === "fulfilled" ? r.value : [])
+const reason = (error: unknown) => (error instanceof Error ? error.message : String(error))
+
+/** The series, or none when its request failed. Failures go to the server log, since the page only shows that a line is missing. */
+function settled(r: PromiseSettledResult<Series>, source: string): Series {
+  if (r.status === "fulfilled") return r.value
+  console.error(`Folk indexes: ${source} failed: ${reason(r.reason)}`)
+  return []
+}
+
+const sourceName = (s: Panel["source"]) => (s.kind === "fred" ? s.id : s.kind === "sec" ? `SEC CIK ${s.cik}` : `${s.num}/${s.den}`)
+
+/** Recession dates from live USREC, or the bundled NBER dates from `since` when it failed or came back empty. */
+function recessionDates(usrec: PromiseSettledResult<Series>, since: string): Recession[] {
+  const live = recessions(settled(usrec, "USREC"))
+  return live.length > 0 ? live : NBER.filter((r) => r.start >= since)
+}
 
 function span(panels: PanelData[]): { first: string | null; last: string | null } {
   const loaded = panels.filter((p) => !p.failed)
@@ -72,11 +88,11 @@ export async function loadIndex(slug: string, fetcher: typeof fetch = defaultFet
   if (def.panels.length === 0) return { def, ...EMPTY }
   const [usrec, ...results] = await Promise.allSettled([fetchFred("USREC", fetcher), ...def.panels.map((p) => fetchPanel(p, fetcher))])
   const panels = def.panels.map((panel, i): PanelData => {
-    const series = settled(results[i])
+    const series = settled(results[i], sourceName(panel.source))
     return { panel, series, failed: series.length === 0 }
   })
-  const recs = recessions(settled(usrec))
-  const haveRecs = usrec.status === "fulfilled" && usrec.value.length > 0
+  const recs = recessionDates(usrec, FRED_FROM.slice(0, 7))
+  const haveRecs = recs.length > 0
   const turn = headlineTurn(def, panels, recs, haveRecs)
   return {
     def,
@@ -100,11 +116,8 @@ export async function loadScoreboard(fetcher: typeof fetch = defaultFetcher()): 
 // USREC on FRED starts in December 1854.
 const USREC_START = "1854-12-01"
 
-/** Every NBER recession, for charts with no live series of their own, like the skyscrapers. None when FRED is down. */
+/** Every NBER recession, for charts with no live series of their own, like the skyscrapers. The bundled dates when FRED is down. */
 export async function loadRecessions(fetcher: typeof fetch = defaultFetcher()): Promise<Recession[]> {
-  try {
-    return recessions(await fetchFred("USREC", fetcher, USREC_START))
-  } catch {
-    return []
-  }
+  const [usrec] = await Promise.allSettled([fetchFred("USREC", fetcher, USREC_START)])
+  return recessionDates(usrec, "0000-01")
 }
