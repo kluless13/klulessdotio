@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs"
 import { afterEach, describe, expect, it, vi } from "vitest"
+import { WORST_CASE_MS } from "@/lib/indexes/fetch"
 import { fetchFred, fredAvailable } from "@/lib/indexes/fred"
 import { fetchRevenue, parseRevenue, SEC_DEFAULT_AGENT } from "@/lib/indexes/sec"
 import { fixtureDir, fixtureFetch } from "@/lib/indexes/fixtureFetch"
@@ -50,6 +52,27 @@ describe("fetchFred", () => {
     await vi.runAllTimersAsync()
     expect(await result).toEqual([{ month: "2024-01", value: 3 }])
     expect(fetcher).toHaveBeenCalledTimes(2)
+  })
+
+  it("tries a busy source four times, with longer pauses, before giving up", async () => {
+    vi.useFakeTimers()
+    const busy = () => new Response("busy", { status: 503 })
+    const fetcher = vi.fn().mockResolvedValueOnce(busy()).mockResolvedValueOnce(busy()).mockResolvedValueOnce(busy()).mockResolvedValueOnce(csv("2024-01-01,4\n"))
+    const result = fetchFred("X", fetcher as unknown as typeof fetch)
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(fetcher).toHaveBeenCalledTimes(3)
+    await vi.runAllTimersAsync()
+    expect(await result).toEqual([{ month: "2024-01", value: 4 }])
+    expect(fetcher).toHaveBeenCalledTimes(4)
+  })
+
+  // A route that waits on a source has to outlast every try, or Vercel cuts it off before it can answer.
+  it("routes that wait on a source allow time for every try", () => {
+    expect(WORST_CASE_MS).toBe(8000 * 4 + 500 + 1500 + 4000)
+    for (const file of ["app/api/cron/indexes/route.ts", "app/api/indexes/card/route.tsx"]) {
+      const seconds = Number(/export const maxDuration = (\d+)/.exec(readFileSync(file, "utf8"))?.[1])
+      expect(seconds * 1000, file).toBeGreaterThan(WORST_CASE_MS)
+    }
   })
 
   it("does not retry a 404", async () => {

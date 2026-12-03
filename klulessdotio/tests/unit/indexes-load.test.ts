@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { fixtureFetch } from "@/lib/indexes/fixtureFetch"
 import { headline } from "@/lib/indexes/headline"
-import { FAILED_LINE, loadIndex, loadScoreboard, type PanelData } from "@/lib/indexes/load"
+import { fetchFred } from "@/lib/indexes/fred"
+import { FAILED_LINE, loadIndex, loadRecessions, loadScoreboard, type PanelData } from "@/lib/indexes/load"
+import { NBER } from "@/lib/indexes/nber"
+import { recessions } from "@/lib/indexes/recessions"
 import { indexBySlug } from "@/lib/indexes/catalogue"
 import { addMonths } from "@/lib/indexes/months"
 import type { Series } from "@/lib/indexes/types"
@@ -9,14 +12,36 @@ import type { Series } from "@/lib/indexes/types"
 const DIR = "tests/fixtures/indexes"
 const fixtures = fixtureFetch(DIR)
 
-/** The fixtures, except urls containing `broken` answer 500. */
+/** The fixtures, except urls containing `broken` answer 404, which is never retried, so these tests stay quick. */
 const failing = (broken: string): typeof fetch => async (input, init) => {
   const href = typeof input === "string" ? input : input instanceof URL ? input.href : input.url
-  return href.includes(broken) ? new Response("down", { status: 500 }) : fixtures(input, init)
+  return href.includes(broken) ? new Response("down", { status: 404 }) : fixtures(input, init)
 }
 
 beforeEach(() => vi.stubEnv("INDEXES_FIXTURE_DIR", DIR))
-afterEach(() => vi.unstubAllEnvs())
+afterEach(() => {
+  vi.unstubAllEnvs()
+  vi.restoreAllMocks()
+})
+
+describe("bundled NBER dates", () => {
+  it("match what USREC gives from 1970", async () => {
+    const usrec = await fetchFred("USREC", fixtures)
+    expect(NBER.filter((r) => r.start >= "1970-01")).toEqual(recessions(usrec))
+  })
+
+  it("go back to FRED's first USREC month and have the Great Depression and 2020", () => {
+    expect(NBER).toHaveLength(35)
+    expect(NBER[0]).toEqual({ peak: "1854-11", start: "1854-12", trough: "1854-12", label: "1854" })
+    expect(NBER).toContainEqual({ peak: "1929-08", start: "1929-09", trough: "1933-03", label: "1929" })
+    expect(NBER.at(-1)).toEqual({ peak: "2020-02", start: "2020-03", trough: "2020-04", label: "2020" })
+  })
+
+  it("stand in for USREC on the skyscrapers chart", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    expect(await loadRecessions(failing("USREC"))).toEqual(NBER)
+  })
+})
 
 describe("loadIndex", () => {
   it("loads RV with its headline and lead times", async () => {
@@ -41,16 +66,40 @@ describe("loadIndex", () => {
     expect(view?.leads).not.toBeNull()
   })
 
-  it("shows the panels without shading or leads when USREC fails", async () => {
+  // On Vercel the USREC request sometimes fails, which blanked every backtest on the page at once.
+  it("falls back to the bundled NBER dates when USREC fails, so the backtests still run", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const live = await loadIndex("rv-shipments")
     const view = await loadIndex("rv-shipments", failing("USREC"))
-    expect(view?.recessions).toEqual([])
-    expect(view?.leads).toBeNull()
-    expect(view?.troughs).toBeNull()
+    expect(view?.recessions).toEqual(live?.recessions)
+    expect(view?.leads).toEqual(live?.leads)
+    expect(view?.troughs).toEqual(live?.troughs)
     expect(view?.panels.every((p) => !p.failed)).toBe(true)
-    expect(view?.headline?.value).toBe("−59%")
-    // Without recession dates we can't say none followed
+  })
+
+  // The bundled dates can't know about a recession NBER announced after they were saved.
+  it("never says 'with no recession' from the bundled dates alone", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const live = await loadIndex("rv-shipments")
+    expect(live?.headline?.noRecession).toBe(true)
+    const view = await loadIndex("rv-shipments", failing("USREC"))
+    expect(view?.headline?.value).toBe(live?.headline?.value)
     expect(view?.headline?.noRecession).toBe(false)
     expect(view?.headline?.caption).not.toContain("no recession")
+  })
+
+  it("scores every lead index from the bundled dates when USREC fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const live = await loadScoreboard()
+    const rows = await loadScoreboard(failing("USREC"))
+    expect(rows).toEqual(live)
+    expect(rows.every((r) => r.leads !== null || r.rose !== null)).toBe(true)
+  })
+
+  it("says which source failed and why in the server log", async () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    await loadIndex("copper", failing("PCOPPUSDM"))
+    expect(error).toHaveBeenCalledWith(expect.stringMatching(/PCOPPUSDM.*returned 404/))
   })
 
   it("has no headline when the main panel fails", async () => {

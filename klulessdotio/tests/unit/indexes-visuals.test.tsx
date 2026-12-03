@@ -10,6 +10,7 @@ import { indexBySlug } from "@/lib/indexes/catalogue"
 import { CHAMPAGNE, GAMES, STORMS, TOWERS } from "@/lib/indexes/content"
 import { fixtureFetch } from "@/lib/indexes/fixtureFetch"
 import { loadRecessions } from "@/lib/indexes/load"
+import { NBER } from "@/lib/indexes/nber"
 import type { Recession } from "@/lib/indexes/recessions"
 
 let recs: Recession[]
@@ -49,9 +50,11 @@ describe("loadRecessions", () => {
     expect(early[0].label).toBe("1857")
   })
 
-  it("returns none when FRED fails", async () => {
-    const failing = (() => Promise.reject(new Error("down"))) as unknown as typeof fetch
-    expect(await loadRecessions(failing)).toEqual([])
+  it("uses the bundled NBER dates when FRED fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const failing = (async () => new Response("gone", { status: 404 })) as typeof fetch
+    expect(await loadRecessions(failing)).toEqual(NBER)
+    vi.restoreAllMocks()
   })
 })
 

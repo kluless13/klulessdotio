@@ -10,7 +10,7 @@ import { fredAvailable } from "@/lib/indexes/fred"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
-export const maxDuration = 30
+export const maxDuration = 60
 
 function authorized(header: string | null, secret: string | undefined): boolean {
   if (!secret || !header) return false
