@@ -84,6 +84,13 @@ describe("catalogue", () => {
     expect(indexBySlug("super-bowl")?.listNote).toBe("39 of 59")
   })
 
+  // Live counts sit right below this copy, so typed claims about the live data could end up contradicting them.
+  it("story copy makes no claims about the live series that our count could contradict", () => {
+    expect(indexBySlug("rv-shipments")!.wrong).not.toMatch(/halved/)
+    expect(indexBySlug("lipstick")!.right).not.toMatch(/rose during the recessions/)
+    expect(indexBySlug("haircuts")!.right).not.toMatch(/peaked/)
+  })
+
   it("indexBySlug rejects unknown slugs", () => {
     expect(indexBySlug("big-mac")).toBeNull()
     expect(indexBySlug("")).toBeNull()

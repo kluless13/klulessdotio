@@ -32,7 +32,7 @@ function Tile({ lead, first }: { lead: Lead; first: string }) {
   return (
     <li className="ix-tile ix-tile-muted">
       <span className="ix-tile-year">{lead.recession.label}</span>
-      <span className="ix-tile-none">{none ? "No clear peak" : "No data yet"}</span>
+      <span className="ix-tile-none">{none ? "No clear peak" : "No data"}</span>
       <span className="ix-tile-why">{none ? "no 3% fall from a clear high" : `data starts in ${first.slice(0, 4)}`}</span>
     </li>
   )

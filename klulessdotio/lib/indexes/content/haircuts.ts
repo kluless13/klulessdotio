@@ -11,7 +11,7 @@ export const haircuts: IndexDef = {
     "How often people get their hair cut and other salon services. People stretch the time between visits when money is short, and salons hire less. We chart jobs in personal and laundry services, the closest free monthly series.",
   origin: "No clear coiner. CNBC ran a \"Haircut Index\" piece in March 2012, without a method.",
   right:
-    "In that piece, John Paul DeJoria of Paul Mitchell said customers who come every six weeks stretch to eight in a downturn. Salon jobs peaked a few months before the 2007 recession began.",
+    "In that piece, John Paul DeJoria of Paul Mitchell said customers who come every six weeks stretch to eight in a downturn.",
   wrong:
     "The series is broad: it includes dry cleaners and laundries as well as salons. Its 2020 crash came from lockdowns closing salons, not from people saving money.",
   early: "Nobody has published a lead time, so the count below is ours alone.",

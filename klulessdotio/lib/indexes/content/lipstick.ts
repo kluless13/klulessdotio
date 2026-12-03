@@ -49,7 +49,7 @@ export const lipstick: IndexDef = {
   origin:
     "Leonard Lauder, chairman of Estée Lauder, after lipstick sales rose about 11% in the months after 9/11. The phrase was in the New York Times by December 2001.",
   right:
-    "A 2012 study found the share of US spending going to personal care rose with unemployment from 1992 to 2011. By our count below, the drugstore share of retail sales rose during the recessions it covers.",
+    "A 2012 study found the share of US spending going to personal care rose with unemployment from 1992 to 2011. Our count below checks whether the drugstore share of retail sales rose during each recession it covers.",
   wrong:
     "Actual lipstick sales fell 5.8% in 2008. Wharton called it \"only a theory\". The store data mixes beauty with pharmacy, so it can't isolate lipstick.",
   early: "Nobody has published a lead time. The idea is that spending shifts during a downturn, not before it.",

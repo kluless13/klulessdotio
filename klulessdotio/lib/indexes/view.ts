@@ -25,7 +25,7 @@ export function listNotes(rows: readonly ScoreRow[], sahm: Headline): Record<str
   const notes: Record<string, string> = {}
   for (const def of INDEXES) if (def.listNote) notes[def.slug] = def.listNote
   for (const row of rows) {
-    if (row.rose) notes[row.slug] = `${row.rose.rose} of ${row.rose.total}`
+    if (row.rose) notes[row.slug] = `rose ${row.rose.rose} of ${row.rose.total}`
     else if (row.leads) {
       const { count, covered } = called(row.leads)
       notes[row.slug] = `${count} of ${covered}`

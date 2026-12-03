@@ -17,7 +17,7 @@ export const rv: IndexDef = {
   right:
     "Chinn found that years when shipments fell were generally followed by a recession the next year. By our count below, travel trailers peaked well ahead of most recessions since 1980.",
   wrong:
-    "Chinn's test also flagged 1986 and 1996, and nothing came. The 2019 slump called 2020, but a pandemic caused that one. Since 2022, output has more than halved with no recession at all.",
+    "Chinn's test also flagged 1986 and 1996, and nothing came. The 2019 slump called 2020, but a pandemic caused that one. Our count below flags any big fall since then that no recession has followed.",
   early: "About a year, going by Chinn: a fall in shipments one year tends to come before a recession the next.",
   chartNote: "Production indexes, 2017 = 100. Travel trailers are seasonally adjusted; motor homes aren't.",
   sources: [

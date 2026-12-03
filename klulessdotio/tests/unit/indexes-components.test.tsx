@@ -57,6 +57,13 @@ describe("SideList", () => {
     expect((screen.getByRole("link", { name: /Sahm rule/ })).textContent).toMatch("0.00")
     expect((screen.getByRole("link", { name: /Sahm rule/ })).getAttribute("href")).toBe("/indexes")
   })
+
+  // The lead group's heading says "called", but lipstick counts something else: whether its share rose.
+  it("says what lipstick's count is, since it sits under 'called'", () => {
+    render(<SideList current={null} notes={listNotes(rows, null)} />)
+    expect((screen.getByRole("link", { name: /Lipstick/ })).querySelector(".ix-row-note")?.textContent).toBe("rose 3 of 3")
+    expect((screen.getByRole("link", { name: /RV shipments/ })).querySelector(".ix-row-note")?.textContent).toBe("5 of 6")
+  })
 })
 
 describe("IndexChart", () => {
@@ -145,6 +152,14 @@ describe("LeadTiles", () => {
     expect(container.textContent).not.toMatch(/false alarm/)
   })
 
+  // "Yet" promises data that's coming; a recession before the series starts never will be.
+  it("labels a recession before the data starts 'No data', not 'No data yet'", () => {
+    const leads = [{ ...rv.leads![0], months: null, result: "no data" as const }, ...rv.leads!.slice(1)]
+    const { container } = render(<LeadTiles view={{ ...rv, leads }} />)
+    expect(screen.getByText("No data")).toBeTruthy()
+    expect(container.textContent).not.toMatch(/no data yet/i)
+  })
+
   it("lipstick shows the share sentence instead of tiles", async () => {
     const lipstick = (await loadIndex("lipstick", fixtures))!
     render(<LeadTiles view={lipstick} />)
@@ -212,6 +227,13 @@ describe("Scoreboard", () => {
     expect((body[0]).textContent).toMatch("6 to 18 mo")
     expect((body[2]).textContent).toMatch("rose in 3 of 3")
     noDashes(container)
+  })
+
+  it("keys an empty dot as 'no data'", () => {
+    const { container } = render(<Scoreboard rows={rows} />)
+    const key = container.querySelector(".ix-score-key")!.textContent ?? ""
+    expect(key).toContain("no data")
+    expect(key).not.toMatch(/no data yet/i)
   })
 })
 

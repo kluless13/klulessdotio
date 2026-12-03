@@ -75,7 +75,7 @@ export function Scoreboard({ rows }: { rows: readonly ScoreRow[] }) {
         </li>
         <li>
           <span className="ix-pip ix-pip-none" aria-hidden="true" />
-          no data yet
+          no data
         </li>
         <li>lipstick: a filled dot means its share of spending rose</li>
       </ul>

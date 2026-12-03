@@ -79,7 +79,7 @@ export function shareMoves(share: Series, recs: Recession[]): Move[] {
   })
 }
 
-const plural =(n: number) => (n === 1 ? "1 month" : `${n} months`)
+const plural = (n: number) => (n === 1 ? "1 month" : `${n} months`)
 const span = (a: number, b: number) => (a === b ? plural(a) : `${a} to ${b} months`)
 
 function scope(leads: Lead[], first: string): { counted: number[]; covered: number; when: string } {
@@ -97,13 +97,19 @@ export function leadSummary(leads: Lead[], first: string): string {
   return `Peaked ${span(Math.min(...counted), Math.max(...counted))} before ${counted.length} of the ${covered} recessions ${when}.`
 }
 
+/** When the lows came, from the earliest (`lo`) to the latest (`hi`), in months after the end. A low in the end month reads "up to", never "0 to". */
+function lowTiming(lo: number, hi: number): string {
+  if (lo === 0 && hi === 0) return "right at"
+  if (hi === 0) return `up to ${plural(-lo)} before`
+  if (lo === 0) return `up to ${plural(hi)} after`
+  if (hi < 0) return `${span(-hi, -lo)} before`
+  if (lo > 0) return `${span(lo, hi)} after`
+  return `between ${plural(-lo)} before and ${plural(hi)} after`
+}
+
 /** "Its low came 2 to 9 months before the end of 3 of the 6 recessions since 1980." */
 export function troughSummary(troughs: Lead[], first: string): string {
   const { counted, covered, when } = scope(troughs, first)
   if (counted.length === 0) return `No clear low around any of the ${covered} recessions it covers.`
-  const lo = Math.min(...counted)
-  const hi = Math.max(...counted)
-  const timing =
-    hi <= 0 ? `${span(-hi, -lo)} before` : lo >= 0 ? `${span(lo, hi)} after` : `between ${plural(-lo)} before and ${plural(hi)} after`
-  return `Its low came ${timing} the end of ${counted.length} of the ${covered} recessions ${when}.`
+  return `Its low came ${lowTiming(Math.min(...counted), Math.max(...counted))} the end of ${counted.length} of the ${covered} recessions ${when}.`
 }

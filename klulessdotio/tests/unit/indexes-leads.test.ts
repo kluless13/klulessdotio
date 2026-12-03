@@ -165,6 +165,14 @@ describe("troughs", () => {
     )
   })
 
+  it("says 'up to' when the nearest low fell in the end month, never '0 to'", () => {
+    const lead = (label: string, m: number): Lead => ({ recession: { peak: "", start: `${label}-01`, trough: "", label }, months: m, result: "lead" })
+    const since = "since its data starts in 2006."
+    expect(troughSummary([lead("2008", -12), lead("2020", 0)], "2006-01")).toBe(`Its low came up to 12 months before the end of 2 of the 2 recessions ${since}`)
+    expect(troughSummary([lead("2008", 0), lead("2020", 5)], "2006-01")).toBe(`Its low came up to 5 months after the end of 2 of the 2 recessions ${since}`)
+    expect(troughSummary([lead("2008", 0), lead("2020", 0)], "2006-01")).toBe(`Its low came right at the end of 2 of the 2 recessions ${since}`)
+  })
+
   it("says so when no low counts", () => {
     const none: Lead = { recession: { peak: "", start: "2020-03", trough: "", label: "2020" }, months: null, result: "no clear peak" }
     expect(troughSummary([none], "2006-01")).toBe("No clear low around any of the 1 recessions it covers.")
