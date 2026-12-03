@@ -1,0 +1,353 @@
+/* Visuals for indexes with no live series: timelines, towers, champagne, storms and Super Bowls. Matches the "Hemline (story)" board. */
+
+.indexes .ix-timeline,
+.indexes .ix-storms,
+.indexes .ix-bowl {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+/* The strip wraps by its own width, not the screen's: beside the side list the card is narrow well before the phone layout. */
+.indexes .ix-bowl {
+  container-type: inline-size;
+}
+.indexes .ix-timeline-label,
+.indexes .ix-bowl-tally {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 26px;
+  color: var(--ix-soft);
+}
+.indexes .ix-timeline ol,
+.indexes .ix-storm-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+.indexes .ix-event,
+.indexes .ix-storm {
+  position: relative;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 20px;
+  padding: 0 0 22px;
+}
+.indexes .ix-event::before,
+.indexes .ix-storm::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: -6px;
+  left: 78px;
+  width: 1px;
+  background: var(--curve-grid);
+}
+.indexes .ix-event:last-child::before,
+.indexes .ix-storm:last-child::before {
+  display: none;
+}
+.indexes .ix-event::after,
+.indexes .ix-storm::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 74px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ix-surface);
+  box-shadow: inset 0 0 0 2px var(--ix-a);
+}
+.indexes .ix-event-date {
+  padding-top: 1px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ix-faint);
+}
+.indexes .ix-event-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.indexes .ix-event-body h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+.indexes .ix-event-body p {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ix-soft);
+}
+.indexes .ix-event-body a,
+.indexes .ix-towers a {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ix-faint);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Super Bowl strip */
+.indexes .ix-bowl-dots {
+  display: grid;
+  grid-template-columns: repeat(60, 1fr);
+  gap: 3px;
+  list-style: none;
+}
+.indexes .ix-game,
+.indexes .ix-bowl-swatch {
+  display: block;
+  aspect-ratio: 1;
+  min-width: 6px;
+  border-radius: 50%;
+}
+.indexes .ix-bowl-swatch {
+  width: 10px;
+  height: 10px;
+}
+.indexes .ix-game-nfl.ix-game-hit,
+.indexes .ix-bowl-swatch-nfl {
+  background: var(--ix-a);
+}
+.indexes .ix-game-afl.ix-game-hit,
+.indexes .ix-bowl-swatch-afl {
+  background: var(--ix-b);
+}
+.indexes .ix-game-nfl.ix-game-miss,
+.indexes .ix-bowl-swatch-miss {
+  box-shadow: inset 0 0 0 1.5px var(--ix-a);
+}
+.indexes .ix-game-afl.ix-game-miss {
+  box-shadow: inset 0 0 0 1.5px var(--ix-b);
+}
+.indexes .ix-game-provisional {
+  opacity: 0.4;
+}
+.indexes .ix-bowl-years {
+  position: relative;
+  height: 16px;
+  font-size: 11px;
+  color: var(--ix-faint);
+}
+/* 60 dots of 6px with 3px gaps need 537px. Below that, two rows of 30, and the one-row year labels go. */
+@container (max-width: 560px) {
+  .indexes .ix-bowl-dots {
+    grid-template-columns: repeat(30, 1fr);
+  }
+  .indexes .ix-bowl-years {
+    display: none;
+  }
+}
+.indexes .ix-bowl-years span {
+  position: absolute;
+  top: 0;
+}
+.indexes .ix-bowl-key,
+.indexes .ix-storm-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ix-faint);
+}
+.indexes .ix-bowl-key li,
+.indexes .ix-storm-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.indexes .ix-storm-key strong {
+  font-weight: 600;
+  color: var(--ix-ink);
+}
+
+/* Storm levels */
+.indexes .ix-level {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.indexes .ix-level-green {
+  --level: #3fae6a;
+}
+.indexes .ix-level-yellow {
+  --level: #e0b23a;
+}
+.indexes .ix-level-red {
+  --level: #d6453d;
+}
+.indexes .ix-level.ix-level-green,
+.indexes .ix-level.ix-level-yellow,
+.indexes .ix-level.ix-level-red {
+  background: var(--level);
+}
+.indexes .ix-storm-level {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ix-well);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--ix-soft);
+}
+
+/* Skyscrapers */
+.indexes .ix-towers {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.indexes .ix-towers svg {
+  display: block;
+  overflow: visible;
+}
+.indexes .ix-tower-name {
+  fill: var(--ix-ink);
+  font-size: 12px;
+}
+.indexes .ix-tower-bar {
+  fill: var(--ix-a);
+}
+.indexes .ix-tower-pending .ix-tower-bar {
+  fill: none;
+  stroke: var(--ix-a);
+  stroke-dasharray: 3 3;
+  stroke-width: 1.5;
+}
+.indexes .ix-tower-peak {
+  fill: none;
+  stroke: var(--ix-ink);
+  stroke-width: 1.5;
+}
+.indexes .ix-towers-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ix-faint);
+}
+.indexes .ix-towers-key > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.indexes .ix-tower-ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ix-ink);
+}
+.indexes .ix-swatch-pending {
+  height: 0;
+  border-top: 1.5px dashed var(--ix-a);
+  background: none;
+}
+
+/* Champagne */
+.indexes .ix-bottles {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.indexes .ix-bottles ol {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 10px;
+  list-style: none;
+}
+.indexes .ix-bottle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.indexes .ix-bottle-value {
+  min-height: 18px;
+  font-size: 13px;
+  line-height: 18px;
+}
+.indexes .ix-bottle-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 54px;
+  height: 200px;
+}
+.indexes .ix-bottle-track span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--ix-a);
+}
+.indexes .ix-bottle-empty .ix-bottle-track {
+  border-radius: 8px 8px 3px 3px;
+  box-shadow: inset 0 0 0 1.5px var(--curve-grid);
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--ix-well) 6px 8px);
+}
+.indexes .ix-bottle-year {
+  font-size: 13px;
+  color: var(--ix-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--curve-grid);
+  text-underline-offset: 3px;
+}
+.indexes .ix-bottle-note {
+  min-height: 32px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--ix-faint);
+}
+
+@media (max-width: 760px) {
+  .indexes .ix-event,
+  .indexes .ix-storm {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding-left: 22px;
+  }
+  .indexes .ix-event::before,
+  .indexes .ix-storm::before {
+    left: 4px;
+  }
+  .indexes .ix-event::after,
+  .indexes .ix-storm::after {
+    left: 0;
+  }
+  .indexes .ix-bowl-dots {
+    grid-template-columns: repeat(20, 1fr);
+  }
+  .indexes .ix-bowl-years {
+    display: none;
+  }
+  .indexes .ix-bottles ol {
+    grid-template-columns: repeat(5, 1fr);
+    row-gap: 18px;
+  }
+  .indexes .ix-bottle-track {
+    height: 120px;
+  }
+  /* Too many rows to shrink: the towers swipe sideways instead */
+  .indexes .ix-towers {
+    overflow-x: auto;
+  }
+  .indexes .ix-towers svg {
+    min-width: 680px;
+  }
+}

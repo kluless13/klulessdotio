@@ -20,6 +20,8 @@ type Props = {
   file: (sky: CardSky) => string
   /** The page link that reopens this card. It names no sky: the page takes its own from the visitor's. */
   link: string
+  /** What "Copy link" says it opens. */
+  linkHint?: string
 }
 
 const TOAST_MS = 2000
@@ -94,10 +96,11 @@ type MenuProps = {
   onDownload: (e: MouseEvent<HTMLAnchorElement>) => void
   onLink: () => void
   onClose: () => void
+  linkHint: string
 }
 
 /** The three share actions. Focus moves to the first on open. */
-function Menu({ id, labelledBy, image, file, onImage, onDownload, onLink, onClose }: MenuProps) {
+function Menu({ id, labelledBy, image, file, onImage, onDownload, onLink, onClose, linkHint }: MenuProps) {
   const reduced = useReducedMotion()
   const box = useRef<HTMLDivElement>(null)
   const base = useId()
@@ -122,7 +125,7 @@ function Menu({ id, labelledBy, image, file, onImage, onDownload, onLink, onClos
         <ItemText id={downloadId} icon={<Icon><path d="M12 4v12" /><path d="M7 11l5 5 5-5" /><path d="M5 20h14" /></Icon>} label="Download PNG" hint="1200 × 675, with date and source" />
       </a>
       <button type="button" {...named(linkId)} onClick={onLink}>
-        <ItemText id={linkId} icon={<Icon><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></Icon>} label="Copy link" hint="Opens this card on this date" />
+        <ItemText id={linkId} icon={<Icon><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></Icon>} label="Copy link" hint={linkHint} />
       </button>
     </motion.div>
   )
@@ -189,7 +192,7 @@ function useShareMenu({ image, file, link }: Props) {
 }
 
 /** The share button and its menu: copy the card as a PNG, download it, or copy a link that reopens it. */
-export function ShareCard({ image, file, link }: Props) {
+export function ShareCard({ image, file, link, linkHint = "Opens this card on this date" }: Props) {
   const { open, manual, toast, ref, trigger, close, toggle, onImage, onDownload, onLink, href, name } = useShareMenu({ image, file, link })
   const menuId = useId()
   const triggerId = useId()
@@ -208,7 +211,7 @@ export function ShareCard({ image, file, link }: Props) {
       >
         <ShareIcon />
       </button>
-      {open ? <Menu id={menuId} labelledBy={triggerId} image={href} file={name} onImage={onImage} onDownload={onDownload} onLink={onLink} onClose={close} /> : null}
+      {open ? <Menu id={menuId} labelledBy={triggerId} image={href} file={name} onImage={onImage} onDownload={onDownload} onLink={onLink} onClose={close} linkHint={linkHint} /> : null}
       {manual ? <ManualLink link={link} /> : null}
       <p role="status" aria-live="polite" className="curve-share-toast">
         {toast}

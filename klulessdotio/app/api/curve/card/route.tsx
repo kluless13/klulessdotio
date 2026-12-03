@@ -4,12 +4,11 @@
  * Reads only the allowlisted id, the keys parseQuery validates and the sky's hour and weather; nothing from the request reaches a file path.
  * Any other spelling of a card's url is redirected to its one canonical url, so extra params can't dodge the CDN cache.
  */
-import { readFile } from "node:fs/promises"
-import path from "node:path"
 import { ImageResponse } from "next/og"
+import { assets } from "@/lib/curve/card/assets"
 import { cardContent } from "@/lib/curve/card/content"
 import { CARD_SIZE, CardImage, MONO, SANS } from "@/lib/curve/card/layout"
-import { cardScene, cardSkyLayers, cardSkyView, parseCardSky, SCENES, type Scene } from "@/lib/curve/card/sky"
+import { cardScene, cardSkyLayers, cardSkyView, parseCardSky } from "@/lib/curve/card/sky"
 import { cardTheme } from "@/lib/curve/card/theme"
 import { loadSnapshot } from "@/lib/curve/load"
 import type { QueryParams } from "@/lib/curve/query"
@@ -20,14 +19,7 @@ export const dynamic = "force-dynamic"
 
 const CACHE = "public, s-maxage=86400, stale-while-revalidate=86400"
 const KEYS = ["asof", "vs", "preset", "cut", "blk"] as const
-const ASSETS = path.join(process.cwd(), "assets")
 const UNAVAILABLE = "Something went wrong on my end. Try again in a minute."
-
-// The weather photos, one per scene sceneFor can pick. Each is public/weather/{scene}.jpg (1488×816) scaled to 675 high and
-// cropped to 1200 wide about the centre (about 15px off each side), saved as a quality 60 JPEG under assets/og/scenes.
-const sceneFile = (scene: Scene) => path.join(ASSETS, "og/scenes", `${scene}.jpg`)
-
-type Assets = { sans: Buffer; mono: Buffer; scenes: Readonly<Record<Scene, string>> }
 
 const notFound = () => new Response(null, { status: 404 })
 const unavailable = () =>
@@ -42,28 +34,6 @@ function queryParams(url: URL): QueryParams {
       return value === null ? [] : [[key, value]]
     }),
   )
-}
-
-const jpeg = (data: Buffer) => `data:image/jpeg;base64,${data.toString("base64")}`
-
-async function readAssets(): Promise<Assets> {
-  const [sans, mono, ...photos] = await Promise.all([
-    readFile(path.join(ASSETS, "fonts/InstrumentSans-Medium.ttf")),
-    readFile(path.join(ASSETS, "fonts/GeistMono-Medium.ttf")),
-    ...SCENES.map((scene) => readFile(sceneFile(scene))),
-  ])
-  const scenes = Object.fromEntries(SCENES.map((scene, i) => [scene, jpeg(photos[i])])) as Record<Scene, string>
-  return { sans, mono, scenes }
-}
-
-// Read once per server instance. A failed read is dropped so the next request tries again.
-let assetsOnce: Promise<Assets> | null = null
-function assets(): Promise<Assets> {
-  assetsOnce ??= readAssets().catch((error: unknown) => {
-    assetsOnce = null
-    throw error
-  })
-  return assetsOnce
 }
 
 export async function GET(request: Request): Promise<Response> {
