@@ -97,10 +97,13 @@ export async function loadScoreboard(fetcher: typeof fetch = defaultFetcher()): 
   return lead.map((def, i) => ({ slug: def.slug, name: def.name, leads: views[i]?.leads ?? null, rose: views[i]?.rose ?? null, moves: views[i]?.moves ?? null }))
 }
 
+// USREC on FRED starts in December 1854.
+const USREC_START = "1854-12-01"
+
 /** Every NBER recession, for charts with no live series of their own, like the skyscrapers. None when FRED is down. */
 export async function loadRecessions(fetcher: typeof fetch = defaultFetcher()): Promise<Recession[]> {
   try {
-    return recessions(await fetchFred("USREC", fetcher))
+    return recessions(await fetchFred("USREC", fetcher, USREC_START))
   } catch {
     return []
   }

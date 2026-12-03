@@ -38,6 +38,17 @@ describe("loadRecessions", () => {
     expect(recs.some((r) => r.label === "2008")).toBe(true)
   })
 
+  it("asks FRED for the whole history, back to the 1850s, not just since 1970", async () => {
+    const urls: string[] = []
+    const spy = (async (input: RequestInfo | URL) => {
+      urls.push(String(input))
+      return new Response("observation_date,USREC\n1857-07-01,1\n1858-12-01,0\n")
+    }) as typeof fetch
+    const early = await loadRecessions(spy)
+    expect(urls[0]).toContain("cosd=1854-12-01")
+    expect(early[0].label).toBe("1857")
+  })
+
   it("returns none when FRED fails", async () => {
     const failing = (() => Promise.reject(new Error("down"))) as unknown as typeof fetch
     expect(await loadRecessions(failing)).toEqual([])
