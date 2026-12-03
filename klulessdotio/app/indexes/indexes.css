@@ -24,7 +24,8 @@
   --ix-track: rgba(255, 255, 255, 0.07);
   --ix-thumb: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.1));
   --ix-ring: 0 0 0 1.5px rgba(255, 255, 255, 0.46), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --ix-focus: 0 0 0 2px rgba(255, 255, 255, 0.72);
+  --ix-focus-color: rgba(255, 255, 255, 0.72);
+  --ix-focus: 0 0 0 2px var(--ix-focus-color);
   --ix-surface: #10162a;
   --curve-grid: rgba(255, 255, 255, 0.1);
   --curve-axis: rgba(255, 255, 255, 0.66);
@@ -55,7 +56,8 @@
   --ix-track: rgba(255, 255, 255, 0.35);
   --ix-thumb: linear-gradient(180deg, #fff, #f3f5f8);
   --ix-ring: 0 0 0 1.5px rgba(16, 26, 46, 0.55), 0 2px 6px rgba(20, 30, 60, 0.14);
-  --ix-focus: 0 0 0 2px rgba(16, 26, 46, 0.75);
+  --ix-focus-color: rgba(16, 26, 46, 0.75);
+  --ix-focus: 0 0 0 2px var(--ix-focus-color);
   --ix-surface: #fff;
   --curve-grid: rgba(16, 26, 46, 0.08);
   --curve-axis: rgba(16, 26, 46, 0.66);
@@ -75,10 +77,10 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
 }
+/* An outline, not a box-shadow, so it shows on top of the selected rings that current rows and pressed chips draw with box-shadow. */
 .indexes :is(button, a, summary, input):focus-visible {
-  outline: none;
-  box-shadow: var(--ix-focus);
-  border-radius: 8px;
+  outline: 2px solid var(--ix-focus-color);
+  outline-offset: 2px;
 }
 
 /* Page frame */

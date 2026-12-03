@@ -77,6 +77,36 @@ test.describe("Folk indexes", () => {
     expect(scroll).toBeLessThanOrEqual(view)
   })
 
+  // The selected ring used to replace the focus ring, so focus reaching the current index or chip showed no change.
+  test("keyboard focus shows on the current index and the selected chip", async ({ page }) => {
+    await page.goto("/indexes/rv-shipments")
+    const focusLook = (selector: string) =>
+      page.locator(selector).first().evaluate((el: HTMLElement) => {
+        const look = () => `${getComputedStyle(el).outlineStyle} ${getComputedStyle(el).outlineWidth}`
+        el.blur()
+        const before = look()
+        el.focus({ focusVisible: true } as FocusOptions)
+        return { before, after: look(), visible: el.matches(":focus-visible") }
+      })
+    for (const selector of ['.ix-list a[aria-current="page"]', '.ix-chip[aria-pressed="true"]']) {
+      const { before, after, visible } = await focusLook(selector)
+      expect(visible).toBe(true)
+      expect(after).not.toBe(before)
+      expect(after).not.toMatch(/^none/)
+    }
+  })
+
+  test("the Super Bowl dots fit inside their card on a 1024px screen", async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 800 })
+    await page.goto("/indexes/super-bowl")
+    const fit = await page.locator(".ix-bowl-dots").evaluate((el) => {
+      const card = el.closest(".ix-card")!.getBoundingClientRect()
+      const last = el.lastElementChild!.getBoundingClientRect()
+      return { lastRight: last.right, cardRight: card.right }
+    })
+    expect(fit.lastRight).toBeLessThanOrEqual(fit.cardRight)
+  })
+
   test("the home page links both tools", async ({ page }) => {
     await page.goto("/?weather=partly&hour=12")
     const tools = page.locator("section", { has: page.getByRole("heading", { name: "Tools" }) })

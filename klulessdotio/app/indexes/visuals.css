@@ -7,6 +7,10 @@
   flex-direction: column;
   gap: 18px;
 }
+/* The strip wraps by its own width, not the screen's: beside the side list the card is narrow well before the phone layout. */
+.indexes .ix-bowl {
+  container-type: inline-size;
+}
 .indexes .ix-timeline-label,
 .indexes .ix-bowl-tally {
   font-family: var(--font-newsreader), Georgia, serif;
@@ -131,6 +135,15 @@
   height: 16px;
   font-size: 11px;
   color: var(--ix-faint);
+}
+/* 60 dots of 6px with 3px gaps need 537px. Below that, two rows of 30, and the one-row year labels go. */
+@container (max-width: 560px) {
+  .indexes .ix-bowl-dots {
+    grid-template-columns: repeat(30, 1fr);
+  }
+  .indexes .ix-bowl-years {
+    display: none;
+  }
 }
 .indexes .ix-bowl-years span {
   position: absolute;
