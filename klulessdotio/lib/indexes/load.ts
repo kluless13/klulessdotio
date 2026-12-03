@@ -57,10 +57,13 @@ function settled(r: PromiseSettledResult<Series>, source: string): Series {
 
 const sourceName = (s: Panel["source"]) => (s.kind === "fred" ? s.id : s.kind === "sec" ? `SEC CIK ${s.cik}` : `${s.num}/${s.den}`)
 
-/** Recession dates from live USREC, or the bundled NBER dates from `since` when it failed or came back empty. */
-function recessionDates(usrec: PromiseSettledResult<Series>, since: string): Recession[] {
+/**
+ * Recession dates from live USREC, or the bundled NBER dates from `since` when it failed or came back empty.
+ * `live` says which: the bundled dates score past recessions but can't rule out one announced after they were saved.
+ */
+function recessionDates(usrec: PromiseSettledResult<Series>, since: string): { recs: Recession[]; live: boolean } {
   const live = recessions(settled(usrec, "USREC"))
-  return live.length > 0 ? live : NBER.filter((r) => r.start >= since)
+  return live.length > 0 ? { recs: live, live: true } : { recs: NBER.filter((r) => r.start >= since), live: false }
 }
 
 function span(panels: PanelData[]): { first: string | null; last: string | null } {
@@ -91,9 +94,10 @@ export async function loadIndex(slug: string, fetcher: typeof fetch = defaultFet
     const series = settled(results[i], sourceName(panel.source))
     return { panel, series, failed: series.length === 0 }
   })
-  const recs = recessionDates(usrec, FRED_FROM.slice(0, 7))
+  const { recs, live } = recessionDates(usrec, FRED_FROM.slice(0, 7))
   const haveRecs = recs.length > 0
-  const turn = headlineTurn(def, panels, recs, haveRecs)
+  // "With no recession" needs the live dates; the bundled ones would miss a recession announced since.
+  const turn = headlineTurn(def, panels, recs, live)
   return {
     def,
     panels,
@@ -119,5 +123,5 @@ const USREC_START = "1854-12-01"
 /** Every NBER recession, for charts with no live series of their own, like the skyscrapers. The bundled dates when FRED is down. */
 export async function loadRecessions(fetcher: typeof fetch = defaultFetcher()): Promise<Recession[]> {
   const [usrec] = await Promise.allSettled([fetchFred("USREC", fetcher, USREC_START)])
-  return recessionDates(usrec, "0000-01")
+  return recessionDates(usrec, "0000-01").recs
 }

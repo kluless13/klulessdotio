@@ -74,8 +74,18 @@ describe("loadIndex", () => {
     expect(view?.recessions).toEqual(live?.recessions)
     expect(view?.leads).toEqual(live?.leads)
     expect(view?.troughs).toEqual(live?.troughs)
-    expect(view?.headline).toEqual(live?.headline)
     expect(view?.panels.every((p) => !p.failed)).toBe(true)
+  })
+
+  // The bundled dates can't know about a recession NBER announced after they were saved.
+  it("never says 'with no recession' from the bundled dates alone", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const live = await loadIndex("rv-shipments")
+    expect(live?.headline?.noRecession).toBe(true)
+    const view = await loadIndex("rv-shipments", failing("USREC"))
+    expect(view?.headline?.value).toBe(live?.headline?.value)
+    expect(view?.headline?.noRecession).toBe(false)
+    expect(view?.headline?.caption).not.toContain("no recession")
   })
 
   it("scores every lead index from the bundled dates when USREC fails", async () => {
