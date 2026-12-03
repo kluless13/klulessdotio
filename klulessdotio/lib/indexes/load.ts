@@ -8,7 +8,7 @@ import { recessions, type Recession } from "./recessions"
 import { fetchRevenue } from "./sec"
 import type { Series } from "./types"
 
-export const FAILED_LINE = "The data source didn't answer. Try again later."
+export { FAILED_LINE } from "./failed"
 
 export type PanelData = { panel: Panel; series: Series; failed: boolean }
 export type Rose = { rose: number; total: number }

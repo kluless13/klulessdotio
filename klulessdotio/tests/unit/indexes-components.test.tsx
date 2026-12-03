@@ -13,9 +13,9 @@ import { FAILED_LINE, loadIndex, loadScoreboard, type IndexView, type ScoreRow }
 import { jumpPills, parseRange, presetsFor } from "@/lib/indexes/range"
 import { leadRange, listNotes } from "@/lib/indexes/view"
 
-const replace = vi.fn()
+const push = vi.fn()
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: vi.fn(), replace, refresh: vi.fn() }),
+  useRouter: () => ({ push, replace: vi.fn(), refresh: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
   usePathname: () => "/indexes/rv-shipments",
 }))
@@ -99,17 +99,17 @@ describe("RangeChips", () => {
     expect((screen.getByRole("button", { name: "All" })).getAttribute("aria-pressed")).toBe("true")
   })
 
-  it("switches presets with a replace, keeping the scroll", () => {
-    replace.mockClear()
+  it("switches presets with a push, so Back undoes it, keeping the scroll", () => {
+    push.mockClear()
     render(<RangeChips slug="rv-shipments" range={parseRange({}, rv.first!, rv.last!)} presets={presetsFor(rv.first!, rv.last!)} pills={[]} first={rv.first!} last={rv.last!} />)
     fireEvent.click(screen.getByRole("button", { name: "10Y" }))
-    expect(replace).toHaveBeenCalledWith("/indexes/rv-shipments?range=10y", { scroll: false })
+    expect(push).toHaveBeenCalledWith("/indexes/rv-shipments?range=10y", { scroll: false })
     fireEvent.click(screen.getByRole("button", { name: "20Y" }))
-    expect(replace).toHaveBeenLastCalledWith("/indexes/rv-shipments", { scroll: false })
+    expect(push).toHaveBeenLastCalledWith("/indexes/rv-shipments", { scroll: false })
   })
 
   it("custom range: rejects a bad pick with one plain line, applies a good one", () => {
-    replace.mockClear()
+    push.mockClear()
     const pills = jumpPills(rv.recessions, rv.first!, rv.last!)
     render(<RangeChips slug="rv-shipments" range={parseRange({}, rv.first!, rv.last!)} presets={presetsFor(rv.first!, rv.last!)} pills={pills} first={rv.first!} last={rv.last!} />)
     fireEvent.click(screen.getByRole("button", { name: "Custom" }))
@@ -118,9 +118,9 @@ describe("RangeChips", () => {
     fireEvent.change(within(dialog).getByLabelText("To"), { target: { value: "2020-06" } })
     fireEvent.click(within(dialog).getByRole("button", { name: "Show" }))
     expect((within(dialog).getByRole("alert")).textContent).toMatch("at least a year apart")
-    expect(replace).not.toHaveBeenCalled()
+    expect(push).not.toHaveBeenCalled()
     fireEvent.click(within(dialog).getByRole("button", { name: "2008" }))
-    expect(replace).toHaveBeenCalledWith("/indexes/rv-shipments?range=custom&from=2005-12&to=2011-06", { scroll: false })
+    expect(push).toHaveBeenCalledWith("/indexes/rv-shipments?range=custom&from=2005-12&to=2011-06", { scroll: false })
   })
 })
 

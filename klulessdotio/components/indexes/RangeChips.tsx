@@ -25,7 +25,7 @@ export function RangeChips({ slug, range, presets, pills, first, last }: Props) 
   useReturnFocus(open, trigger)
 
   const go = (next: Range) => {
-    router.replace(`/indexes/${slug}${rangeQuery(next, defaultPreset(first, last))}`, { scroll: false })
+    router.push(`/indexes/${slug}${rangeQuery(next, defaultPreset(first, last))}`, { scroll: false })
     setOpen(false)
   }
   const pickPreset = (preset: Preset) => go(parseRange({ range: preset }, first, last))

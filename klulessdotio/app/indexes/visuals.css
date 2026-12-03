@@ -215,7 +215,7 @@
   stroke-width: 1.5;
 }
 .indexes .ix-tower-peak {
-  fill: var(--ix-surface);
+  fill: none;
   stroke: var(--ix-ink);
   stroke-width: 1.5;
 }
@@ -329,5 +329,12 @@
   }
   .indexes .ix-bottle-track {
     height: 120px;
+  }
+  /* Too many rows to shrink: the towers swipe sideways instead */
+  .indexes .ix-towers {
+    overflow-x: auto;
+  }
+  .indexes .ix-towers svg {
+    min-width: 680px;
   }
 }
