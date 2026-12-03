@@ -18,7 +18,7 @@ export const freight: IndexDef = {
     "Economists have studied it for decades. The popular version is the Cass Freight Index, built from freight bills; in 2019 its reports were written by transport analyst Donald Broughton.",
   right: "Academic work found the transport sector's cycle turns about six months before the wider economy at peaks.",
   wrong:
-    "In mid-2019 Cass said its index was signalling a contraction, then conceded it had gone negative before with no recession. By our count, from early 2023 Cass shipments were down on the year for 42 months running, and no recession came.",
+    "In mid-2019 Cass said its index was signalling a contraction, then conceded it had gone negative before with no recession. From early 2023 Cass shipments were down on the year for more than three years running, and no recession came.",
   early: "About six months at peaks for the transport sector, per Lahiri, Yao and Young (2004), as summarised by Yao and Sloboda (2005).",
   chartNote: "Truck tonnage is a seasonally adjusted index. Cass shipments are an index of freight bills and start on FRED in 2016.",
   sources: [

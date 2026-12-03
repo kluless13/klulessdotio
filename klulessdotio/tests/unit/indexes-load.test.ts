@@ -107,6 +107,17 @@ describe("headline", () => {
     })
   })
 
+  // A high in a recession's first month, then a fall during it, is that recession, not a false alarm.
+  it("counts a recession that was under way at the high", () => {
+    const rec = [{ peak: "2024-01", start: "2024-02", trough: "2024-05", label: "2024" }]
+    expect(headline(def, panel(monthly("2024-01", [100, 120, 90, 80])), rec)?.noRecession).toBe(false)
+  })
+
+  it("still says no recession when the only one ended before the high", () => {
+    const rec = [{ peak: "2023-01", start: "2023-02", trough: "2023-05", label: "2023" }]
+    expect(headline(def, panel(monthly("2024-01", [100, 120, 90, 80])), rec)?.noRecession).toBe(true)
+  })
+
   it("counts up from the 5-year low when the latest reading is the high", () => {
     expect(headline(def, panel(monthly("2024-01", [100, 80, 120])), [])).toEqual({ value: "+50%", caption: "copper price since Feb 2024", noRecession: false })
   })

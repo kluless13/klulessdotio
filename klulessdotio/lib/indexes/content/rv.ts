@@ -15,11 +15,11 @@ export const rv: IndexDef = {
   origin:
     "No one person coined it. PBS NewsHour explained the idea in December 2007, and economist Menzie Chinn tested it in 2018. Richard Curtin forecast RV shipments for the industry for decades, which is why his name often comes up.",
   right:
-    "Chinn found that years when shipments fell were generally followed by a recession the next year. By our count below, travel trailers peaked well ahead of most recessions since 1980.",
+    "Chinn found that years when shipments fell were generally followed by a recession the next year. Our count below shows how far ahead of each recession since 1980 travel trailers peaked.",
   wrong:
     "Chinn's test also flagged 1986 and 1996, and nothing came. The 2019 slump called 2020, but a pandemic caused that one. Our count below flags any big fall since then that no recession has followed.",
   early: "About a year, going by Chinn: a fall in shipments one year tends to come before a recession the next.",
-  chartNote: "Production indexes, 2017 = 100. Travel trailers are seasonally adjusted; motor homes aren't.",
+  chartNote: "Production indexes, 2022 = 100, both seasonally adjusted.",
   sources: [
     fredSeries("IPG336214S", "Federal Reserve industrial production, via FRED: travel trailers and campers"),
     fredSeries("IPN336213S", "Federal Reserve industrial production, via FRED: motor homes"),

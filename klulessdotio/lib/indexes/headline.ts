@@ -48,7 +48,8 @@ export function headlineTurn(def: IndexDef, panels: readonly Loaded[], recs: rea
     return { headline: { value: `+${change}%`, caption: `${label} since ${monthLabel(low.month)}`, noRecession: false }, month: low.month, change, label }
   }
   const change = Math.round(((latest.value - high.value) / high.value) * 100)
-  const noRecession = haveRecs && !recs.some((r) => r.start > high.month)
+  // Any recession still running at the high, or starting after it, counts.
+  const noRecession = haveRecs && !recs.some((r) => r.trough >= high.month)
   const caption = `${label} since ${monthLabel(high.month)}${noRecession ? ", with no recession" : ""}`
   return { headline: { value: `${signed(change, 0)}%`, caption, noRecession }, month: high.month, change, label }
 }

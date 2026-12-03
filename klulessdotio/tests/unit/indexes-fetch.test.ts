@@ -101,6 +101,45 @@ describe("parseRevenue", () => {
     ])
   })
 
+  // Estée Lauder's year runs July to June. Its fourth quarter is only in the annual 10-K, so June went missing.
+  it("recovers a fiscal year's missing quarter from the annual figure and its dates", () => {
+    const q = (start: string, end: string, frame: string, val: number) => ({ start, end, val, frame, form: "10-Q" })
+    const fiscal = {
+      facts: {
+        "us-gaap": {
+          Revenues: {
+            units: {
+              USD: [
+                q("2020-07-01", "2020-09-30", "CY2020Q3", 3562),
+                q("2020-10-01", "2020-12-31", "CY2020Q4", 4853),
+                q("2021-01-01", "2021-03-31", "CY2021Q1", 3864),
+                { start: "2020-07-01", end: "2021-06-30", val: 16215, frame: "CY2021", form: "10-K" },
+              ],
+            },
+          },
+        },
+      },
+    }
+    const series = parseRevenue(fiscal)
+    expect(series.find((p) => p.month === "2021-06")?.value).toBe(3936)
+    // A July to June year must never be read as a calendar year: no made-up December.
+    expect(series.map((p) => p.month)).toEqual(["2020-09", "2020-12", "2021-03", "2021-06"])
+  })
+
+  it("recovers a missing quarter in the middle of the year, and from a 52-week year ending in early January", () => {
+    const q = (start: string, end: string, frame: string, val: number) => ({ start, end, val, frame, form: "10-Q" })
+    const usd = (USD: unknown[]) => ({ facts: { "us-gaap": { Revenues: { units: { USD } } } } })
+    const middle = usd([q("2020-07-01", "2020-09-30", "CY2020Q3", 1), q("2021-01-01", "2021-03-31", "CY2021Q1", 3), q("2021-04-01", "2021-06-30", "CY2021Q2", 4), { start: "2020-07-01", end: "2021-06-30", val: 10, form: "10-K" }])
+    expect(parseRevenue(middle).map((p) => [p.month, p.value])).toEqual([["2020-09", 1], ["2020-12", 2], ["2021-03", 3], ["2021-06", 4]])
+    const weeks = usd([q("2021-01-03", "2021-04-03", "CY2021Q1", 1), q("2021-04-04", "2021-07-03", "CY2021Q2", 2), q("2021-07-04", "2021-10-02", "CY2021Q3", 3), { start: "2021-01-03", end: "2022-01-01", val: 10, frame: "CY2021", form: "10-K" }])
+    expect(parseRevenue(weeks).map((p) => [p.month, p.value])).toEqual([["2021-03", 1], ["2021-06", 2], ["2021-09", 3], ["2021-12", 4]])
+  })
+
+  it("fills Estée Lauder's June 2021 quarter in the saved filings", async () => {
+    const series = await fetchRevenue("1001250", fixtureFetch(FIXTURES))
+    expect(series.find((p) => p.month === "2021-06")?.value).toBe(3_936_000_000)
+  })
+
   it("returns an empty series for junk JSON", () => {
     expect(parseRevenue({ nope: 1 })).toEqual([])
     expect(parseRevenue(null)).toEqual([])
@@ -126,9 +165,10 @@ describe("fetchRevenue", () => {
     expect(new Headers((fetcher.mock.calls[0][1] as RequestInit).headers).get("User-Agent")).toBe("Example app contact@example.com")
   })
 
-  it("RCI fixture covers 2010Q1 to 2026Q2", async () => {
+  // RCI's year runs October to September; its first quarter in the file, Oct to Dec 2009, comes from the FY2010 total.
+  it("RCI fixture covers Dec 2009 to 2026Q2", async () => {
     const s = await fetchRevenue("935419", fixtureFetch(FIXTURES))
-    expect(s[0].month).toBe("2010-03")
+    expect(s[0]).toEqual({ month: "2009-12", value: 74_063_000 - 20_069_000 - 18_022_000 - 19_131_000 })
     expect(s.at(-1)!.month).toBe("2026-06")
   })
 

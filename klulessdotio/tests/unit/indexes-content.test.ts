@@ -89,6 +89,18 @@ describe("catalogue", () => {
     expect(indexBySlug("rv-shipments")!.wrong).not.toMatch(/halved/)
     expect(indexBySlug("lipstick")!.right).not.toMatch(/rose during the recessions/)
     expect(indexBySlug("haircuts")!.right).not.toMatch(/peaked/)
+    for (const def of INDEXES) for (const text of [def.right, def.wrong]) expect(text).not.toMatch(/by our count/i)
+    expect(indexBySlug("truck-freight")!.wrong).not.toMatch(/\d+ months running/)
+  })
+
+  // FRED rebased industrial production to 2022 = 100, and all three of these series are seasonally adjusted.
+  it("chart notes give the production indexes' current base year and adjustment", () => {
+    for (const slug of ["rv-shipments", "cardboard-boxes"]) {
+      const note = indexBySlug(slug)!.chartNote
+      expect(note).toContain("2022 = 100")
+      expect(note).not.toContain("2017")
+    }
+    expect(indexBySlug("rv-shipments")!.chartNote).toMatch(/both seasonally adjusted/i)
   })
 
   it("indexBySlug rejects unknown slugs", () => {

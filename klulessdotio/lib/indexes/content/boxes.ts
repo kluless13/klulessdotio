@@ -12,12 +12,12 @@ export const boxes: IndexDef = {
   origin:
     "Often attributed to Alan Greenspan, who reportedly watched box demand at the Fed. Every account of that is secondhand; we found nothing from Greenspan himself.",
   right:
-    "Trade reporting says box demand fell 10% to 15% in each of the last few recessions. By our count below, boxes peaked well ahead of several recessions since 1980.",
+    "Trade reporting says box demand fell 10% to 15% in each of the last few recessions. Our count below checks whether boxes peaked ahead of each recession since 1980.",
   wrong:
     "Box shipments fell 8.4% in the last quarter of 2022, the worst drop since 2009, and were down 11% on the year in March 2023. No recession followed. Before 2007 they were flat and gave no warning. Online shopping has also moved some volume to plastic mailers.",
   early: "Nobody has published a lead time for boxes, so the count below is ours alone.",
   chartNote:
-    "Production index, 2017 = 100. In January 2025 it jumps 20.8% in one month while industry reports say shipments were falling, so we treat that jump as a break in the data, not real output.",
+    "Production index, 2022 = 100, seasonally adjusted. In January 2025 it jumps 20.8% in one month while industry reports say shipments were falling, so we treat that jump as a break in the data, not real output.",
   sources: [
     fredSeries("IPN32221S", "Federal Reserve industrial production, paperboard containers, via FRED"),
     USREC_SOURCE,

@@ -18,7 +18,11 @@ export function niceStep(span: number): number {
   return unit * mag
 }
 
-/** A y domain and its ticks. Positive series that sit well above zero still start at zero, so falls aren't exaggerated. */
+/**
+ * A y domain and its ticks. A positive series starts at zero when its low is at most half its high, so big falls show at
+ * their true size. A series that stays in a narrow band far from zero, like lipstick's 3 to 4% share, starts near its low
+ * instead, or its moves would be a flat line. The labelled ticks show the scale either way.
+ */
 export function yScale(values: readonly number[]): { domain: [number, number]; ticks: number[] } {
   const finite = values.filter(Number.isFinite)
   const min = finite.length ? Math.min(...finite) : 0

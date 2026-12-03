@@ -1,5 +1,6 @@
 import { z } from "zod"
 import { fetchText } from "./fetch"
+import { addMonths } from "./months"
 import { CACHED, type Point, type Series } from "./types"
 
 /** The SEC asks automated clients to name themselves. A contact can be added with SEC_USER_AGENT; none is hardcoded. */
@@ -10,45 +11,84 @@ const TAGS = ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues",
 const QUARTER = /^CY(\d{4})Q([1-4])$/
 const YEAR = /^CY(\d{4})$/
 
-const Fact = z.object({ val: z.number(), frame: z.string().optional() })
+const DAY = /^\d{4}-\d{2}-\d{2}$/
+const DAY_MS = 86_400_000
+const Fact = z.object({ val: z.number(), frame: z.string().optional(), start: z.string().regex(DAY).optional(), end: z.string().regex(DAY).optional() })
 const Facts = z.object({
   facts: z.object({
     "us-gaap": z.record(z.object({ units: z.object({ USD: z.array(z.unknown()).optional() }).passthrough() }).passthrough()),
   }),
 })
 
-const quarterMonth = (year: string, q: number) => `${year}-${String(q * 3).padStart(2, "0")}`
+/** A fact with its reporting period: a quarter is about 13 weeks, a year about 52. */
+type Dated = { start: string; end: string; val: number }
+type Collected = { quarters: Map<string, number>; years: Map<string, number>; annual: Dated[]; quarterly: Dated[] }
 
-function framed(json: unknown): { quarters: Map<string, number>; years: Map<string, number> } {
-  const quarters = new Map<string, number>()
-  const years = new Map<string, number>()
+const quarterMonth = (year: string, q: number) => `${year}-${String(q * 3).padStart(2, "0")}`
+const days = (d: Dated) => (Date.parse(d.end) - Date.parse(d.start)) / DAY_MS
+
+/** The calendar quarter a period ending on `end` counts as. 52-week years can end a few days into the next month. */
+function quarterOf(end: string): string {
+  const d = new Date(Date.parse(end) - 15 * DAY_MS)
+  return quarterMonth(String(d.getUTCFullYear()), Math.ceil((d.getUTCMonth() + 1) / 3))
+}
+
+function collect(json: unknown): Collected {
+  const out: Collected = { quarters: new Map(), years: new Map(), annual: [], quarterly: [] }
   const parsed = Facts.safeParse(json)
-  if (!parsed.success) return { quarters, years }
+  if (!parsed.success) return out
   for (const tag of TAGS) {
     for (const raw of parsed.data.facts["us-gaap"][tag]?.units.USD ?? []) {
       const fact = Fact.safeParse(raw)
-      if (!fact.success || !fact.data.frame) continue
-      const { frame, val } = fact.data
-      const q = QUARTER.exec(frame)
-      if (q && !quarters.has(quarterMonth(q[1], Number(q[2])))) quarters.set(quarterMonth(q[1], Number(q[2])), val)
-      const y = YEAR.exec(frame)
-      if (y && !years.has(y[1])) years.set(y[1], val)
+      if (!fact.success) continue
+      const { frame, val, start, end } = fact.data
+      const q = frame ? QUARTER.exec(frame) : null
+      if (q && !out.quarters.has(quarterMonth(q[1], Number(q[2])))) out.quarters.set(quarterMonth(q[1], Number(q[2])), val)
+      if (start && end) {
+        const dated = { start, end, val }
+        if (days(dated) >= 350 && days(dated) <= 380) out.annual.push(dated)
+        else if (days(dated) >= 80 && days(dated) <= 100) out.quarterly.push(dated)
+        continue
+      }
+      // Undated facts can only be placed by their calendar frame.
+      const y = frame ? YEAR.exec(frame) : null
+      if (y && !out.years.has(y[1])) out.years.set(y[1], val)
     }
   }
-  return { quarters, years }
+  return out
 }
 
-/** Quarterly revenue from SEC company facts. Q4 is the annual figure minus Q1 to Q3 when no Q4 was filed. Anything unreadable gives []. */
-export function parseRevenue(json: unknown): Series {
-  const { quarters, years } = framed(json)
-  for (const [year, annual] of years) {
+/** The quarter missing from a dated year, worked out as the annual figure minus the three quarters filed inside it. */
+function fromDated(quarters: ReadonlyMap<string, number>, annual: readonly Dated[], quarterly: readonly Dated[]): [string, number][] {
+  return annual.flatMap((year): [string, number][] => {
+    const inside = new Map<string, number>()
+    for (const q of quarterly) if (q.start >= year.start && q.end <= year.end && !inside.has(quarterOf(q.end))) inside.set(quarterOf(q.end), q.val)
+    const months = [9, 6, 3, 0].map((back) => addMonths(quarterOf(year.end), -back))
+    const missing = months.filter((m) => !inside.has(m))
+    if (inside.size !== 3 || missing.length !== 1 || quarters.has(missing[0])) return []
+    return [[missing[0], year.val - [...inside.values()].reduce((a, b) => a + b, 0)]]
+  })
+}
+
+/** For undated facts only: a calendar year's Q4 as the annual figure minus Q1 to Q3. */
+function fromFrames(quarters: ReadonlyMap<string, number>, years: ReadonlyMap<string, number>): [string, number][] {
+  return [...years].flatMap(([year, annual]): [string, number][] => {
     const parts = [1, 2, 3].map((q) => quarters.get(quarterMonth(year, q)))
     const q4 = quarterMonth(year, 4)
-    if (!quarters.has(q4) && parts.every((v) => v !== undefined)) {
-      quarters.set(q4, annual - (parts as number[]).reduce((a, b) => a + b, 0))
-    }
-  }
-  return [...quarters].map(([month, value]): Point => ({ month, value })).sort((a, b) => a.month.localeCompare(b.month))
+    if (quarters.has(q4) || parts.some((v) => v === undefined)) return []
+    return [[q4, annual - (parts as number[]).reduce((a, b) => a + b, 0)]]
+  })
+}
+
+/**
+ * Quarterly revenue from SEC company facts. The quarter only an annual report covers (Q4, or June for a July to June
+ * year) is the annual figure minus the three quarters filed inside that year's dates. Anything unreadable gives [].
+ */
+export function parseRevenue(json: unknown): Series {
+  const { quarters, years, annual, quarterly } = collect(json)
+  const dated = new Map([...quarters, ...fromDated(quarters, annual, quarterly)])
+  const all = new Map([...dated, ...fromFrames(dated, years)])
+  return [...all].map(([month, value]): Point => ({ month, value })).sort((a, b) => a.month.localeCompare(b.month))
 }
 
 export const secUrl = (cik: string) => `https://data.sec.gov/api/xbrl/companyfacts/CIK${cik.padStart(10, "0")}.json`
