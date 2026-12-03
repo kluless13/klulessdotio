@@ -12,11 +12,27 @@ export const fredUrl = (id: string, from: string = FROM) => `${FRED_URL}?id=${id
 const toSeries = (csv: string): Series =>
   [...parseFredCsv(csv)].map(([date, value]) => ({ month: date.slice(0, 7), value })).sort((a, b) => a.month.localeCompare(b.month))
 
-/** A FRED series from 1970, or from `from` (YYYY-MM-DD), cached a day under the "indexes" tag. */
+// Requests still in flight, per fetcher and url. A page loads USREC once per lead index; on a cold cache
+// those would each go to FRED. Entries leave as soon as they settle, so nothing is held past the request.
+const inFlight = new WeakMap<typeof fetch, Map<string, Promise<Series>>>()
+
+function shared(url: string, fetcher: typeof fetch): Promise<Series> {
+  const pending = inFlight.get(fetcher) ?? new Map<string, Promise<Series>>()
+  inFlight.set(fetcher, pending)
+  const existing = pending.get(url)
+  if (existing) return existing
+  const request = fetchText(url, CACHED, fetcher)
+    .then(toSeries)
+    .finally(() => pending.delete(url))
+  pending.set(url, request)
+  return request
+}
+
+/** A FRED series from 1970, or from `from` (YYYY-MM-DD), cached a day under the "indexes" tag. Callers asking at the same moment share one request. */
 export async function fetchFred(id: string, fetcher: typeof fetch = fetch, from: string = FROM): Promise<Series> {
   if (!ID.test(id)) throw new Error(`Not a FRED series id: ${id}`)
   if (!DATE.test(from)) throw new Error(`Not a date: ${from}`)
-  return toSeries(await fetchText(fredUrl(id, from), CACHED, fetcher))
+  return shared(fredUrl(id, from), fetcher)
 }
 
 /** True when FRED is serving recession dates right now, read past the data cache. The weekday refresh checks this first. */

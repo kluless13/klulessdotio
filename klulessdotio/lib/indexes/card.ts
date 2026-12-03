@@ -1,4 +1,3 @@
-import { skyQuery, type CardSky } from "@/lib/curve/card/sky"
 import type { CardContent } from "@/lib/curve/card/types"
 import { INDEXES, type PanelSource } from "./catalogue"
 import { isFalseAlarm, monthLabel } from "./headline"
@@ -17,8 +16,7 @@ export const CARD_SLUGS: readonly string[] = INDEXES.filter((def) => def.tier ==
 
 export const isCardSlug = (id: string | null): id is string => id !== null && CARD_SLUGS.includes(id)
 
-/** The one url for a card under a sky: the id, then the sky's hour and weather when they aren't noon and clear. */
-export const cardPath = (slug: string, sky: CardSky) => `/api/indexes/card?id=${slug}${skyQuery(sky)}`
+export { cardPath } from "./cardPath"
 
 function sourceIds(sources: readonly PanelSource[]): string {
   const fred = sources.flatMap((s) => (s.kind === "fred" ? [s.id] : s.kind === "share" ? [s.num, s.den] : []))

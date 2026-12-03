@@ -1,7 +1,7 @@
 "use client"
 
 import { ShareCard } from "@/components/curve/ShareCard"
-import { cardPath } from "@/lib/indexes/card"
+import { cardPath } from "@/lib/indexes/cardPath"
 import { SITE_URL } from "@/lib/site"
 
 /** Copy the index's card as a PNG, download it, or copy a link to the page. Reuses the curve page's share menu and toasts. */

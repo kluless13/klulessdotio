@@ -22,6 +22,27 @@ describe("fetchFred", () => {
     expect(fetcher.mock.calls[0][1]).toMatchObject({ next: { revalidate: 86400, tags: ["indexes"] } })
   })
 
+  // Every page asks for USREC once per lead index; on a cold cache those used to go out as separate requests.
+  it("shares one request between callers asking for the same series at once", async () => {
+    const fetcher = vi.fn(async (..._args: unknown[]) => csv("2024-01-01,1\n"))
+    const [a, b] = await Promise.all([fetchFred("USREC", fetcher as unknown as typeof fetch), fetchFred("USREC", fetcher as unknown as typeof fetch)])
+    expect(a).toEqual(b)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it("asks again once the shared request has finished, so nothing goes stale in memory", async () => {
+    const fetcher = vi.fn(async (..._args: unknown[]) => csv("2024-01-01,1\n"))
+    await fetchFred("USREC", fetcher as unknown as typeof fetch)
+    await fetchFred("USREC", fetcher as unknown as typeof fetch)
+    expect(fetcher).toHaveBeenCalledTimes(2)
+  })
+
+  it("doesn't share between different start dates", async () => {
+    const fetcher = vi.fn(async (..._args: unknown[]) => csv("2024-01-01,1\n"))
+    await Promise.all([fetchFred("USREC", fetcher as unknown as typeof fetch), fetchFred("USREC", fetcher as unknown as typeof fetch, "1854-12-01")])
+    expect(fetcher).toHaveBeenCalledTimes(2)
+  })
+
   it("retries a 503 then succeeds", async () => {
     vi.useFakeTimers()
     const fetcher = vi.fn().mockResolvedValueOnce(new Response("busy", { status: 503 })).mockResolvedValueOnce(csv("2024-01-01,3\n"))

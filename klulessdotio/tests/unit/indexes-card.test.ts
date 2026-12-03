@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
+import { readFileSync } from "node:fs"
 import { indexCard, cardPath, isCardSlug } from "@/lib/indexes/card"
+import { cardPath as clientCardPath } from "@/lib/indexes/cardPath"
 import { fixtureFetch } from "@/lib/indexes/fixtureFetch"
 import { loadIndex, type IndexView } from "@/lib/indexes/load"
 
@@ -50,6 +52,15 @@ describe("indexCard", () => {
     expect(isCardSlug("../etc")).toBe(false)
     expect(cardPath("rv-shipments", { hour: 12, weather: "clear" })).toBe("/api/indexes/card?id=rv-shipments")
     expect(cardPath("rv-shipments", { hour: 22, weather: "rain" })).toBe("/api/indexes/card?id=rv-shipments&hour=22&weather=rain")
+  })
+
+  // The share button runs in the browser. Importing card.ts there pulled every index's copy and data into the bundle.
+  it("gives the share button a card path that doesn't bring the catalogue into the browser", () => {
+    expect(clientCardPath("rv-shipments", { hour: 22, weather: "rain" })).toBe(cardPath("rv-shipments", { hour: 22, weather: "rain" }))
+    const imports = (file: string) => [...readFileSync(file, "utf8").matchAll(/from "([^"]+)"/g)].map((m) => m[1])
+    expect(imports("components/indexes/ShareButton.tsx")).not.toContain("@/lib/indexes/card")
+    expect(imports("components/indexes/ShareButton.tsx")).toContain("@/lib/indexes/cardPath")
+    expect(imports("lib/indexes/cardPath.ts").filter((m) => m.includes("catalogue") || m.includes("content"))).toEqual([])
   })
 })
 
