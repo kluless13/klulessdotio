@@ -43,3 +43,6 @@ export const secFilings = (cik: string, label: string): Source => ({
 
 export const OUR_METHOD =
   "Lead times are our calculation from the FRED data: the highest 3-month average in the 24 months before each recession, counted only if it fell 3% or more by the time the recession began."
+
+export const SHARE_METHOD =
+  "The lipstick result is our calculation from the FRED data: the drugstore share of retail sales in the month before each recession began, compared with its last month. It counts as rising only if the second is higher."

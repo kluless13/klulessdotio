@@ -1,5 +1,5 @@
 import type { IndexDef } from "@/lib/indexes/catalogue"
-import { OUR_METHOD } from "@/lib/indexes/content"
+import { OUR_METHOD, SHARE_METHOD } from "@/lib/indexes/content"
 
 /** Every source, linked. Lead indexes add a line on how we count. */
 export function Sources({ def }: { def: IndexDef }) {
@@ -14,7 +14,7 @@ export function Sources({ def }: { def: IndexDef }) {
             </a>
           </li>
         ))}
-        {def.tier === "lead" ? <li className="ix-sources-method">{OUR_METHOD}</li> : null}
+        {def.tier === "lead" ? <li className="ix-sources-method">{def.leadMode === "share-rose" ? SHARE_METHOD : OUR_METHOD}</li> : null}
       </ul>
     </section>
   )

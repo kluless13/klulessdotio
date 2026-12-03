@@ -8,6 +8,8 @@ import { SideList } from "@/components/indexes/SideList"
 import { Sources } from "@/components/indexes/Sources"
 import { StoryCard } from "@/components/indexes/StoryCard"
 import { indexBySlug } from "@/lib/indexes/catalogue"
+import { OUR_METHOD, SHARE_METHOD } from "@/lib/indexes/content"
+import { isFalseAlarm } from "@/lib/indexes/headline"
 import { fixtureFetch } from "@/lib/indexes/fixtureFetch"
 import { FAILED_LINE, loadIndex, loadScoreboard, type IndexView, type ScoreRow } from "@/lib/indexes/load"
 import { jumpPills, parseRange, presetsFor } from "@/lib/indexes/range"
@@ -135,6 +137,14 @@ describe("LeadTiles", () => {
     noDashes(container)
   })
 
+  it("doesn't call a small dip a false alarm", async () => {
+    const trucks = (await loadIndex("heavy-trucks", fixtures))!
+    expect(trucks.turn?.headline.noRecession).toBe(true)
+    expect(trucks.turn!.change).toBeGreaterThan(-20)
+    const { container } = render(<LeadTiles view={trucks} />)
+    expect(container.textContent).not.toMatch(/false alarm/)
+  })
+
   it("lipstick shows the share sentence instead of tiles", async () => {
     const lipstick = (await loadIndex("lipstick", fixtures))!
     render(<LeadTiles view={lipstick} />)
@@ -160,6 +170,36 @@ describe("StoryCard and Sources", () => {
       expect(a.getAttribute("href")).toMatch(/^https:\/\//)
     }
     noDashes(container)
+  })
+
+  it("answers how early it called it on indexes without lead tiles, but not twice on lead pages", () => {
+    const hemline = indexBySlug("hemline")!
+    const { container, unmount } = render(<StoryCard def={hemline} />)
+    expect(screen.getByText("How early it called it")).toBeTruthy()
+    expect(container.textContent).toContain(hemline.early)
+    unmount()
+    render(<StoryCard def={indexBySlug("rv-shipments")!} />)
+    expect(screen.queryByText("How early it called it")).toBeNull()
+  })
+
+  it("describes the share method for lipstick and the peak method for the others", () => {
+    const { container, unmount } = render(<Sources def={indexBySlug("lipstick")!} />)
+    expect(container.textContent).toContain(SHARE_METHOD)
+    expect(container.textContent).not.toContain(OUR_METHOD)
+    unmount()
+    const rvSources = render(<Sources def={indexBySlug("rv-shipments")!} />)
+    expect(rvSources.container.textContent).toContain(OUR_METHOD)
+  })
+})
+
+describe("false alarms", () => {
+  it("needs a 20% fall from the high with no recession since", () => {
+    const turn = (change: number, noRecession: boolean) => ({ headline: { value: "", caption: "", noRecession }, month: "2024-01", change, label: "x" })
+    expect(isFalseAlarm(turn(-59, true))).toBe(true)
+    expect(isFalseAlarm(turn(-20, true))).toBe(true)
+    expect(isFalseAlarm(turn(-7, true))).toBe(false)
+    expect(isFalseAlarm(turn(-59, false))).toBe(false)
+    expect(isFalseAlarm(null)).toBe(false)
   })
 })
 

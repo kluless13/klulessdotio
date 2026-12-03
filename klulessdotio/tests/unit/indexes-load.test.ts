@@ -48,6 +48,9 @@ describe("loadIndex", () => {
     expect(view?.troughs).toBeNull()
     expect(view?.panels.every((p) => !p.failed)).toBe(true)
     expect(view?.headline?.value).toBe("−59%")
+    // Without recession dates we can't say none followed
+    expect(view?.headline?.noRecession).toBe(false)
+    expect(view?.headline?.caption).not.toContain("no recession")
   })
 
   it("has no headline when the main panel fails", async () => {

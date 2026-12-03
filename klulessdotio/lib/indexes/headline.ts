@@ -28,8 +28,9 @@ function pick(points: Point[], better: (a: number, b: number) => boolean): Point
 /**
  * Lead indexes: the change from the high of the last 5 years to the latest reading, or from the 5-year low when the latest
  * reading is the high. The Sahm rule: its latest reading. Everything else: none.
+ * "No recession" is only said when the recession dates loaded (`haveRecs`).
  */
-export function headlineTurn(def: IndexDef, panels: readonly Loaded[], recs: readonly Recession[]): Turn | null {
+export function headlineTurn(def: IndexDef, panels: readonly Loaded[], recs: readonly Recession[], haveRecs = true): Turn | null {
   const main = panels[0]
   if (!main || main.failed || main.series.length === 0) return null
   const latest = main.series[main.series.length - 1]
@@ -47,10 +48,14 @@ export function headlineTurn(def: IndexDef, panels: readonly Loaded[], recs: rea
     return { headline: { value: `+${change}%`, caption: `${label} since ${monthLabel(low.month)}`, noRecession: false }, month: low.month, change, label }
   }
   const change = Math.round(((latest.value - high.value) / high.value) * 100)
-  const noRecession = !recs.some((r) => r.start > high.month)
+  const noRecession = haveRecs && !recs.some((r) => r.start > high.month)
   const caption = `${label} since ${monthLabel(high.month)}${noRecession ? ", with no recession" : ""}`
   return { headline: { value: `${signed(change, 0)}%`, caption, noRecession }, month: high.month, change, label }
 }
+
+/** A false alarm: down 20% or more from its 5-year high, with no recession since. The page callout and the share card both use it. */
+export const FALSE_ALARM_AT = -20
+export const isFalseAlarm = (turn: Turn | null): boolean => turn !== null && turn.headline.noRecession && turn.change <= FALSE_ALARM_AT
 
 /** The big number beside an index's title. */
 export const headline = (def: IndexDef, panels: readonly Loaded[], recs: readonly Recession[]): Headline => headlineTurn(def, panels, recs)?.headline ?? null

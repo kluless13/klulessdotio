@@ -1,7 +1,7 @@
 "use client"
 
 import { Num } from "@/components/curve/Num"
-import { monthLabel } from "@/lib/indexes/headline"
+import { isFalseAlarm, monthLabel } from "@/lib/indexes/headline"
 import { leadSummary, troughSummary, type Lead } from "@/lib/indexes/leads"
 import type { IndexView } from "@/lib/indexes/load"
 import { OurCalc } from "./OurCalc"
@@ -42,7 +42,7 @@ function Tile({ lead, first }: { lead: Lead; first: string }) {
 export function LeadTiles({ view }: { view: IndexView }) {
   const { leads, troughs, rose, turn, first, def } = view
   const label = view.panels[0]?.panel.label ?? def.name
-  const alarm = turn && turn.headline.noRecession && turn.change < 0 ? turn : null
+  const alarm = isFalseAlarm(turn) ? turn : null
   return (
     <section className="ix-card ix-leads" aria-labelledby="ix-leads-title">
       <div className="ix-leads-head">

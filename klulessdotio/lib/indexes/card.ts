@@ -1,7 +1,7 @@
 import { skyQuery, type CardSky } from "@/lib/curve/card/sky"
 import type { CardContent } from "@/lib/curve/card/types"
 import { INDEXES, type PanelSource } from "./catalogue"
-import { monthLabel } from "./headline"
+import { isFalseAlarm, monthLabel } from "./headline"
 import { leadSummary } from "./leads"
 import type { IndexView } from "./load"
 import { addMonths } from "./months"
@@ -10,7 +10,6 @@ import { fmtDay } from "./view"
 export const CARD_FOOTER = "1tx.dev/indexes"
 export const FALSE_ALARM = "False alarm, so far"
 const SPARK_MONTHS = 240
-const ALARM_AT = -20
 const NO_RECESSION = ", with no recession"
 
 /** Indexes whose page has a live headline to share: the lead indexes counted from a peak. */
@@ -35,12 +34,11 @@ export function indexCard(view: IndexView, today: string): CardContent | null {
   const last = main.series[main.series.length - 1].month
   const from = addMonths(last, -(SPARK_MONTHS - 1))
   const recent = main.series.filter((p) => p.month >= from)
-  const alarm = headline.noRecession && turn !== null && turn.change <= ALARM_AT
   const loaded = panels.filter((p) => !p.failed).map((p) => p.panel.source)
   return {
     tone: "front",
     title: def.name,
-    chip: alarm ? FALSE_ALARM : null,
+    chip: isFalseAlarm(turn) ? FALSE_ALARM : null,
     value: headline.value,
     caption: headline.caption.replace(NO_RECESSION, ""),
     read: leads && first ? leadSummary(leads, first) : def.hook,

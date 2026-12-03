@@ -77,7 +77,7 @@ export async function loadIndex(slug: string, fetcher: typeof fetch = defaultFet
   })
   const recs = recessions(settled(usrec))
   const haveRecs = usrec.status === "fulfilled" && usrec.value.length > 0
-  const turn = headlineTurn(def, panels, recs)
+  const turn = headlineTurn(def, panels, recs, haveRecs)
   return {
     def,
     panels,

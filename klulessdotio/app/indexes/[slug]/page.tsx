@@ -20,6 +20,8 @@ import { pageMetadata } from "@/lib/writing/seo"
 
 // Room for a slow FRED or SEC: each source gets a few bounded tries before the page gives up.
 export const maxDuration = 30
+// Rebuild hourly from the day-long data cache, so a render with a failed source doesn't stick for a day.
+export const revalidate = 3600
 export const dynamicParams = false
 
 type Params = { params: { slug: string } }
