@@ -23,7 +23,7 @@ describe("sitemap", () => {
       "https://1tx.dev/writing",
       "https://1tx.dev/about",
     ])
-    expect(entries).toHaveLength(3 + posts.length + 1 + allItems().length + 2)
+    expect(entries).toHaveLength(3 + posts.length + 1 + allItems().length + 2 + 1 + 14)
     const first = posts[0]
     const entry = entries.find((e) => e.url === `https://1tx.dev/writing/${first.slug}`)
     expect(entry?.lastModified).toBe(first.updated ?? first.date)
@@ -172,7 +172,7 @@ describe("absolute links in markdown", () => {
 
 describe("empty", () => {
   it("outputs are valid with zero posts", () => {
-    expect(sitemapEntries([])).toHaveLength(3 + 1 + allItems().length + 2)
+    expect(sitemapEntries([])).toHaveLength(3 + 1 + allItems().length + 2 + 1 + 14)
     expect(rssXml([])).toContain("<channel>")
     expect(rssXml([])).not.toContain("<item>")
     expect(llmsTxt([])).toContain("## About")
