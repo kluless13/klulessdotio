@@ -96,3 +96,12 @@ export async function loadScoreboard(fetcher: typeof fetch = defaultFetcher()): 
   const views = await Promise.all(lead.map((def) => loadIndex(def.slug, fetcher)))
   return lead.map((def, i) => ({ slug: def.slug, name: def.name, leads: views[i]?.leads ?? null, rose: views[i]?.rose ?? null, moves: views[i]?.moves ?? null }))
 }
+
+/** Every NBER recession, for charts with no live series of their own, like the skyscrapers. None when FRED is down. */
+export async function loadRecessions(fetcher: typeof fetch = defaultFetcher()): Promise<Recession[]> {
+  try {
+    return recessions(await fetchFred("USREC", fetcher))
+  } catch {
+    return []
+  }
+}

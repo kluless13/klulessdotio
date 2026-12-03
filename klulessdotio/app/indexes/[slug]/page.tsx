@@ -6,10 +6,13 @@ import { PageHead } from "@/components/indexes/PageHead"
 import { SideList } from "@/components/indexes/SideList"
 import { Slide } from "@/components/indexes/Slide"
 import { Sources } from "@/components/indexes/Sources"
+import { StaticVisual } from "@/components/indexes/StaticVisual"
 import { StoryCard } from "@/components/indexes/StoryCard"
+import { Timeline } from "@/components/indexes/Timeline"
 import { ToneShell } from "@/components/ToneShell"
 import { INDEXES, indexBySlug } from "@/lib/indexes/catalogue"
-import { FAILED_LINE, loadIndex, loadScoreboard, type IndexView } from "@/lib/indexes/load"
+import { FAILED_LINE, loadIndex, loadRecessions, loadScoreboard, type IndexView } from "@/lib/indexes/load"
+import type { Recession } from "@/lib/indexes/recessions"
 import { listNotes } from "@/lib/indexes/view"
 import { pageMetadata } from "@/lib/writing/seo"
 
@@ -29,18 +32,26 @@ export function generateMetadata({ params }: Params) {
   return pageMetadata(`/indexes/${def.slug}`, `${def.name} index`, def.hook)
 }
 
-/** The chart, or a plain line when the source is down. Indexes with no live series draw their own visual (Task 7). */
-function Chart({ view }: { view: IndexView }) {
+const EVENTS_LABEL = "What happened along the way, as reported."
+
+/** The live chart, a plain line when the source is down, or the drawn visual for an index with no series. */
+function Chart({ view, towerRecessions }: { view: IndexView; towerRecessions: Recession[] }) {
   const { def, panels, recessions, first, last, peak } = view
-  if (def.panels.length === 0) return null
+  if (def.panels.length === 0) return <StaticVisual def={def} recessions={towerRecessions} />
   if (!first || !last) return <p className="ix-chart-empty">{FAILED_LINE}</p>
   return <ChartCard slug={def.slug} label={panels[0]?.panel.label ?? def.name} panels={panels} recessions={recessions} first={first} last={last} peak={peak} note={def.chartNote} />
 }
 
 export default async function IndexPage({ params }: Params) {
-  const [view, sahm, rows] = await Promise.all([loadIndex(params.slug), loadIndex("sahm"), loadScoreboard()])
+  const [view, sahm, rows, towerRecessions] = await Promise.all([
+    loadIndex(params.slug),
+    loadIndex("sahm"),
+    loadScoreboard(),
+    params.slug === "skyscrapers" ? loadRecessions() : Promise.resolve([]),
+  ])
   if (!view || view.def.slug === "sahm") notFound()
   const { def } = view
+  const eventsBelow = def.panels.length > 0 && def.timeline ? def.timeline : null
   return (
     <ToneShell className="indexes">
       <main className="ix-main">
@@ -50,9 +61,14 @@ export default async function IndexPage({ params }: Params) {
           <Slide id={def.slug}>
             <section className="ix-card ix-chart-card" aria-label={`${def.name} index`}>
               <IndexHeader def={def} headline={view.headline} />
-              <Chart view={view} />
+              <Chart view={view} towerRecessions={towerRecessions} />
             </section>
             {def.tier === "lead" ? <LeadTiles view={view} /> : null}
+            {eventsBelow ? (
+              <section className="ix-card" aria-label={`${def.name} index timeline`}>
+                <Timeline events={eventsBelow} label={EVENTS_LABEL} />
+              </section>
+            ) : null}
             <StoryCard def={def} />
             <Sources def={def} />
           </Slide>
