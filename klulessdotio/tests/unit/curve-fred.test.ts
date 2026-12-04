@@ -70,6 +70,11 @@ describe("fetchSeries", () => {
       vi.useRealTimers()
     }
   })
+  it("does not retry a 403, which means FRED has blocked this address for a while", async () => {
+    const f = vi.fn(async () => new Response("Access Denied", { status: 403 })) as unknown as typeof fetch
+    await expect(fetchSeries("DGS2", f)).rejects.toThrow("FRED DGS2 returned 403")
+    expect(f).toHaveBeenCalledTimes(1)
+  })
   it("does not retry a missing series", async () => {
     const f = vi.fn(async () => new Response("no", { status: 404 })) as unknown as typeof fetch
     await expect(fetchSeries("DGS2", f)).rejects.toThrow("FRED DGS2 returned 404")
