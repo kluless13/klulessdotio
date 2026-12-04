@@ -11,7 +11,7 @@ const ATTEMPT_MS = 8000
 const RETRY_DELAYS_MS = [400, 1200] as const
 const CACHED: RequestInit = { next: { revalidate: 86400, tags: ["curve"] } }
 // A failed core series would leave the page with a wrong curve, so these must succeed.
-const CORE: readonly SeriesId[] = ["DGS2", "DGS5", "DGS10", "DGS30"]
+export const CORE: readonly SeriesId[] = ["DGS2", "DGS5", "DGS10", "DGS30"]
 
 export function parseFredCsv(csv: string): Series {
   const out = new Map<string, number>()
@@ -32,7 +32,8 @@ class FredStatus extends Error {
   }
 }
 
-// Only a busy or failing server is worth asking again; any other status means the series isn't there.
+// Only a busy or failing server is worth asking again. Any other status means the series isn't there, or, for a 403,
+// that FRED has blocked this address for sending too many requests: asking again only keeps the block going.
 const retryable = (error: unknown) => !(error instanceof FredStatus) || error.status === 429 || error.status >= 500
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
