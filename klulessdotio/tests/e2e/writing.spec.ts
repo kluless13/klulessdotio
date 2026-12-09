@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 // Runs against tests/fixtures/posts/valid (WRITING_CONTENT_DIR in playwright.config.ts)
-const GROUPS = ["AI and building", "Prediction markets", "Thinking"]
+const GROUPS = ["AI and building", "Prediction markets", "Inflation", "Thinking"]
 const groupTitles = (page: import("@playwright/test").Page) => page.locator("[data-category] h2").allInnerTexts()
 
 test.describe("Writing index", () => {
