@@ -1,4 +1,4 @@
-export const CATEGORIES = ["AI and building", "Prediction markets", "Thinking"] as const
+export const CATEGORIES = ["AI and building", "Prediction markets", "Inflation", "Thinking"] as const
 export type Category = (typeof CATEGORIES)[number]
 
 export interface Series {
