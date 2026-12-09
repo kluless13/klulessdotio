@@ -114,6 +114,24 @@
   display: block;
 }
 
+/* Code blocks: on a tint like tables, scroll sideways instead of spilling out of the column */
+.post-body pre {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: var(--s-tint);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 22px;
+  -webkit-overflow-scrolling: touch;
+}
+.post-body pre code {
+  font-family: inherit;
+  white-space: pre;
+}
+
 /* Tables: rows on a tint, tabular numbers, no rules */
 .post-table {
   overflow-x: auto;
