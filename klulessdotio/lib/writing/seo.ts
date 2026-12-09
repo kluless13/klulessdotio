@@ -6,6 +6,14 @@ const CONTEXT = "https://schema.org"
 const NAME = "Angad Maniyambath"
 const PERSON_ID = `${SITE_URL}/#angad`
 const SUFFIX = ` · ${NAME}`
+/** Bing flags titles over 70 characters, and search engines cut them off. */
+const MAX_TITLE = 70
+
+/** The post title with the name suffix, unless the suffix would push it past MAX_TITLE. */
+function postTitle(title: string): string {
+  const full = `${title}${SUFFIX}`
+  return full.length <= MAX_TITLE ? full : title
+}
 
 /** The feed link for the head of /writing and every post (`alternates.types`). */
 export const RSS_ALTERNATE = { "application/rss+xml": `${SITE_URL}/writing/rss.xml` } as const
@@ -94,7 +102,7 @@ export function pageMetadata(path: string, title: string, description: string): 
 }
 
 export function postMetadata(post: PostMeta): Metadata {
-  const title = `${post.title}${SUFFIX}`
+  const title = postTitle(post.title)
   const url = `${SITE_URL}/writing/${post.slug}`
   return {
     title,
