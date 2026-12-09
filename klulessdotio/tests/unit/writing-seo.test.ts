@@ -60,6 +60,21 @@ describe("writing seo", () => {
     expect(b.itemListElement[1]).toEqual({ "@type": "ListItem", position: 2, name: "Writing", item: "https://1tx.dev/writing" })
   })
 
+  it("keeps the name suffix when the whole title fits in 70 characters", () => {
+    const title = "x".repeat(50)
+    const m = postMetadata({ ...post, title })
+    expect(m.title).toBe(`${title} · Angad Maniyambath`)
+    expect((m.title as string).length).toBe(70)
+  })
+
+  it("drops the name suffix when it would push the title past 70 characters", () => {
+    const title = "What is Truflation, and how is it different from the CPI?"
+    const m = postMetadata({ ...post, title })
+    expect(m.title).toBe(title)
+    expect(m.openGraph?.title).toBe(title)
+    expect(m.twitter?.title).toBe(title)
+  })
+
   it("post metadata sets canonical and article times", () => {
     const m = postMetadata({ ...post, updated: "2026-02-03" })
     expect(m.title).toBe("Hello world · Angad Maniyambath")
