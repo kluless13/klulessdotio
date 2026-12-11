@@ -11,7 +11,7 @@ interface KitGateSentProps {
 
 /**
  * The sent moment: an envelope lifts off and a tick settles in its place, then the
- * lines rise in one after another. Reduced motion shows the end state at once (kit.css).
+ * lines rise in one after another. Reduced motion shows the end state at once (gate.css).
  */
 export function KitGateSent({ email, titleId, onRetry }: KitGateSentProps) {
   const headingRef = useRef<HTMLHeadingElement>(null)

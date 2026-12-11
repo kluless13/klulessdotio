@@ -336,6 +336,107 @@ test.describe("Email gate", () => {
   })
 })
 
+test.describe("Post signup", () => {
+  const POST = "/writing/are-prediction-markets-accurate"
+  const TITLE = "Get AI to do real work for you"
+  const box = (page: import("@playwright/test").Page) => page.getByRole("region", { name: TITLE })
+  // Typing before React hydrates would be lost, or submit the form natively
+  const hydrated = (page: import("@playwright/test").Page) =>
+    page.waitForFunction(() => {
+      const input = document.querySelector(".sheet .kit-gate-input")
+      return input !== null && Object.keys(input).some((key) => key.startsWith("__reactProps"))
+    })
+
+  test("sits at the end of the post, inside the sheet, with the approved copy", async ({ page }) => {
+    await page.goto(`${POST}?hour=12&weather=clear`)
+    const signup = box(page)
+    await expect(signup).toBeVisible()
+    await expect(signup).toContainText("My free starter kit shows you how in five short steps, with no code. I'll email you the link.")
+    await expect(signup).toContainText("You'll also get my occasional posts. One click to unsubscribe, any time.")
+    await expect(signup.getByPlaceholder("Your email")).toBeVisible()
+    await expect(page.locator(".sheet > *").last()).toHaveClass(/kit-gate/)
+    const body = await page.locator(".post-body").boundingBox()
+    const form = await signup.boundingBox()
+    expect(form!.y).toBeGreaterThan(body!.y + body!.height - 1)
+  })
+
+  test("posts the kit request and shows the sent state", async ({ page }) => {
+    let body: unknown
+    await page.route("**/api/subscribe", async (route) => {
+      body = route.request().postDataJSON()
+      await route.fulfill({ status: 200, json: { success: true } })
+    })
+    await page.goto(POST)
+    await hydrated(page)
+    const signup = box(page)
+    await signup.getByLabel("Email", { exact: true }).fill("reader@example.com")
+    await signup.getByRole("button", { name: "Send me the kit" }).click()
+    await expect(page.getByRole("heading", { name: "It's on its way." })).toBeFocused()
+    await expect(page.locator(".kit-sent-line")).toHaveText("Sent to reader@example.com. Your link works for good.")
+    expect(body).toEqual({ kind: "kit", kit: "starter-kit", email: "reader@example.com", consent: true, company_url: "" })
+  })
+
+  test("works from the keyboard alone", async ({ page }) => {
+    const bodies: unknown[] = []
+    await page.route("**/api/subscribe", async (route) => {
+      bodies.push(route.request().postDataJSON())
+      await route.fulfill({ status: 200, json: { success: true } })
+    })
+    await page.goto(POST)
+    await hydrated(page)
+    const input = box(page).getByLabel("Email", { exact: true })
+    // Start just after the post's last words: one Tab reaches the email field
+    await page.locator(".post-body").evaluate((el) => {
+      el.setAttribute("tabindex", "-1")
+      ;(el as HTMLElement).focus()
+    })
+    await page.keyboard.press("Tab")
+    await expect(input).toBeFocused()
+    await page.keyboard.type("reader@example.com")
+    await page.keyboard.press("Tab")
+    await expect(box(page).getByRole("button", { name: "Send me the kit" })).toBeFocused()
+    await page.keyboard.press("Shift+Tab")
+    await expect(input).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(page.getByRole("heading", { name: "It's on its way." })).toBeFocused()
+    expect(bodies).toEqual([{ kind: "kit", kit: "starter-kit", email: "reader@example.com", consent: true, company_url: "" }])
+  })
+
+  test("shows the error copy and keeps the form", async ({ page }) => {
+    await page.route("**/api/subscribe", (route) => route.fulfill({ status: 429, json: { success: false, error: "rate_limited" } }))
+    await page.goto(POST)
+    await hydrated(page)
+    await box(page).getByLabel("Email", { exact: true }).fill("reader@example.com")
+    await box(page).getByRole("button", { name: "Send me the kit" }).click()
+    await expect(box(page)).toContainText("Too many tries. Give it an hour.")
+    await expect(box(page).getByRole("button", { name: "Send me the kit" })).toBeVisible()
+  })
+
+  test("a post with a download keeps only its download form", async ({ page }) => {
+    await page.goto("/writing/claude-code-notes")
+    await expect(page.getByRole("region", { name: "Claude Code starter kit" })).toBeVisible()
+    await expect(box(page)).toHaveCount(0)
+    await expect(page.getByRole("button", { name: "Send me the kit" })).toHaveCount(0)
+  })
+
+  test("stacks on a phone without widening the sheet", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.goto(`${POST}?hour=22&weather=clear`)
+    const signup = box(page)
+    await signup.scrollIntoViewIfNeeded()
+    const input = (await signup.getByLabel("Email", { exact: true }).boundingBox())!
+    const button = (await signup.getByRole("button", { name: "Send me the kit" }).boundingBox())!
+    expect(button.y).toBeGreaterThan(input.y + input.height - 1)
+    expect(Math.abs(button.width - input.width)).toBeLessThan(2)
+    expect(button.height).toBeGreaterThanOrEqual(44)
+    expect(await signup.getByLabel("Email", { exact: true }).evaluate((el) => getComputedStyle(el).fontSize)).toBe("16px")
+    const sheet = (await page.locator(".sheet").boundingBox())!
+    const area = (await signup.boundingBox())!
+    expect(area.x + area.width).toBeLessThanOrEqual(sheet.x + sheet.width)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  })
+})
+
 test.describe("Reading on the sheet", () => {
   test("charts without a dark variant sit on a card at night", async ({ page }) => {
     await page.goto("/writing/are-prediction-markets-accurate?hour=22&weather=clear")

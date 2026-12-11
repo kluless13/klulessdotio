@@ -1,0 +1,291 @@
+/* The starter kit signup and its sent moment: on /kit and at the end of every post.
+   The highlight colour the sent badge glows in comes from the page: .kit sets its own, the writing pages get the same here.
+   Keep these two values in step with --hl-fallback in kit.css. */
+.writing {
+  --hl-fallback: rgba(106, 174, 255, 0.34);
+}
+:root.day .writing:not([data-tone]),
+.writing[data-tone="day"] {
+  --hl-fallback: rgba(255, 212, 73, 0.58);
+}
+/* The signup form. The honeypot's wrapper sits out of flow, so it never takes a grid cell */
+.kit-gate {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--s-tint);
+  font-size: 16px;
+  line-height: 26px;
+}
+.kit-gate-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kit-gate-title {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.kit-gate-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.kit-gate-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.kit-gate-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.kit-gate-input {
+  min-width: 0;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--s-chip);
+  color: var(--s-ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+}
+.kit-gate-input::placeholder {
+  color: var(--s-soft);
+}
+.kit-gate-input:focus-visible {
+  outline: 2px solid var(--s-ink);
+  outline-offset: 2px;
+}
+.kit-gate-button {
+  justify-content: center;
+  cursor: pointer;
+}
+.kit-gate-button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}
+.kit-gate-note {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--s-soft);
+}
+.kit-gate-status {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.kit-gate-status:focus {
+  outline: none;
+}
+.kit-gate-status:empty {
+  display: none;
+}
+
+/* The sent moment. The end state is the default; the motion is layered on below */
+.kit-sent {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.kit-sent-badge {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--hl-fallback);
+  color: var(--s-ink);
+}
+.kit-sent-envelope,
+.kit-sent-check {
+  grid-area: 1 / 1;
+}
+.kit-sent-envelope {
+  opacity: 0;
+}
+.kit-sent-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.kit-sent-title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+}
+.kit-sent-title:focus {
+  outline: none;
+}
+.kit-sent-line {
+  overflow-wrap: anywhere;
+}
+.kit-sent-hint,
+.kit-sent-retry {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--s-soft);
+}
+.kit-sent-retry-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--s-ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.kit-sent-retry-button:focus-visible {
+  outline: 2px solid var(--s-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kit-gate-spinner {
+    animation: kit-spin 0.8s linear infinite;
+  }
+  .kit-gate[data-state="done"] {
+    animation: kit-sent-glow 1.6s ease-out 0.6s both;
+  }
+  /* The envelope pops in, then lifts off up and to the right */
+  .kit-sent-envelope {
+    animation: kit-envelope 0.9s cubic-bezier(0.45, 0, 0.75, 0.2) both;
+  }
+  .kit-sent-check {
+    animation: kit-check 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.72s both;
+  }
+  .kit-sent-badge {
+    animation: kit-badge 0.9s ease-out both;
+  }
+  /* One ripple out from the badge as the tick lands */
+  .kit-sent-badge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--hl-fallback);
+    animation: kit-ripple 0.9s ease-out 0.72s both;
+  }
+  .kit-sent-text > * {
+    animation: kit-rise 0.5s ease-out both;
+  }
+  .kit-sent-text > :nth-child(1) {
+    animation-delay: 0.3s;
+  }
+  .kit-sent-text > :nth-child(2) {
+    animation-delay: 0.42s;
+  }
+  .kit-sent-text > :nth-child(3) {
+    animation-delay: 0.54s;
+  }
+  .kit-sent-text > :nth-child(4) {
+    animation-delay: 0.66s;
+  }
+}
+@keyframes kit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes kit-envelope {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(28px, -32px) rotate(-14deg) scale(0.7);
+  }
+}
+@keyframes kit-check {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes kit-badge {
+  from {
+    background: var(--s-chip);
+  }
+  to {
+    background: var(--hl-fallback);
+  }
+}
+@keyframes kit-ripple {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes kit-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes kit-sent-glow {
+  from {
+    box-shadow: 0 0 0 0 var(--hl-fallback);
+  }
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@media (max-width: 640px) {
+  .kit-gate {
+    padding: 18px 20px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .kit-gate-form {
+    grid-template-columns: 1fr;
+  }
+  /* 16px keeps iOS from zooming the page when the field is focused */
+  .kit-gate-input {
+    font-size: 16px;
+  }
+  .kit-gate-button {
+    min-height: 44px;
+  }
+}

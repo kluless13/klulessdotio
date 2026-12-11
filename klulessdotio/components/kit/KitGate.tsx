@@ -30,8 +30,22 @@ async function requestKit(email: string, trap: string): Promise<Status> {
   }
 }
 
-/** The starter kit signup. Pressing the button is consent, as on the post download gate. */
-export function KitGate() {
+const KIT_TITLE = "Unlock it for free"
+const KIT_INTRO =
+  "Pop in your email and I'll send you the link. You'll also get my occasional posts on working with agents. One click to unsubscribe, any time."
+const KIT_NOTE = "The link arrives by email, usually within a minute."
+
+interface KitGateProps {
+  title?: string
+  intro?: string
+  note?: string
+}
+
+/**
+ * The starter kit signup, on /kit and at the end of posts. The copy defaults to the /kit page's.
+ * Pressing the button is consent, as on the post download gate.
+ */
+export function KitGate({ title = KIT_TITLE, intro = KIT_INTRO, note = KIT_NOTE }: KitGateProps = {}) {
   const [email, setEmail] = useState("")
   const [trap, setTrap] = useState("")
   const [status, setStatus] = useState<Status>("idle")
@@ -73,12 +87,9 @@ export function KitGate() {
     <section className="kit-gate" data-state={status} aria-labelledby={titleId}>
       <div className="kit-gate-text">
         <h2 className="kit-gate-title" id={titleId}>
-          Unlock it for free
+          {title}
         </h2>
-        <p>
-          Pop in your email and I&apos;ll send you the link. You&apos;ll also get my occasional posts on working with agents. One
-          click to unsubscribe, any time.
-        </p>
+        <p>{intro}</p>
       </div>
       <form className="kit-gate-form" onSubmit={onSubmit}>
         <label className="kit-gate-label" htmlFor={inputId}>
@@ -122,7 +133,7 @@ export function KitGate() {
             </>
           )}
         </button>
-        <p className="kit-gate-note">The link arrives by email, usually within a minute.</p>
+        <p className="kit-gate-note">{note}</p>
       </form>
       <p className="kit-gate-status" data-state={status} aria-live="polite">
         {message}
