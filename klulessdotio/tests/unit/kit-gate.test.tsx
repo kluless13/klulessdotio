@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { KitGate } from "@/components/kit/KitGate"
+import { PostSignup } from "@/components/writing/PostSignup"
 
 const realFetch = globalThis.fetch
 
@@ -132,5 +133,27 @@ describe("KitGate", () => {
     await screen.findByRole("heading", { name: "It's on its way." })
     const addresses = container.textContent?.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? []
     expect(addresses).toEqual(["reader@example.com"])
+  })
+  it("on a post, shows the post's copy and posts the same kit payload", async () => {
+    const fetchMock = reply(200)
+    globalThis.fetch = fetchMock as unknown as typeof fetch
+    render(<PostSignup />)
+    expect(screen.getByRole("region", { name: "Get AI to do real work for you" })).toBeTruthy()
+    expect(screen.getByText("My free starter kit shows you how in five short steps, with no code. I'll email you the link.")).toBeTruthy()
+    expect(screen.getByText("You'll also get my occasional posts. One click to unsubscribe, any time.")).toBeTruthy()
+    expect(screen.queryByRole("heading", { name: "Unlock it for free" })).toBeNull()
+    expect(screen.queryByText("The link arrives by email, usually within a minute.")).toBeNull()
+
+    submit("reader@example.com")
+    await screen.findByRole("heading", { name: "It's on its way." })
+    const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit]
+    expect(url).toBe("/api/subscribe")
+    expect(JSON.parse(String(init.body))).toEqual({
+      kind: "kit",
+      kit: "starter-kit",
+      email: "reader@example.com",
+      consent: true,
+      company_url: "",
+    })
   })
 })
