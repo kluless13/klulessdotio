@@ -1,0 +1,138 @@
+/* Blocks inside posts: live Library buttons, poster sets and tool chips */
+
+/* The HTML around live buttons comes in pieces that take no box, so the body's gap runs straight through */
+.post-chunk {
+  display: contents;
+}
+.post-chunk > * {
+  margin: 0;
+}
+
+/* Live buttons: one panel, a stage per button with its name underneath */
+.post-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 4px;
+  padding: 8px 8px 14px;
+  border-radius: 20px;
+  background: var(--s-tint);
+}
+.post-button {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.post-button-stage {
+  --fit-pad-x: 16px;
+  --fit-pad-y: 16px;
+  align-self: stretch;
+  height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  container-type: size;
+}
+.post-buttons[data-count="1"] .post-button-stage {
+  --fit-pad-x: 24px;
+  --fit-pad-y: 24px;
+  height: 220px;
+}
+/* Soft and glass buttons bring their surface, which fills the stage (--s is the button's scale) */
+.post-button-stage .lx-surface {
+  width: calc(100cqw / var(--s));
+  height: calc(100cqh / var(--s));
+  border-radius: 0;
+}
+.post-button-name {
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--s-soft);
+}
+
+/* Posters: the full images in a grid */
+.post-posters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0;
+}
+.post-posters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.post-posters[data-cols="1"] .post-posters-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.post-posters[data-cols="2"] .post-posters-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.post-posters img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: var(--s-figure);
+}
+.post-posters figcaption {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--s-soft);
+}
+
+/* Tools: a chip each, the logo on a white disc so dark marks read at night too */
+.post-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.post-body a.post-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 999px;
+  background: var(--s-chip);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.post-body a.post-tool:hover {
+  background: var(--s-track);
+}
+.post-tool-logo {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(16, 26, 46, 0.08);
+}
+/* Paper's mark is an app icon already, so it fills its disc */
+.post-tool-logo[src$=".png"] {
+  padding: 0;
+}
+
+@media (max-width: 599px) {
+  .post-posters[data-cols="3"] .post-posters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .post-buttons[data-count="1"] .post-button-stage {
+    height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-body a.post-tool {
+    transition: none;
+  }
+}

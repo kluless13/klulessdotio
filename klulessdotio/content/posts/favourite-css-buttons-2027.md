@@ -22,6 +22,10 @@ I keep a [Library](/library) of 32 buttons I like, all rebuilt in CSS. These are
 
 ### 1. Weighted
 
+```buttons
+weighted
+```
+
 Feels like it has weight when you press it. I first noticed it on exa.ai.
 
 ```css
@@ -46,15 +50,27 @@ The line doing the work is `inset 0 -3px 0`. That's the lip. [Try it](/library/w
 
 ### 2. Keycaps
 
+```buttons
+keycaps
+```
+
 Shortcuts that look like real keys. The same trick as the weighted button in pale grey, sized to a square. If your site has keyboard shortcuts, show them [like this](/library/keycaps).
 
 ### 3. Segmented control
+
+```buttons
+segmented
+```
 
 Pick one and it sits up. The options share one sunken track, and the chosen one becomes a raised card. [See it](/library/segmented).
 
 ## Buttons with history
 
 ### 4. Aqua
+
+```buttons
+aqua
+```
 
 Glassy, a bit of jelly. It's a blue pill with a white gloss band over the top half and a glow along the bottom edge. When Apple showed the look in January 2000, Steve Jobs said of its red, yellow and green window buttons that you'd want to [lick them](https://www.salon.com/2000/01/26/aqua/).
 
@@ -75,13 +91,25 @@ Two gradients stacked on top of each other. That hard stop near 50% is the whole
 
 ### 5. Bevel
 
+```buttons
+bevel
+```
+
 Windows 95 and 98. Light from the top left, always. No gradient, no radius, just four stacked inner lines: white and pale grey on two sides, black and dark grey on the other two. [See it](/library/bevel).
 
 ### 6. Luna start
 
+```buttons
+luna-start
+```
+
 The Windows XP start button, and probably the most clicked green button there was. Square on the left, rounded on the right, with a bold italic label. [See it](/library/luna-start).
 
 ### 7. Glossy download
+
+```buttons
+glossy-download
+```
 
 Big, green, shiny, impossible to miss. If you were online around 2006, you clicked one of these. [See it](/library/glossy-download).
 
@@ -89,13 +117,25 @@ Big, green, shiny, impossible to miss. If you were online around 2006, you click
 
 ### 8. shadcn/ui
 
+```buttons
+shadcn-ui
+```
+
 The classics: default, secondary, outline and ghost. Four flat variants, one size, one radius. A lot of AI-built sites use these, which is the only thing wrong with them. [See the set](/library/shadcn-ui).
 
 ### 9. Primer green
 
+```buttons
+primer-green
+```
+
 GitHub's. Calm green, tiny shadow. It's flat, but the one pixel of shadow underneath stops it looking like a label. [See it](/library/primer-green).
 
 ### 10. Neo-brutalist
+
+```buttons
+neo-brutalist
+```
 
 Thick border, hard shadow. The whole look is one line, `box-shadow: 4px 4px 0 #000`, with no blur. [See it](/library/neo-brutalist).
 
@@ -103,9 +143,17 @@ Thick border, hard shadow. The whole look is one line, `box-shadow: 4px 4px 0 #0
 
 ### 11. Liquid Glass
 
+```buttons
+liquid-glass
+```
+
 Clear glass with bright edges that bend the light. Apple [announced the material](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/) in June 2025. My CSS version gets close with bright inner edges and a blurred ring around the rim, but it only looks good over a colourful background. [See it](/library/liquid-glass).
 
 ### 12. Mine
+
+```buttons
+mine
+```
 
 Where all of the above ended up: a navy gradient by day and white by night, 10px corners, a thin light line along the top, and a bright band that sweeps around the border on hover. It's on every page of this site. [See it](/library/mine).
 

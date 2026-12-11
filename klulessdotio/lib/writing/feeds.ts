@@ -4,6 +4,7 @@ import { LIBRARY_UPDATED } from "@/content/library"
 import { INDEXES } from "@/lib/indexes/catalogue"
 import { allItems } from "@/lib/library/catalogue"
 import type { Post } from "@/lib/writing/types"
+import { embedsToMarkdown } from "./embeds"
 import { SITE_URL } from "@/lib/site"
 
 export { SITE_URL }
@@ -138,7 +139,7 @@ function absolutise(body: string, slug: string): string {
 }
 
 export function postMarkdown(post: Post): string {
-  return `# ${post.title}\n\n${postUrl(post.slug)}\n${post.date}\n\n${absolutise(post.body.trim(), post.slug)}\n`
+  return `# ${post.title}\n\n${postUrl(post.slug)}\n${post.date}\n\n${absolutise(embedsToMarkdown(post.body.trim()), post.slug)}\n`
 }
 
 export function llmsFullTxt(posts: readonly Post[]): string {

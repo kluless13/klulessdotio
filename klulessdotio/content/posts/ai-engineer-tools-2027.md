@@ -24,15 +24,29 @@ One tool per job. Claude Code and Codex to build, Obsidian to remember, Paper an
 
 ## Build: Claude Code and Codex
 
+```tools
+claude-code
+codex
+```
+
 I pay for both, and it's the one place I break my own rule on purpose. Whichever one didn't build a feature reviews it. If Claude Code wrote it, Codex checks it, and the other way round. They catch different things.
 
 Codex does more of the backend scaling and heavier engineering. Both handle the frontend well now. The details are in [Claude Code vs Codex](/writing/claude-code-vs-codex), and [what they cost](/writing/claude-code-pricing).
 
 ## Remember: Obsidian
 
+```tools
+obsidian
+```
+
 My notes are plain text files on my own computer. Claude can read them, so it starts from what I already know and what I'm working on. I connected the two in January 2026. Here's [how that works](/writing/give-claude-a-memory-of-you).
 
 ## Design: Paper and Figma
+
+```tools
+paper
+figma
+```
 
 Figma is where I started. First as a whiteboard, then for prototypes, and then it became the home of my posters. It still is. When a poster needs an image I can't find anywhere, I make it with Nano Banana, Google's image model. Only then, though. [More on that here](/writing/ai-poster-design-without-slop).
 
@@ -40,11 +54,21 @@ Paper is where I design web pages, because Claude can read the design directly a
 
 ## Ship: Vercel and Railway
 
+```tools
+vercel
+railway
+```
+
 I use both heavily. This site is on Vercel: merge a change, and it's live a few minutes later.
 
 A simple way to split them: Vercel for websites and the small functions behind them, Railway for things that have to keep running, like a worker, a bot or a database. If it answers when someone visits, Vercel. If it works when nobody's looking, Railway.
 
 ## Email and bookings: Resend and Cal.com
+
+```tools
+resend
+cal-com
+```
 
 **Resend** sends the [starter kit](/kit) when someone signs up. The thing I remember is setting it up. Proving you own your domain is usually the fiddly part, and this was one of the cleanest versions of it I've done.
 

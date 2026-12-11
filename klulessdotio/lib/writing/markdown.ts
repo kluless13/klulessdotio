@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm"
 import remarkRehype from "remark-rehype"
 import rehypeStringify from "rehype-stringify"
 import type { Element, ElementContent, Root, RootContent } from "hast"
+import { buttonsElement, buttonsOf, embedButtons, embedOf, postersElement, toolsElement, type EmbedButton } from "./embeds"
 
 type HasFile = (publicPath: string) => boolean
 
@@ -71,24 +72,43 @@ function buildFigure(img: Element, caption: ElementContent[], hasFile: HasFile):
   }
 }
 
+/** The children of an italic-only paragraph after index i (blank lines skipped), and where it sits. */
+function captionAfter(children: RootContent[], i: number): { caption: ElementContent[]; at: number } | undefined {
+  let j = i + 1
+  while (j < children.length && isBlank(children[j])) j++
+  const next = children[j]
+  const em = isElement(next, "p") ? soleChild(next, "em") : undefined
+  return em ? { caption: em.children, at: j } : undefined
+}
+
+function embedBlock(node: Element, children: RootContent[], i: number): { block: Element; skipTo: number } | undefined {
+  const embed = embedOf(node)
+  if (!embed) return undefined
+  if (embed.lang === "buttons") return { block: buttonsElement(embedButtons(embed.body)), skipTo: i }
+  if (embed.lang === "tools") return { block: toolsElement(embed.body), skipTo: i }
+  const after = captionAfter(children, i)
+  return { block: postersElement(embed.body, after?.caption), skipTo: after?.at ?? i }
+}
+
 function transformBlocks(children: RootContent[], hasFile: HasFile): RootContent[] {
   const out: RootContent[] = []
   for (let i = 0; i < children.length; i++) {
     const node = children[i]
+    const embed = isElement(node) ? embedBlock(node, children, i) : undefined
+    if (embed) {
+      out.push(embed.block)
+      i = embed.skipTo
+      continue
+    }
     const img = isElement(node, "p") ? soleChild(node, "img") : undefined
     if (!img) {
       out.push(wrapTable(node))
       continue
     }
-    let j = i + 1
-    while (j < children.length && isBlank(children[j])) j++
-    const next = children[j]
-    const em = isElement(next, "p") ? soleChild(next, "em") : undefined
-    const caption: ElementContent[] = em
-      ? em.children
-      : [{ type: "text", value: String(img.properties?.alt ?? "") }]
+    const after = captionAfter(children, i)
+    const caption: ElementContent[] = after?.caption ?? [{ type: "text", value: String(img.properties?.alt ?? "") }]
     out.push(buildFigure(img, caption, hasFile))
-    if (em) i = j
+    if (after) i = after.at
   }
   return out
 }
@@ -122,17 +142,49 @@ function rehypePost(slug: string, hasFile: HasFile) {
   }
 }
 
+async function postTree(markdown: string, slug: string, hasFile: HasFile): Promise<Root> {
+  const processor = unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    .use(remarkRehype)
+    .use(() => rehypePost(slug, hasFile))
+  return (await processor.run(processor.parse(markdown))) as Root
+}
+
+const stringify = (children: RootContent[]): string =>
+  unified().use(rehypeStringify).stringify({ type: "root", children })
+
 export async function renderMarkdown(
   markdown: string,
   slug: string,
   hasFile: HasFile = defaultHasFile,
 ): Promise<string> {
-  const file = await unified()
-    .use(remarkParse)
-    .use(remarkGfm)
-    .use(remarkRehype)
-    .use(() => rehypePost(slug, hasFile))
-    .use(rehypeStringify)
-    .process(markdown)
-  return String(file)
+  return stringify((await postTree(markdown, slug, hasFile)).children)
+}
+
+export type PostSegment = { kind: "html"; html: string } | { kind: "buttons"; buttons: EmbedButton[] }
+
+/** The post as HTML, split wherever live Library buttons sit, so the page can render those as components. */
+export async function renderPostSegments(
+  markdown: string,
+  slug: string,
+  hasFile: HasFile = defaultHasFile,
+): Promise<PostSegment[]> {
+  const segments: PostSegment[] = []
+  let chunk: RootContent[] = []
+  const flush = () => {
+    if (chunk.some((node) => !isBlank(node))) segments.push({ kind: "html", html: stringify(chunk) })
+    chunk = []
+  }
+  for (const node of (await postTree(markdown, slug, hasFile)).children) {
+    const buttons = isElement(node) ? buttonsOf(node) : undefined
+    if (!buttons) {
+      chunk = [...chunk, node]
+      continue
+    }
+    flush()
+    segments.push({ kind: "buttons", buttons })
+  }
+  flush()
+  return segments
 }

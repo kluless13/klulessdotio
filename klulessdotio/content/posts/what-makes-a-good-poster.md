@@ -30,6 +30,14 @@ You get "gold" instantly, and then you get the surprise. That gap, between under
 
 I took a lot of this from Quartr, whose posters for earnings calls are good enough to frame. An earnings call is about as unsexy as a subject gets. They make it look worth looking at.
 
+```posters
+nvda-nvda-earnings-12 | A graphics card alone on a white background, for NVIDIA earnings
+meta-meta-eps-2 | An old laptop with a Facebook sticker on the lid, for Meta earnings
+netflix-markets-netflix-markets-2 | A red Netflix DVD envelope, for the Netflix Index
+```
+
+*The same idea for NVIDIA, Meta and Netflix: one object you know at a glance.*
+
 ## What negative space does
 
 ![A poster for Brent crude: one tilted oil barrel in the dark, mostly empty](/p/quartr-design-inspiration-crude-oil-2.webp)
@@ -48,6 +56,14 @@ The hard part is leaving it alone. An empty corner feels like a mistake until yo
 
 A test: cover the object with your hand. If what's left still looks busy, take something out.
 
+```posters
+quartr-design-inspiration-crude-oil-1 | One oil barrel standing in the dark
+quartr-design-inspiration-crude-oil-3 | One oil barrel lying tilted in the dark
+quartr-design-inspiration-gold-1 | Gold dust drifting across a black poster
+```
+
+*More from the same practice set. The empty part does most of the work.*
+
 ## What I borrowed from Swiss typography
 
 The [International Typographic Style](https://en.wikipedia.org/wiki/International_Typographic_Style), usually just called Swiss design, came together between the 1930s and the 1950s. Designers like Josef Müller-Brockmann and Max Bill wanted design to be clear before it was clever. Its trademarks are a grid, sans serif type, text lined up on the left with a ragged right edge, and layouts that aren't centred.
@@ -61,6 +77,14 @@ You can use most of it in an afternoon:
 5. **Put things in the corners.** Name top left, brand top right, details at the bottom. The corners hold the page together and leave the middle free.
 
 That last one is in almost every poster I make. Look at the barrel again: name and price in one corner, brand in another, the small print at the bottom, and nothing anywhere else.
+
+```posters
+tesla-tsla-eps-final-a | A Cybertruck in the dark, with the name, figures and brand in the corners
+cesr-index-cesr-index-2 | An Ethereum mark in a laurel wreath, with the text lined up on the left
+prediction-platforms-or-similar-polymarket-rt-02a | The words signal over noise set on a grid of arrows
+```
+
+*Corners and a grid, on an earnings poster, an index poster and an older experiment.*
 
 ## Type should be confident, not loud
 
@@ -76,7 +100,24 @@ For a clean, Swiss feel I'd use a plain sans serif like Helvetica, Switzer or Ge
 
 I made a set for Bobbin, an app built by my friend Jeff that helps people grow on Threads. Every poster has spools of thread. The spools move, the light changes, sometimes a phone appears, but you'd know they belong together from across a room.
 
+```posters
+bobbin-study-bobbin-study-5 | Spools of thread around the word bobbin and what it means
+bobbin-study-bobbin-study-6 | A phone showing the app, with spools floating around it
+bobbin-study-bobbin-study-13 | Spools hanging on threads behind two big outlined letters
+bobbin-study-bobbin-study-10 | A phone showing a calendar, surrounded by spools
+```
+
+*Four more from the Bobbin set. Same spools, different light, sometimes a phone.*
+
 Pick what stays the same (the object, the corners, the type) and what's allowed to change (the angle, the light, the line of text). Then the tenth poster is easier than the first, and people start to recognise you.
+
+```posters
+quartr-design-inspiration-mcdonalds-index-1 | Big Macs falling against white
+quartr-design-inspiration-mcdonalds-index-3 | A Big Mac pulled apart into its layers, on bright blue
+quartr-design-inspiration-mcdonalds-index-4 | The same Big Mac pulled apart, on white
+```
+
+*A set for the Big Mac index. The burger stays; the background and the angle change.*
 
 ## How to start one
 

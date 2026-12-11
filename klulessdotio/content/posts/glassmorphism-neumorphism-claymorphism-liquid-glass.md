@@ -21,6 +21,10 @@ I rebuilt one of each for my [Library](/library), so here's what each one is mad
 
 ## Glassmorphism
 
+```buttons
+frosted-glass
+```
+
 A frosted pane over colour. The fill is almost clear, and a blur frosts whatever sits behind it.
 
 ```css
@@ -40,6 +44,10 @@ The line that matters is [`backdrop-filter`](https://developer.mozilla.org/en-US
 **Where it fails:** on a plain background. There's nothing to frost, so it's just a grey box. It also depends on what's behind it, so text that reads well over a dark photo can vanish over a bright one. [See it](/library/frosted-glass).
 
 ## Neumorphism
+
+```buttons
+neumorphic
+```
 
 Pushed out of the surface. The button is exactly the same colour as the page, and only the shadows show you where it is.
 
@@ -62,6 +70,10 @@ The press is lovely. The shadows move inside and the button sinks into the page.
 
 ## Claymorphism
 
+```buttons
+clay
+```
+
 Soft, puffy, pressable. Like something from a toy box.
 
 ```css
@@ -83,6 +95,10 @@ A dark inner shadow on one corner and a light one on the other make it look blow
 **Where it fails:** contrast, because it's usually done in pastels. White on this purple scores 3.2 to 1, under the usual 4.5 minimum for normal text. Go darker on the fill or use a dark label. [See it](/library/clay).
 
 ## Liquid Glass
+
+```buttons
+liquid-glass
+```
 
 Clear glass with bright edges that bend the light. It's Apple's, [announced in June 2025](https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/), and on Apple's devices the system does the bending.
 
