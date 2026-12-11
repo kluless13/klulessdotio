@@ -73,7 +73,7 @@ I learned that from making posters, where one object and a lot of nothing beats 
 
 ## Respect the person looking at it
 
-Some people get dizzy from animation and turn on a setting that asks sites to move less. Here, that stops the rain, the lightning and the rotating greeting. And when you switch tabs the sky stops drawing, so it isn't using your battery.
+Some people get dizzy from animation and turn on a setting that asks sites to move less. Here, that stops the rain, the lightning and the rotating greeting when the page loads. And when you switch tabs the sky stops drawing, so it isn't using your battery.
 
 It's easy to skip this because nobody will complain. That's a good reason to do it.
 

@@ -8,7 +8,7 @@ category: "AI and building"
 
 If you want one safe answer, use Geist or Inter for a product, Satoshi or General Sans for something warmer, and Newsreader if people will be reading for a while. Two fonts are enough for any site.
 
-These are the ten in my [Library](/library), where you can see each one in every weight. All of them are free except Helvetica.
+These are the ten in my [Library](/library), where you can see each one in the weights it comes in. All of them are free except Helvetica.
 
 ## The short version
 

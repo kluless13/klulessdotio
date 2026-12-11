@@ -49,7 +49,7 @@ Every version of your site, kept, so you can undo anything. The agent can make a
 
 ## 5. Put it online: Vercel
 
-Connect it to GitHub once. After that, each change gets its own private preview link, and when you approve it the live site updates within minutes. The preview is the best part. You can open it on your phone before anyone else sees it.
+Connect it to GitHub once. After that, each change gets its own private preview link, and when you merge it the live site updates within minutes. The preview is the best part. You can open it on your phone before anyone else sees it.
 
 ## 6. Your own address
 
