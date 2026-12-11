@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { type Sky, useSky } from "@/components/sky/SkyProvider"
 import { type SkyView, type Weather, fallbackGradient, glowPosition, skyView } from "@/lib/sky/model"
 import { FRAG, UNIFORMS, VERT } from "@/lib/sky/shader"
+import { watchReducedMotion } from "@/lib/reduced-motion"
 
 type Uniforms = Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>
 
@@ -122,7 +123,8 @@ function installAudit(gl: WebGLRenderingContext, uniforms: Uniforms, canvas: HTM
   }
 }
 
-function installLoop(canvas: HTMLCanvasElement, gl: WebGLRenderingContext, uniforms: Uniforms, latest: { current: Sky }, reduced: boolean) {
+/** `isReduced` is read on every frame, so the visitor can change the setting without a reload. */
+function installLoop(canvas: HTMLCanvasElement, gl: WebGLRenderingContext, uniforms: Uniforms, latest: { current: Sky }, isReduced: () => boolean) {
   let tone: number | null = null
   let lightning: Lightning = { next: 0, x: 0.5, y: 0.7, pulses: [] }
   let raf = 0
@@ -132,6 +134,7 @@ function installLoop(canvas: HTMLCanvasElement, gl: WebGLRenderingContext, unifo
   const render = (ms: number) => {
     const { view, weather, cover, ready } = latest.current
     if (!ready) return
+    const reduced = isReduced()
     const seconds = reduced ? 12 : ms / 1000
     if (weather === "storm" && !reduced && seconds >= lightning.next) lightning = planLightning(seconds)
     const goal = view.light ? 1 : 0
@@ -150,7 +153,7 @@ function installLoop(canvas: HTMLCanvasElement, gl: WebGLRenderingContext, unifo
   }
   const start = () => {
     window.cancelAnimationFrame(raf)
-    if (!reduced && !document.hidden) raf = window.requestAnimationFrame(frame)
+    if (!isReduced() && !document.hidden) raf = window.requestAnimationFrame(frame)
   }
   const stop = () => window.cancelAnimationFrame(raf)
   return { render, start, stop }
@@ -176,7 +179,7 @@ export function SkyCanvas() {
       canvas.style.display = "none"
       return
     }
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    let reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
     let loop: ReturnType<typeof installLoop> | null = null
     let removeAudit = () => undefined as void
 
@@ -195,16 +198,27 @@ export function SkyCanvas() {
         const uniforms = createProgram(gl)
         resize()
         canvas.style.display = ""
-        loop = installLoop(canvas, gl, uniforms, latest, reduced)
-        redraw.current = reduced ? () => loop?.render(0) : null
-        if (reduced) loop.render(0)
-        else loop.start()
+        loop = installLoop(canvas, gl, uniforms, latest, () => reduced)
+        showMotion()
         removeAudit()
         removeAudit = process.env.NEXT_PUBLIC_SKY_AUDIT === "1" ? installAudit(gl, uniforms, canvas) : () => undefined
       } catch (error) {
         console.error("Could not start the sky", error)
         canvas.style.display = "none"
       }
+    }
+    // Reduced motion draws one still frame, and redraws it only when the sky's data changes
+    const showMotion = () => {
+      redraw.current = reduced ? () => loop?.render(0) : null
+      if (reduced) {
+        loop?.stop()
+        loop?.render(0)
+      } else loop?.start()
+    }
+    const onMotionSetting = (next: boolean) => {
+      if (next === reduced) return
+      reduced = next
+      showMotion()
     }
     // A sleeping laptop can take the graphics context away. The gradient shows until it comes back.
     const onLost = (event: Event) => {
@@ -223,6 +237,7 @@ export function SkyCanvas() {
       if (reduced) loop?.render(0)
     }
     begin()
+    const stopWatching = watchReducedMotion(onMotionSetting)
     canvas.addEventListener("webglcontextlost", onLost)
     canvas.addEventListener("webglcontextrestored", begin)
     document.addEventListener("visibilitychange", onVisibility)
@@ -230,6 +245,7 @@ export function SkyCanvas() {
     return () => {
       loop?.stop()
       redraw.current = null
+      stopWatching()
       canvas.removeEventListener("webglcontextlost", onLost)
       canvas.removeEventListener("webglcontextrestored", begin)
       document.removeEventListener("visibilitychange", onVisibility)
