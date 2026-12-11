@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { EmailGate } from "@/components/writing/EmailGate"
 import { JsonLd } from "@/components/writing/JsonLd"
 import { PostHead } from "@/components/writing/PostHead"
+import { PostSignup } from "@/components/writing/PostSignup"
 import { RelatedPosts } from "@/components/writing/RelatedPosts"
 import { SeriesNav } from "@/components/writing/SeriesNav"
 import { Sheet } from "@/components/writing/Sheet"
@@ -19,6 +20,7 @@ import "../post.css"
 import "../prose.css"
 import "../after.css"
 import "../gate.css"
+import "../../kit/gate.css"
 
 type Props = { params: { slug: string } }
 
@@ -57,7 +59,7 @@ export default async function PostPage({ params }: Props) {
           <PostHead post={post} part={place ?? undefined} />
           <ShortVersion text={post.short} />
           <div className="post-body" dangerouslySetInnerHTML={{ __html: html }} />
-          {download ? <EmailGate download={download} slug={post.slug} /> : null}
+          {download ? <EmailGate download={download} slug={post.slug} /> : <PostSignup />}
         </Sheet>
         <div className="post-after">
           {place ? <SeriesNav place={place} /> : null}
