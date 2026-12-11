@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { GREETINGS } from "@/lib/content"
+import { watchReducedMotion } from "@/lib/reduced-motion"
 
 const ROTATE_MS = 5000
 const FADE_MS = 500
@@ -10,9 +11,17 @@ const FADE_MS = 500
 export function Greeting({ className }: { className?: string }) {
   const [index, setIndex] = useState(0)
   const [visible, setVisible] = useState(true)
+  // Unknown until mounted, so nothing rotates before the visitor's setting is read
+  const [reduced, setReduced] = useState<boolean | null>(null)
+
+  useEffect(() => watchReducedMotion(setReduced), [])
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (reduced !== false) {
+      // Turning the setting on mid-fade leaves the current greeting showing
+      setVisible(true)
+      return
+    }
     let swap = 0
     const timer = window.setInterval(() => {
       setVisible(false)
@@ -25,7 +34,7 @@ export function Greeting({ className }: { className?: string }) {
       window.clearInterval(timer)
       window.clearTimeout(swap)
     }
-  }, [])
+  }, [reduced])
 
   const greeting = GREETINGS[index]
   return (
