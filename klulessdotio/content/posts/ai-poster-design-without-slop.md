@@ -42,6 +42,10 @@ Looking is part of the work. You'll often find something better than what you ha
 
 ### 3. If you can't find it, ask for one thing
 
+```tools
+nano-banana
+```
+
 This is when I open Nano Banana. Describe the piece like you're briefing a photographer:
 
 > A single black steel oil barrel, tilted 30 degrees, floating. Plain black background. One soft light from the upper right, so only the edge of the barrel is lit. Product photography. No text, no logos, no other objects. Leave empty space all around it.
@@ -60,6 +64,10 @@ Ask for a dozen and throw most of them away. You're choosing, the way a photogra
 
 ### 5. Build it by hand
 
+```tools
+figma
+```
+
 Bring the piece into your design tool. I use Figma for posters. Now do the real work:
 
 - Cut the object out and place it yourself. Try it too big, then too small, then half off the page.
@@ -70,6 +78,14 @@ Bring the piece into your design tool. I use Figma for posters. Now do the real 
 ### 6. Rough it up
 
 AI images are too clean. Real things have creases, grain and torn edges. A layer of folded paper over the top, or an edge that looks ripped, brings it back to something a person might have made. Textures like these are also a great thing to generate, because nobody looks at them directly.
+
+```posters
+nvda-nvda-earnings-9 | Graphics cards stacked on white, with a torn black edge across the bottom
+nvda-nvda-earnings-11 | A tower of graphics cards between two ripped black edges
+nvda-nvda-earnings-18 | Stacked graphics cards behind a torn strip of paper
+```
+
+*Ripped edges and creased paper on my NVIDIA earnings posters.*
 
 ### 7. Take one thing out
 

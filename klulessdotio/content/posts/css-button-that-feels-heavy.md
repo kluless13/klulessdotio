@@ -18,6 +18,10 @@ People call this a skeuomorphic or 3D button. I call it weighted, because the go
 4. Add a small soft shadow under the button.
 5. On press, swap all of that for one inner shadow and move it down 1px.
 
+```buttons
+weighted
+```
+
 ## Step 1: a face that isn't quite flat
 
 ```css
@@ -101,6 +105,11 @@ The lip still disappears, so it still feels pressed.
 Pick your face colour, then keep the same relationships: the border is the darkest, the bottom of the gradient is a little darker than the top, and the lip is a see-through dark version of the same hue.
 
 There's a [dark one](/library/weighted-dark) and a [light one](/library/weighted-light) in the Library if you'd rather copy than mix.
+
+```buttons
+weighted-light
+weighted-dark
+```
 
 ## Why it works
 

@@ -23,6 +23,10 @@ I started in Figma and came to Paper later. Every page on this site started as a
 
 ## Why Paper suits an agent
 
+```tools
+paper
+```
+
 [Paper](https://paper.design) is built on web standards, so what you draw is already made of the same stuff as a web page. When Claude reads a design, there isn't much to translate. The spacing, fonts and colours are what they'll be in the code.
 
 It goes the other way too. Paper has an [MCP server](https://paper.design/docs/mcp), which is the standard way to [connect a tool to an AI](/writing/what-is-mcp). Claude can read a page, draw a new version next to it, or change the text. I'll ask for three takes on a layout, pick one, and say what's wrong with it.
@@ -30,6 +34,10 @@ It goes the other way too. Paper has an [MCP server](https://paper.design/docs/m
 That loop is why I like it. I can go from an approved design to a working page in an afternoon.
 
 ## Why I still use Figma
+
+```tools
+figma
+```
 
 Figma is where I started: first as a whiteboard, then for frames and prototypes. It then became the home of my posters, and it still is.
 
@@ -42,6 +50,11 @@ Yes. Figma has [its own MCP server](https://help.figma.com/hc/en-us/articles/321
 The difference is how close the design is to the finished page. Figma was made for people to design and then hand over to developers. Paper assumes from the start that an agent is in the room.
 
 ## How to set up Paper with Claude Code
+
+```tools
+paper
+claude-code
+```
 
 Paper's [own instructions](https://paper.design/docs/mcp) are the ones to follow, since they change. At the time of writing:
 

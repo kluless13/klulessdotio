@@ -27,11 +27,20 @@ You don't need all of it on day one. Here's each part, in the order you'd meet i
 
 ## 1. Design: Paper or Figma
 
+```tools
+paper
+figma
+```
+
 Start by drawing it. The AI will build whatever you show it, and if you show it nothing, you get [the same site as everyone else](/writing/vibe-coded-website-design-taste).
 
 I use Paper for pages because Claude Code can read the design directly: the exact spacing, fonts and colours. Figma can connect too, and it's the better choice if you already know it. [How I choose between them](/writing/paper-vs-figma-claude-code).
 
 ## 2. Build: Claude Code
+
+```tools
+claude-code
+```
 
 You describe what you want, it writes the code, runs it and fixes what breaks. 145 of the first 205 changes to this site were made with it.
 
@@ -39,15 +48,28 @@ Build one piece at a time. "Make the header from this design" goes well. "Make m
 
 ## 3. The framework: Next.js and Tailwind
 
+```tools
+nextjs
+tailwind
+```
+
 This is what the site is made of. Next.js turns the code into pages that load quickly and that search engines can read. Tailwind handles the styling.
 
 You don't have to learn either to begin. I'd still pick them, because they're so widely used that AI agents know them very well. Popular and well documented beats clever and new when an agent does the typing.
 
 ## 4. Save your work: GitHub
 
+```tools
+github
+```
+
 Every version of your site, kept, so you can undo anything. The agent can make a separate copy for each change, and you decide what goes in. That's the safety net that makes it fine to experiment.
 
 ## 5. Put it online: Vercel
+
+```tools
+vercel
+```
 
 Connect it to GitHub once. After that, each change gets its own private preview link, and when you merge it the live site updates within minutes. The preview is the best part. You can open it on your phone before anyone else sees it.
 
@@ -57,15 +79,28 @@ Buy a domain early and point everything at it. It's the one part of this stack y
 
 ## 7. Email: Resend
 
+```tools
+resend
+```
+
 When someone asks for the [starter kit](/kit), Resend sends it. You prove you own your domain by adding a few records, and it's one of the cleanest setups I've been through.
 
 Skip it until you have something worth sending.
 
 ## 8. Bookings: Cal.com
 
+```tools
+cal-com
+```
+
 A link where people pick a time that works for both of you. It takes the "does Tuesday suit you?" emails out of your life, and it can sit inside your own page.
 
 ## Vercel or Railway?
+
+```tools
+vercel
+railway
+```
 
 People ask this as if they compete. They mostly do different jobs.
 

@@ -9,16 +9,11 @@ import { GROW } from "@/lib/motion"
 import { Tile } from "@/components/library/Tile"
 import { itemsFor, sectionsFor } from "@/lib/library/catalogue"
 import { VisitorToast } from "@/components/VisitorToast"
-import { fontFamily } from "@/lib/library/fonts"
+import { EXHIBIT_FONTS } from "@/lib/library/fonts"
 import { LIBRARY_PATH, itemPath, slugFromPath } from "@/lib/library/history"
 import type { Filter } from "@/lib/library/types"
 import { readView, writeView, type LibraryViewMode } from "@/lib/library/view-pref"
 
-// Some exhibits set their label in Geist or Inter through these properties.
-const EXHIBIT_FONTS = {
-  "--font-geist-sans": fontFamily("geist"),
-  "--font-inter": fontFamily("inter"),
-} as CSSProperties
 
 // Tiles only animate their layout while a sheet shrinks back into one. Otherwise they snap: a filter change
 // doesn't slide them about, and a tile that takes back its layoutId (the sheet stepped away) returns unseen.

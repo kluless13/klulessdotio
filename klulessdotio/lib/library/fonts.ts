@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import { GeistSans } from "geist/font/sans"
 import { Averia_Serif_Libre, EB_Garamond, Fraunces, Inter, Newsreader } from "next/font/google"
 
@@ -38,3 +39,9 @@ export function fontFamily(slug: string): string {
   if (!family) throw new Error(`Unknown library font: ${slug}`)
   return family
 }
+
+// Some exhibits set their label in Geist or Inter through these properties.
+export const EXHIBIT_FONTS = {
+  "--font-geist-sans": fontFamily("geist"),
+  "--font-inter": fontFamily("inter"),
+} as CSSProperties
