@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next"
 import { SITE_DESCRIPTION } from "@/lib/content"
 import { LIBRARY_UPDATED } from "@/content/library"
 import { INDEXES } from "@/lib/indexes/catalogue"
+import { ROBOTS_PITCH, ROBOTS_UPDATED, ROBOTS_URL } from "@/lib/robots/content"
 import { allItems } from "@/lib/library/catalogue"
 import type { Post } from "@/lib/writing/types"
 import { embedsToMarkdown } from "./embeds"
@@ -48,6 +49,7 @@ export function sitemapEntries(posts: readonly Post[]): { url: string; lastModif
     { url: CURVE_URL, lastModified: CURVE_UPDATED },
     { url: INDEXES_URL, lastModified: INDEXES_UPDATED },
     ...INDEX_PAGES.map((def) => ({ url: `${INDEXES_URL}/${def.slug}`, lastModified: INDEXES_UPDATED })),
+    { url: ROBOTS_URL, lastModified: ROBOTS_UPDATED },
   ]
 }
 
@@ -130,7 +132,7 @@ export function llmsTxt(posts: readonly Post[]): string {
     `- [Library](${LIBRARY_URL}): Fonts and buttons I keep coming back to.`,
     ...allItems().map((item) => `- [${item.name}](${LIBRARY_URL}/${item.slug}): ${item.note}`),
   ]
-  return `${header()}\n## Writing\n\n${lines.join("\n")}\n\n## Library\n\n${library.join("\n")}\n\n## Starter kit\n\n- [Starter kit](${KIT_URL}): A free starter kit for getting AI agents to do real work in your tools. No code.\n\n## Curve\n\n- [Curve blocks](${CURVE_URL}): A live read of the US Treasury yield curve: what the market is pricing, how unusual it is, and what changed.\n\n## Folk indexes\n\n${indexLines().join("\n")}\n\n## About\n\n- [About](${SITE_URL}/about)\n`
+  return `${header()}\n## Writing\n\n${lines.join("\n")}\n\n## Library\n\n${library.join("\n")}\n\n## Starter kit\n\n- [Starter kit](${KIT_URL}): A free starter kit for getting AI agents to do real work in your tools. No code.\n\n## Curve\n\n- [Curve blocks](${CURVE_URL}): A live read of the US Treasury yield curve: what the market is pricing, how unusual it is, and what changed.\n\n## Folk indexes\n\n${indexLines().join("\n")}\n\n## Robot training data\n\n- [Who gets paid to teach a robot?](${ROBOTS_URL}): ${ROBOTS_PITCH}\n\n## About\n\n- [About](${SITE_URL}/about)\n`
 }
 
 /** Plain-markdown consumers have no base URL, so relative image and site links become absolute. */

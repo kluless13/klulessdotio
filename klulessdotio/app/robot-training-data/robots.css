@@ -1,0 +1,586 @@
+/* Robot training data map. Tokens follow the folk indexes pages so the two read as one family. */
+
+.robots {
+  --rb-ink: #fff;
+  --rb-soft: rgba(255, 255, 255, 0.74);
+  --rb-faint: rgba(255, 255, 255, 0.6);
+  --rb-card: rgba(255, 255, 255, 0.06);
+  --rb-card-border: rgba(255, 255, 255, 0.1);
+  --rb-card-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  --rb-well: rgba(255, 255, 255, 0.05);
+  --rb-land: rgba(255, 255, 255, 0.1);
+  --rb-sea: rgba(255, 255, 255, 0.03);
+  --rb-rim: rgba(255, 255, 255, 0.16);
+  --rb-land-live: rgba(140, 155, 245, 0.28);
+  --rb-land-hover: rgba(140, 155, 245, 0.42);
+  --rb-land-edge: rgba(16, 22, 42, 0.6);
+  --rb-pin: #f08a55;
+  --rb-pin-ring: #10162a;
+  --rb-arc: rgba(240, 138, 85, 0.45);
+  --rb-arc-on: #f4a378;
+  --rb-chip: rgba(255, 255, 255, 0.06);
+  --rb-chip-on: rgba(255, 255, 255, 0.16);
+  --rb-chip-ring: 0 0 0 1.5px rgba(240, 138, 85, 0.6);
+  --rb-focus: rgba(255, 255, 255, 0.72);
+  --rb-control-border: rgba(255, 255, 255, 0.18);
+  color: var(--rb-ink);
+}
+:root.day .robots:not([data-tone]),
+.robots[data-tone="day"] {
+  --rb-ink: #101a2e;
+  --rb-soft: rgba(16, 26, 46, 0.74);
+  --rb-faint: rgba(16, 26, 46, 0.62);
+  --rb-card: #ffffff8c;
+  --rb-card-border: #ffffffcc;
+  --rb-card-shadow: 0 1px 2px rgba(20, 30, 60, 0.06), 0 12px 30px rgba(20, 30, 60, 0.08);
+  --rb-well: rgba(16, 26, 46, 0.04);
+  --rb-land: rgba(16, 26, 46, 0.1);
+  --rb-sea: rgba(255, 255, 255, 0.35);
+  --rb-rim: rgba(16, 26, 46, 0.14);
+  --rb-land-live: rgba(74, 111, 165, 0.3);
+  --rb-land-hover: rgba(74, 111, 165, 0.45);
+  --rb-land-edge: rgba(255, 255, 255, 0.8);
+  --rb-pin: #d9612a;
+  --rb-pin-ring: #fff;
+  --rb-arc: rgba(217, 97, 42, 0.45);
+  --rb-arc-on: #b84d1c;
+  --rb-chip: rgba(255, 255, 255, 0.6);
+  --rb-chip-on: #fff;
+  --rb-chip-ring: 0 0 0 1.5px rgba(217, 97, 42, 0.55);
+  --rb-focus: rgba(16, 26, 46, 0.75);
+  --rb-control-border: rgba(16, 26, 46, 0.14);
+}
+
+.robots .rb-num {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.robots :is(button, a, summary, [role="button"]):focus-visible {
+  outline: 2px solid var(--rb-focus);
+  outline-offset: 2px;
+}
+.robots .rb-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Page frame */
+.robots .rb-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 70px 64px;
+}
+.robots .rb-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 36px 0 24px;
+}
+.robots .rb-page-head h1 {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 52px;
+  letter-spacing: -0.015em;
+}
+.robots .rb-page-head p {
+  max-width: 660px;
+  margin-top: 10px;
+  font-size: 18px;
+  line-height: 26px;
+  color: var(--rb-soft);
+}
+.robots .rb-page-head .rb-essay a {
+  color: var(--rb-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.robots .rb-stats {
+  display: flex;
+  gap: 28px;
+  padding-bottom: 4px;
+}
+.robots .rb-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.robots .rb-stats strong {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.robots .rb-stats span {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--rb-soft);
+}
+
+/* Filters */
+.robots .rb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.robots .rb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--rb-card-border);
+  border-radius: 999px;
+  background: var(--rb-chip);
+  color: var(--rb-ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+.robots .rb-chip .rb-num {
+  color: var(--rb-soft);
+  font-size: 12px;
+}
+.robots .rb-chip[aria-pressed="true"] {
+  background: var(--rb-chip-on);
+  box-shadow: var(--rb-chip-ring);
+}
+
+/* Map and panel */
+.robots .rb-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 20px;
+  align-items: start;
+}
+.robots .rb-map,
+.robots .rb-panel,
+.robots .rb-card {
+  border: 1px solid var(--rb-card-border);
+  border-radius: 28px;
+  background: var(--rb-card);
+  box-shadow: var(--rb-card-shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.robots .rb-map {
+  position: relative;
+  overflow: hidden;
+  padding: 12px;
+}
+.robots .rb-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 520;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.robots .rb-map-svg[data-zoomed] {
+  touch-action: none;
+}
+.robots .rb-map-svg:active {
+  cursor: grabbing;
+}
+.robots .rb-sphere {
+  fill: var(--rb-sea);
+  stroke: var(--rb-rim);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.robots .rb-country {
+  fill: var(--rb-land);
+  stroke: var(--rb-land-edge);
+  stroke-width: 0.5;
+  vector-effect: non-scaling-stroke;
+}
+.robots .rb-country-live {
+  fill: var(--rb-land-live);
+  cursor: pointer;
+  transition: fill 0.15s ease;
+}
+.robots .rb-country-live:hover,
+.robots .rb-country-live[data-selected] {
+  fill: var(--rb-land-hover);
+}
+.robots .rb-arc {
+  fill: none;
+  stroke: var(--rb-arc);
+  stroke-linecap: round;
+  pointer-events: none;
+  transition: stroke 0.15s ease, opacity 0.15s ease;
+}
+.robots .rb-arcs:has(.rb-arc[data-on]) .rb-arc:not([data-on]) {
+  opacity: 0.25;
+}
+.robots .rb-arc[data-on] {
+  stroke: var(--rb-arc-on);
+}
+.robots .rb-arrowhead {
+  fill: none;
+  stroke: context-stroke;
+  stroke-width: 1.5;
+}
+.robots .rb-pin {
+  cursor: pointer;
+  outline: none;
+}
+.robots .rb-pin-hit {
+  fill: transparent;
+}
+.robots .rb-pin-dot {
+  fill: var(--rb-pin);
+  fill-opacity: 0.85;
+  stroke: var(--rb-pin-ring);
+  transition: fill-opacity 0.15s ease;
+}
+/* A country-level pin stands for a whole country, so it reads as an open ring rather than a point. */
+.robots .rb-pin[data-precision="country"] .rb-pin-dot {
+  fill-opacity: 0.3;
+  stroke: var(--rb-pin);
+}
+.robots .rb-pin:hover .rb-pin-dot,
+.robots .rb-pin[data-selected] .rb-pin-dot {
+  fill-opacity: 1;
+}
+.robots .rb-pin:focus-visible .rb-pin-dot {
+  stroke: var(--rb-focus);
+  stroke-width: 3px;
+}
+.robots .rb-pin-label {
+  fill: var(--rb-ink);
+  stroke: var(--rb-pin-ring);
+  paint-order: stroke;
+  text-anchor: middle;
+  font-weight: 500;
+  pointer-events: none;
+}
+.robots .rb-zoom {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 6px;
+}
+.robots .rb-zoom button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--rb-control-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background: var(--rb-chip-on);
+  color: var(--rb-ink);
+  font-size: 15px;
+  cursor: pointer;
+}
+.robots .rb-zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.robots .rb-panel {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 22px 22px 24px;
+}
+.robots .rb-panel h2 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.robots .rb-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.robots .rb-panel-close {
+  border: 0;
+  background: none;
+  color: var(--rb-soft);
+  font-size: 14px;
+  cursor: pointer;
+}
+.robots .rb-panel-count {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--rb-soft);
+}
+.robots .rb-panel-intro p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--rb-soft);
+}
+.robots .rb-panel-list,
+.robots .rb-top-places,
+.robots .rb-rights {
+  list-style: none;
+}
+.robots .rb-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.robots .rb-top-places {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 16px;
+}
+.robots .rb-top-places button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--rb-ink);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.robots .rb-top-places button:hover {
+  background: var(--rb-well);
+}
+.robots .rb-top-places .rb-num {
+  color: var(--rb-soft);
+  font-size: 13px;
+}
+
+/* A record */
+.robots .rb-record {
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--rb-well);
+  font-size: 14px;
+  line-height: 21px;
+}
+.robots .rb-record > p + p,
+.robots .rb-record > .rb-record-meta + p {
+  margin-top: 8px;
+}
+.robots .rb-record-title {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.robots .rb-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 6px;
+  color: var(--rb-soft);
+  font-size: 13px;
+}
+.robots .rb-stage-pill {
+  padding: 2px 9px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--rb-chip-on);
+  color: var(--rb-ink);
+}
+.robots .rb-record-unknown {
+  color: var(--rb-soft);
+}
+.robots .rb-record-unknown span {
+  color: var(--rb-ink);
+  font-weight: 500;
+}
+.robots .rb-record-place {
+  color: var(--rb-faint);
+  font-size: 13px;
+}
+.robots .rb-record-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.robots .rb-record-sources a {
+  color: var(--rb-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Sections under the map */
+.robots .rb-section {
+  margin-top: 56px;
+}
+.robots .rb-section h2 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 34px;
+  letter-spacing: -0.01em;
+}
+.robots .rb-section-lead {
+  max-width: 660px;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--rb-soft);
+}
+.robots .rb-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.robots .rb-card {
+  padding: 22px 24px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.robots .rb-card h3 {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.robots .rb-card p {
+  margin-top: 10px;
+}
+.robots .rb-rights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.robots .rb-index {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+.robots .rb-country-group {
+  border: 1px solid var(--rb-card-border);
+  border-radius: 20px;
+  background: var(--rb-card);
+}
+.robots .rb-country-group summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 20px;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.robots .rb-country-group summary::-webkit-details-marker {
+  display: none;
+}
+.robots .rb-country-group summary .rb-num {
+  color: var(--rb-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+.robots .rb-country-records {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 14px 14px;
+}
+.robots .rb-method p {
+  max-width: 720px;
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--rb-soft);
+}
+
+@media (max-width: 1100px) {
+  .robots .rb-stage {
+    grid-template-columns: 1fr;
+  }
+  .robots .rb-panel {
+    position: static;
+    max-height: none;
+  }
+  .robots .rb-findings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .robots .rb-main {
+    padding: 0 16px 48px;
+  }
+  .robots .rb-page-head {
+    display: block;
+    padding: 20px 0 16px;
+  }
+  .robots .rb-page-head h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .robots .rb-page-head p {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .robots .rb-stats {
+    margin-top: 16px;
+  }
+  .robots .rb-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-right: -16px;
+    padding-right: 16px;
+    scrollbar-width: none;
+  }
+  .robots .rb-chip {
+    flex-shrink: 0;
+  }
+  .robots .rb-map {
+    padding: 4px;
+    border-radius: 20px;
+  }
+  .robots .rb-zoom {
+    right: 10px;
+    bottom: 10px;
+    gap: 4px;
+  }
+  .robots .rb-zoom button {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .robots .rb-findings,
+  .robots .rb-rights,
+  .robots .rb-country-records {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .robots .rb-country-live,
+  .robots .rb-arc,
+  .robots .rb-pin-dot {
+    transition: none;
+  }
+}
+
+/* Common questions */
+.robots .rb-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.robots .rb-faq-cites {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 19px;
+}
+@media (max-width: 720px) {
+  .robots .rb-faq {
+    grid-template-columns: 1fr;
+  }
+}
