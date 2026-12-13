@@ -19,3 +19,14 @@ describe("Tools", () => {
     expect(screen.getByText("Odd recession signals, checked against real data.")).toBeTruthy()
   })
 })
+
+describe("Tools: robot map", () => {
+  it("links the robot training data map on this site", () => {
+    render(<Tools />)
+    const links = screen.getAllByRole("link").filter((a) => a.getAttribute("href") === "/robot-training-data")
+    expect(links.length).toBeGreaterThan(0)
+    for (const a of links) expect(a.getAttribute("target")).toBeNull()
+    expect(screen.getByText("Who gets paid to teach a robot?")).toBeTruthy()
+    expect(screen.getByText("A sourced map of who records robot training data, and who buys it.")).toBeTruthy()
+  })
+})

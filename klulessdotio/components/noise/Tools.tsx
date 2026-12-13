@@ -9,6 +9,11 @@ const TOOLS: readonly Tool[] = [
   { name: "Curve blocks", href: "/curve", text: "The US yield curve in three blocks, live from FRED." },
   { name: "Folk indexes", href: "/indexes", text: "Odd recession signals, checked against real data." },
   { name: "Can quantum break Bitcoin?", href: "/bitcoin-quantum", text: "How Bitcoin's keys work, drawn on a circle, and what a quantum computer would break." },
+  {
+    name: "Who gets paid to teach a robot?",
+    href: "/robot-training-data",
+    text: "A sourced map of who records robot training data, and who buys it.",
+  },
 ]
 
 /** Same rows as the projects: the text shows on hover, or on tap on touch screens. These open on this site. */
