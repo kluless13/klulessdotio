@@ -1,0 +1,221 @@
+/* Buttons, steppers and counters for the bitcoin figures and the address checker. */
+
+.bitcoin .bq-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.bitcoin .bq-stepper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.bitcoin .bq-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.bitcoin .bq-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: var(--bq-tile);
+}
+.bitcoin .bq-k-input {
+  width: 3ch;
+  border: 0;
+  background: none;
+  color: var(--bq-a-ink);
+  font-size: 15px;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.bitcoin .bq-k-input::-webkit-inner-spin-button,
+.bitcoin .bq-k-input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.bitcoin .bq-round {
+  display: flex;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bq-button);
+  color: var(--bq-ink);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 14px;
+  cursor: pointer;
+}
+.bitcoin .bq-button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bq-tile);
+  color: var(--bq-ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.bitcoin .bq-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.bitcoin .bq-button-main {
+  background: linear-gradient(180deg, #2b3650, #141b2c);
+  color: #fff;
+}
+:root:not(.day) .bitcoin:not([data-tone]) .bq-button-main,
+.bitcoin[data-tone="night"] .bq-button-main {
+  background: linear-gradient(180deg, #fff, #dfe5ee);
+  color: #141b2c;
+}
+.bitcoin .bq-button-quiet {
+  background: none;
+  color: var(--bq-soft);
+}
+.bitcoin .bq-button[aria-pressed="true"] {
+  box-shadow: 0 0 0 1.5px var(--bq-ink);
+}
+.bitcoin .bq-counters {
+  display: flex;
+  gap: 28px;
+}
+.bitcoin .bq-counters div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bitcoin .bq-counters dt {
+  font-size: 20px;
+}
+.bitcoin .bq-counters dd {
+  font-size: 13px;
+  color: var(--bq-soft);
+}
+
+/* Clock */
+.bitcoin .bq-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.bitcoin .bq-clock-figure {
+  max-width: 340px;
+}
+.bitcoin .bq-clock-face {
+  fill: none;
+  stroke: var(--bq-ring);
+}
+.bitcoin .bq-clock-tick {
+  fill: var(--bq-dot);
+}
+.bitcoin .bq-arc-a,
+.bitcoin .bq-arc-b {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.bitcoin .bq-arc-a {
+  stroke: var(--bq-b);
+}
+.bitcoin .bq-arc-b {
+  stroke: var(--bq-a);
+  opacity: 0.85;
+}
+.bitcoin .bq-clock-result {
+  fill: var(--bq-a);
+}
+.bitcoin .bq-pill-value {
+  min-width: 2ch;
+  font-size: 15px;
+  text-align: center;
+}
+.bitcoin .bq-toggle {
+  padding: 6px;
+}
+.bitcoin .bq-toggle .bq-round[aria-pressed="true"] {
+  background: var(--bq-ink);
+  color: var(--bq-tile);
+}
+
+/* Address checker */
+.bitcoin .bq-warn {
+  color: var(--bq-a-ink);
+}
+.bitcoin .bq-checker {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bitcoin .bq-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  background: var(--bq-field);
+  box-shadow: var(--bq-field-ring);
+}
+.bitcoin .bq-field:focus-within {
+  outline: 2px solid var(--bq-focus);
+  outline-offset: 3px;
+}
+.bitcoin .bq-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--bq-ink);
+  font-size: 14px;
+}
+.bitcoin .bq-field input::placeholder {
+  color: var(--bq-soft);
+}
+.bitcoin .bq-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bitcoin .bq-verdict:not(:empty) {
+  padding: 14px 16px;
+  border: 1px solid var(--bq-card-border);
+  border-radius: 14px;
+  background: var(--bq-tile);
+}
+.bitcoin .bq-verdict h3 {
+  font-size: 15px;
+}
+.bitcoin .bq-verdict p {
+  font-size: 14px;
+  line-height: 21px;
+}
+.bitcoin .bq-verdict[data-tone="safe"] {
+  border-color: var(--bq-safe-border);
+  background: var(--bq-safe);
+}
+.bitcoin .bq-verdict[data-tone="safe"] h3 {
+  color: var(--bq-right);
+}
+.bitcoin .bq-verdict[data-tone="risk"],
+.bitcoin .bq-verdict[data-tone="stop"],
+.bitcoin .bq-verdict[data-tone="warn"] {
+  border-color: var(--bq-alarm-border);
+  background: var(--bq-alarm);
+}
+.bitcoin .bq-verdict[data-tone="risk"] h3,
+.bitcoin .bq-verdict[data-tone="stop"] h3 {
+  color: var(--bq-a-ink);
+}
