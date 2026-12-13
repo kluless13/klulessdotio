@@ -1,0 +1,297 @@
+/* Can quantum computers break Bitcoin?, matched to the Paper boards "Bitcoin quantum / desktop day", "desktop night" and "phone day". Tokens copy Folk indexes. Orange is only the secret k and its hops; blue is public; green is hidden or safe. */
+
+.bitcoin {
+  --bq-ink: #fff;
+  --bq-soft: rgba(255, 255, 255, 0.74);
+  --bq-a: #f08a55;
+  --bq-a-ink: #f4a378;
+  --bq-b: #8c9bf5;
+  --bq-right: #4fbf8c;
+  --bq-card: rgba(255, 255, 255, 0.06);
+  --bq-card-border: rgba(255, 255, 255, 0.1);
+  --bq-card-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  --bq-tile: rgba(255, 255, 255, 0.08);
+  --bq-alarm: rgba(240, 138, 85, 0.12);
+  --bq-alarm-border: rgba(240, 138, 85, 0.3);
+  --bq-safe: rgba(79, 191, 140, 0.12);
+  --bq-safe-border: rgba(79, 191, 140, 0.3);
+  --bq-dot: rgba(255, 255, 255, 0.42);
+  --bq-ring: rgba(255, 255, 255, 0.16);
+  --bq-track: rgba(255, 255, 255, 0.08);
+  --bq-field: rgba(255, 255, 255, 0.08);
+  --bq-field-ring: 0 0 0 1.5px rgba(255, 255, 255, 0.46);
+  --bq-button: rgba(255, 255, 255, 0.08);
+  --bq-focus: rgba(255, 255, 255, 0.72);
+  color: var(--bq-ink);
+}
+:root.day .bitcoin:not([data-tone]),
+.bitcoin[data-tone="day"] {
+  --bq-ink: #101a2e;
+  --bq-soft: rgba(16, 26, 46, 0.74);
+  --bq-a: #d9612a;
+  --bq-a-ink: #b84d1c;
+  --bq-b: #4a6fa5;
+  --bq-right: #2a7a57;
+  --bq-card: #ffffff8c;
+  --bq-card-border: #ffffffcc;
+  --bq-card-shadow: 0 1px 2px rgba(20, 30, 60, 0.06), 0 12px 30px rgba(20, 30, 60, 0.08);
+  --bq-tile: #fff;
+  --bq-alarm: #fcefe8;
+  --bq-alarm-border: rgba(217, 97, 42, 0.22);
+  --bq-safe: #e8f5ee;
+  --bq-safe-border: rgba(42, 122, 87, 0.22);
+  --bq-dot: rgba(16, 26, 46, 0.4);
+  --bq-ring: rgba(16, 26, 46, 0.14);
+  --bq-track: rgba(16, 26, 46, 0.06);
+  --bq-field: #fff;
+  --bq-field-ring: 0 0 0 1.5px rgba(16, 26, 46, 0.55), 0 2px 6px rgba(20, 30, 60, 0.14);
+  --bq-button: rgba(16, 26, 46, 0.06);
+  --bq-focus: rgba(16, 26, 46, 0.75);
+}
+
+.bitcoin :is(button, a, summary, input):focus-visible {
+  outline: 2px solid var(--bq-focus);
+  outline-offset: 2px;
+}
+.bitcoin .bq-num,
+.bitcoin code {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.bitcoin .bq-public {
+  color: var(--bq-b);
+  font-weight: 500;
+}
+.bitcoin .bq-secret {
+  color: var(--bq-a-ink);
+  font-weight: 500;
+}
+.bitcoin .bq-soft {
+  color: var(--bq-soft);
+}
+.bitcoin .bq-small {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--bq-soft);
+}
+.bitcoin .bq-strong {
+  font-weight: 600;
+}
+.bitcoin a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Frame */
+.bitcoin .bq-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 70px 96px;
+}
+.bitcoin .bq-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 44px 0 40px;
+}
+.bitcoin .bq-hero h1 {
+  max-width: 820px;
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 62px;
+  letter-spacing: -0.02em;
+}
+.bitcoin .bq-lede {
+  max-width: 780px;
+  font-size: 21px;
+  line-height: 31px;
+}
+.bitcoin .bq-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-top: 6px;
+}
+.bitcoin .bq-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bitcoin .bq-stats dt {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+}
+.bitcoin .bq-stats dd {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--bq-soft);
+}
+.bitcoin .bq-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Cards */
+.bitcoin .bq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 36px 40px;
+  border: 1px solid var(--bq-card-border);
+  border-radius: 28px;
+  background: var(--bq-card);
+  box-shadow: var(--bq-card-shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  scroll-margin-top: 24px;
+}
+.bitcoin .bq-split {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 56px;
+}
+.bitcoin .bq-split-flat {
+  display: flex;
+}
+.bitcoin .bq-split.bq-center {
+  align-items: center;
+}
+.bitcoin .bq-text {
+  display: flex;
+  width: 440px;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+.bitcoin .bq-wide {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.bitcoin .bq-card h2,
+.bitcoin .bq-news h2 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 34px;
+  letter-spacing: -0.01em;
+}
+.bitcoin .bq-card p {
+  font-size: 16px;
+  line-height: 25px;
+}
+.bitcoin .bq-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* Show the maths */
+.bitcoin .bq-fold summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--bq-b);
+}
+.bitcoin .bq-fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--bq-tile);
+  font-size: 15px;
+  line-height: 23px;
+}
+.bitcoin .bq-fold-body p {
+  font-size: 15px;
+  line-height: 23px;
+}
+
+/* Sources */
+.bitcoin .bq-sources {
+  display: flex;
+  gap: 56px;
+  padding: 12px 40px 0;
+  scroll-margin-top: 24px;
+}
+.bitcoin .bq-sources h2 {
+  width: 440px;
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 21px;
+}
+.bitcoin .bq-sources ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--bq-soft);
+}
+
+/* Laptop and tablet: text sits above its figure */
+@media (max-width: 1100px) {
+  .bitcoin .bq-split {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .bitcoin .bq-text {
+    width: auto;
+  }
+  .bitcoin .bq-wide {
+    width: 100%;
+  }
+  .bitcoin .bq-sources h2 {
+    width: auto;
+  }
+}
+
+/* Phone */
+@media (max-width: 720px) {
+  .bitcoin .bq-main {
+    padding: 0 12px 60px;
+  }
+  .bitcoin .bq-hero {
+    gap: 16px;
+    padding: 20px 8px 28px;
+  }
+  .bitcoin .bq-hero h1 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+  .bitcoin .bq-lede {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .bitcoin .bq-stats {
+    gap: 22px;
+  }
+  .bitcoin .bq-body {
+    gap: 16px;
+  }
+  .bitcoin .bq-card {
+    gap: 16px;
+    padding: 24px 18px;
+    border-radius: 24px;
+  }
+  .bitcoin .bq-card h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .bitcoin .bq-card p {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .bitcoin .bq-sources {
+    flex-direction: column;
+    gap: 10px;
+    padding: 8px 8px 0;
+  }
+}

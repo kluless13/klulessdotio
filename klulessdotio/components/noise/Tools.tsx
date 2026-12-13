@@ -8,6 +8,7 @@ type Tool = { name: string; href: string; text: string }
 const TOOLS: readonly Tool[] = [
   { name: "Curve blocks", href: "/curve", text: "The US yield curve in three blocks, live from FRED." },
   { name: "Folk indexes", href: "/indexes", text: "Odd recession signals, checked against real data." },
+  { name: "Can quantum break Bitcoin?", href: "/bitcoin-quantum", text: "How Bitcoin's keys work, drawn on a circle, and what a quantum computer would break." },
   {
     name: "Who gets paid to teach a robot?",
     href: "/robot-training-data",

@@ -1,0 +1,300 @@
+/* Charts and tiles on the bitcoin page. Every colour comes from a --bq-* token, so figures follow the sky. */
+
+/* Shor and Grover */
+.bitcoin .bq-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.bitcoin .bq-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bq-tile);
+}
+.bitcoin .bq-tile h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bitcoin .bq-tag {
+  font-size: 13px;
+  font-weight: 500;
+}
+.bitcoin .bq-tag-a {
+  color: var(--bq-a-ink);
+}
+.bitcoin .bq-tag-right {
+  color: var(--bq-right);
+}
+
+/* Qubit bars, log scale */
+.bitcoin .bq-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bitcoin .bq-bars h3,
+.bitcoin .bq-range h3 {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.bitcoin .bq-bar-row,
+.bitcoin .bq-range-row {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr) 72px;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.bitcoin .bq-bar-track,
+.bitcoin .bq-range-track {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bq-track);
+}
+.bitcoin .bq-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--bq-a);
+  opacity: 0.45;
+}
+.bitcoin .bq-bar-key {
+  opacity: 1;
+}
+.bitcoin .bq-bar-today {
+  background: var(--bq-b);
+  opacity: 1;
+}
+.bitcoin .bq-bar-value,
+.bitcoin .bq-range-value {
+  text-align: right;
+}
+.bitcoin .bq-bars figcaption {
+  margin-top: 6px;
+}
+
+/* Exposure types */
+.bitcoin .bq-type {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--bq-alarm-border);
+  border-radius: 14px;
+  background: var(--bq-alarm);
+}
+.bitcoin .bq-type h3 {
+  font-size: 15px;
+  color: var(--bq-a-ink);
+}
+.bitcoin .bq-type p {
+  font-size: 14px;
+  line-height: 21px;
+}
+.bitcoin .bq-type-right {
+  border-color: var(--bq-safe-border);
+  background: var(--bq-safe);
+}
+.bitcoin .bq-type-right h3 {
+  color: var(--bq-right);
+}
+
+/* Exposed supply range chart, 0 to 10 million BTC */
+.bitcoin .bq-range {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bitcoin .bq-range-row {
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 64px;
+}
+.bitcoin .bq-range-label {
+  display: flex;
+  flex-direction: column;
+}
+.bitcoin .bq-range-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--bq-a);
+  opacity: 0.7;
+}
+.bitcoin .bq-range-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 999px;
+  background: var(--bq-a);
+}
+
+/* What's being done */
+.bitcoin .bq-done {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.bitcoin .bq-done-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bitcoin .bq-done-item h3 .bq-small {
+  margin-left: 6px;
+  font-weight: 400;
+}
+.bitcoin .bq-done-item p {
+  font-size: 15px;
+  line-height: 23px;
+}
+.bitcoin .bq-done-you {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--bq-tile);
+}
+.bitcoin .bq-done-you h3 {
+  color: var(--bq-right);
+}
+
+@media (max-width: 1100px) {
+  .bitcoin .bq-done {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .bitcoin .bq-pair,
+  .bitcoin .bq-done {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bitcoin .bq-bar-row,
+  .bitcoin .bq-range-row {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    gap: 4px 12px;
+  }
+  .bitcoin .bq-bar-label,
+  .bitcoin .bq-range-label {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Polar figures: rings, points, hops. Strokes and fills are tokens only. */
+.bitcoin .bq-figure {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+.bitcoin .bq-figure-curve {
+  width: 440px;
+  flex-shrink: 0;
+}
+.bitcoin .bq-rings circle {
+  fill: none;
+  stroke: var(--bq-ring);
+}
+.bitcoin .bq-rings line {
+  stroke: var(--bq-ring);
+}
+.bitcoin .bq-tick-label {
+  fill: var(--bq-soft);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.bitcoin .bq-points circle {
+  fill: var(--bq-dot);
+}
+.bitcoin .bq-centre {
+  fill: var(--bq-ink);
+  font-size: 17px;
+  font-weight: 500;
+  text-anchor: middle;
+}
+.bitcoin .bq-centre-small {
+  fill: var(--bq-soft);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  text-anchor: middle;
+}
+.bitcoin .bq-hops path {
+  fill: none;
+  stroke: var(--bq-a);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.bitcoin .bq-hop-dot {
+  fill: var(--bq-a);
+}
+.bitcoin .bq-hop-ring {
+  fill: none;
+  stroke: var(--bq-a);
+  stroke-width: 1.5;
+}
+.bitcoin .bq-hop-label {
+  fill: var(--bq-a-ink);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 11px;
+  dominant-baseline: middle;
+}
+.bitcoin .bq-hop-last {
+  font-size: 12px;
+  font-weight: 600;
+}
+.bitcoin .bq-g-dot {
+  fill: var(--bq-b);
+}
+.bitcoin .bq-g-label {
+  fill: var(--bq-b);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  dominant-baseline: middle;
+}
+
+/* Facts under the curve text */
+.bitcoin .bq-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.bitcoin .bq-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-top: 4px;
+}
+.bitcoin .bq-facts dt {
+  font-size: 20px;
+}
+.bitcoin .bq-facts dd {
+  font-size: 13px;
+  color: var(--bq-soft);
+}
+.bitcoin .bq-note {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bq-tile);
+}
+.bitcoin .bq-card p.bq-note {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@media (max-width: 1100px) {
+  .bitcoin .bq-figure-curve {
+    width: 100%;
+  }
+}
