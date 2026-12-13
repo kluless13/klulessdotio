@@ -154,3 +154,9 @@ export function routeLabel(record: MapRecord, places: Record<string, Place> = DA
   if (from && to) return from === to ? from : `${from} to ${to}`
   return from || to || null
 }
+
+/** A record or pay-and-rights note by id, as a title and its first source, for citing in short answers. */
+export function citeOf(id: string, data: MapData = DATA): { id: string; title: string; source: Source } | null {
+  const hit = data.records.find((r) => r.id === id) ?? data.rights.find((r) => r.id === id)
+  return hit && hit.sources[0] ? { id, title: hit.title, source: hit.sources[0] } : null
+}

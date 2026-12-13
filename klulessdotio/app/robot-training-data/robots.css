@@ -566,3 +566,21 @@
     transition: none;
   }
 }
+
+/* Common questions */
+.robots .rb-faq {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.robots .rb-faq-cites {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 19px;
+}
+@media (max-width: 720px) {
+  .robots .rb-faq {
+    grid-template-columns: 1fr;
+  }
+}

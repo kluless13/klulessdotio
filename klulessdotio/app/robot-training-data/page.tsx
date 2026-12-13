@@ -2,8 +2,8 @@ import { RecordCard } from "@/components/robots/RecordCard"
 import { RobotMap } from "@/components/robots/RobotMap"
 import { ToneShell } from "@/components/ToneShell"
 import { JsonLd } from "@/components/writing/JsonLd"
-import { DATA, byCountry, unplaced } from "@/lib/robots/data"
-import { ROBOTS_PITCH, ROBOTS_TITLE, ROBOTS_URL, SUBSTACK_URL } from "@/lib/robots/content"
+import { DATA, byCountry, citeOf, unplaced } from "@/lib/robots/data"
+import { FAQ, ROBOTS_PITCH, ROBOTS_TITLE, ROBOTS_URL, SUBSTACK_URL } from "@/lib/robots/content"
 import { pageMetadata } from "@/lib/writing/seo"
 
 export const metadata = pageMetadata("/robot-training-data", ROBOTS_TITLE, ROBOTS_PITCH)
@@ -24,10 +24,17 @@ const dataset = {
   spatialCoverage: groups.map((g) => g.name),
 }
 
+const faqPage = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+}
+
 export default function RobotTrainingDataPage() {
   return (
     <ToneShell className="robots">
       <JsonLd data={dataset} />
+      <JsonLd data={faqPage} />
       <main className="rb-main">
         <header className="rb-page-head">
           <div>
@@ -58,7 +65,7 @@ export default function RobotTrainingDataPage() {
         <RobotMap />
 
         <section className="rb-section" aria-labelledby="rb-readout">
-          <h2 id="rb-readout">What the records show</h2>
+          <h2 id="rb-readout">What the robot training data market shows</h2>
           <div className="rb-findings">
             {DATA.readout.map((f) => (
               <article key={f.finding} className="rb-card">
@@ -98,7 +105,7 @@ export default function RobotTrainingDataPage() {
         </section>
 
         <section className="rb-section" aria-labelledby="rb-index">
-          <h2 id="rb-index">Every record, by country</h2>
+          <h2 id="rb-index">Robot training data companies and buyers, by country</h2>
           <p className="rb-section-lead">A record that crosses a border shows up under both countries.</p>
           <div className="rb-index">
             {groups.map((g) => (
@@ -125,6 +132,28 @@ export default function RobotTrainingDataPage() {
                 </div>
               </details>
             ) : null}
+          </div>
+        </section>
+
+        <section className="rb-section" aria-labelledby="rb-faq">
+          <h2 id="rb-faq">Common questions</h2>
+          <div className="rb-faq">
+            {FAQ.map((f) => (
+              <article key={f.q} className="rb-card">
+                <h3>{f.q}</h3>
+                <p>{f.a}</p>
+                <p className="rb-record-sources rb-faq-cites">
+                  {f.cites.map((id) => {
+                    const c = citeOf(id)
+                    return c ? (
+                      <a key={id} href={c.source.url} target="_blank" rel="noopener noreferrer">
+                        {c.title}
+                      </a>
+                    ) : null
+                  })}
+                </p>
+              </article>
+            ))}
           </div>
         </section>
 

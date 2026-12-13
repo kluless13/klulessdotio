@@ -6,6 +6,7 @@ import {
   STAGES,
   arcsOf,
   byCountry,
+  citeOf,
   countriesOf,
   filterByStage,
   pinRadius,
@@ -16,7 +17,7 @@ import {
   unplaced,
   type MapRecord,
 } from "@/lib/robots/data"
-import { ROBOTS_PITCH, ROBOTS_TITLE } from "@/lib/robots/content"
+import { FAQ, ROBOTS_PITCH, ROBOTS_TITLE } from "@/lib/robots/content"
 import { llmsTxt, sitemapEntries } from "@/lib/writing/feeds"
 import { clampView, zoomAt } from "@/components/robots/useViewBox"
 
@@ -152,5 +153,22 @@ describe("robot map in the feeds", () => {
   it("is in the sitemap and llms.txt", () => {
     expect(sitemapEntries([]).map((e) => e.url)).toContain("https://1tx.dev/robot-training-data")
     expect(llmsTxt([])).toContain("## Robot training data\n\n- [Who gets paid to teach a robot?](https://1tx.dev/robot-training-data)")
+  })
+})
+
+describe("common questions", () => {
+  it("cites only records and notes that exist, each with a source", () => {
+    for (const f of FAQ) {
+      expect(f.cites.length, f.q).toBeGreaterThan(0)
+      for (const id of f.cites) expect(citeOf(id), `${f.q} ${id}`).not.toBeNull()
+    }
+    expect(citeOf("B38")).toBeNull()
+  })
+
+  it("leads with the searched phrases and has no dashes", () => {
+    expect(ROBOTS_TITLE.startsWith("Robot training data")).toBe(true)
+    expect(ROBOTS_PITCH).toContain("teleoperators")
+    expect(FAQ.map((f) => f.q)).toContain("What is robot teleoperation?")
+    for (const f of FAQ) expect(f.q + f.a, f.q).not.toMatch(/[\u2013\u2014]/)
   })
 })
