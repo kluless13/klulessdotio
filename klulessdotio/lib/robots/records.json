@@ -1,0 +1,3369 @@
+{
+ "reviewed": "2026-12-13",
+ "places": {
+  "manila": {
+   "label": "Metro Manila",
+   "country": "PHL",
+   "lat": 14.5995,
+   "lon": 120.9842,
+   "precision": "city",
+   "x": 807.1,
+   "y": 216.7
+  },
+  "sf": {
+   "label": "San Francisco Bay Area",
+   "country": "USA",
+   "lat": 37.7749,
+   "lon": -122.4194,
+   "precision": "city",
+   "x": 207.7,
+   "y": 147.5
+  },
+  "santa-clara": {
+   "label": "Santa Clara",
+   "country": "USA",
+   "lat": 37.3541,
+   "lon": -121.9552,
+   "precision": "city",
+   "x": 208.3,
+   "y": 148.8
+  },
+  "san-jose": {
+   "label": "San Jose",
+   "country": "USA",
+   "lat": 37.3382,
+   "lon": -121.8863,
+   "precision": "city",
+   "x": 208.5,
+   "y": 148.8
+  },
+  "seattle": {
+   "label": "Seattle",
+   "country": "USA",
+   "lat": 47.6062,
+   "lon": -122.3321,
+   "precision": "city",
+   "x": 221.4,
+   "y": 118.6
+  },
+  "austin": {
+   "label": "Austin",
+   "country": "USA",
+   "lat": 30.2672,
+   "lon": -97.7431,
+   "precision": "city",
+   "x": 260.3,
+   "y": 169.9
+  },
+  "spartanburg": {
+   "label": "Spartanburg",
+   "country": "USA",
+   "lat": 34.9496,
+   "lon": -81.932,
+   "precision": "city",
+   "x": 302.2,
+   "y": 155.9
+  },
+  "ellabell": {
+   "label": "Ellabell, Georgia",
+   "country": "USA",
+   "lat": 32.1302,
+   "lon": -81.474,
+   "precision": "city",
+   "x": 301.4,
+   "y": 164.4
+  },
+  "bedford": {
+   "label": "Bedford, Massachusetts",
+   "country": "USA",
+   "lat": 42.4906,
+   "lon": -71.276,
+   "precision": "city",
+   "x": 333.3,
+   "y": 133.6
+  },
+  "groveland": {
+   "label": "Groveland, Florida",
+   "country": "USA",
+   "lat": 28.5581,
+   "lon": -81.8512,
+   "precision": "city",
+   "x": 298.2,
+   "y": 175
+  },
+  "las-vegas": {
+   "label": "Las Vegas",
+   "country": "USA",
+   "lat": 36.1699,
+   "lon": -115.1398,
+   "precision": "city",
+   "x": 223.3,
+   "y": 152.3
+  },
+  "michigan": {
+   "label": "Michigan",
+   "country": "USA",
+   "lat": 42.7325,
+   "lon": -84.5555,
+   "precision": "region",
+   "x": 302.5,
+   "y": 132.8
+  },
+  "california": {
+   "label": "California",
+   "country": "USA",
+   "lat": 36.7783,
+   "lon": -119.4179,
+   "precision": "region",
+   "x": 213.7,
+   "y": 150.5
+  },
+  "chicago": {
+   "label": "Chicago",
+   "country": "USA",
+   "lat": 41.8781,
+   "lon": -87.6298,
+   "precision": "city",
+   "x": 294.5,
+   "y": 135.4
+  },
+  "wilmington": {
+   "label": "Wilmington, Delaware",
+   "country": "USA",
+   "lat": 39.7391,
+   "lon": -75.5398,
+   "precision": "city",
+   "x": 321.1,
+   "y": 141.7
+  },
+  "rochester": {
+   "label": "Rochester, New York",
+   "country": "USA",
+   "lat": 43.1566,
+   "lon": -77.6088,
+   "precision": "city",
+   "x": 319.1,
+   "y": 131.6
+  },
+  "atlanta": {
+   "label": "Atlanta",
+   "country": "USA",
+   "lat": 33.749,
+   "lon": -84.388,
+   "precision": "city",
+   "x": 295.4,
+   "y": 159.5
+  },
+  "usa": {
+   "label": "United States",
+   "country": "USA",
+   "lat": 39.8,
+   "lon": -98.6,
+   "precision": "country",
+   "x": 266.6,
+   "y": 141.5
+  },
+  "london": {
+   "label": "London",
+   "country": "GBR",
+   "lat": 51.5072,
+   "lon": -0.1276,
+   "precision": "city",
+   "x": 499.7,
+   "y": 107.4
+  },
+  "oxford": {
+   "label": "Oxford",
+   "country": "GBR",
+   "lat": 51.752,
+   "lon": -1.2577,
+   "precision": "city",
+   "x": 497.2,
+   "y": 106.7
+  },
+  "munich": {
+   "label": "Munich",
+   "country": "DEU",
+   "lat": 48.1351,
+   "lon": 11.582,
+   "precision": "city",
+   "x": 526.3,
+   "y": 117.1
+  },
+  "stuttgart": {
+   "label": "Stuttgart",
+   "country": "DEU",
+   "lat": 48.7758,
+   "lon": 9.1829,
+   "precision": "city",
+   "x": 520.8,
+   "y": 115.2
+  },
+  "metzingen": {
+   "label": "Metzingen",
+   "country": "DEU",
+   "lat": 48.5367,
+   "lon": 9.2858,
+   "precision": "city",
+   "x": 521,
+   "y": 115.9
+  },
+  "herzogenaurach": {
+   "label": "Herzogenaurach",
+   "country": "DEU",
+   "lat": 49.5675,
+   "lon": 10.8854,
+   "precision": "city",
+   "x": 524.5,
+   "y": 112.9
+  },
+  "germany": {
+   "label": "Germany",
+   "country": "DEU",
+   "lat": 51.1657,
+   "lon": 10.4515,
+   "precision": "country",
+   "x": 523.3,
+   "y": 108.3
+  },
+  "zurich": {
+   "label": "Zurich",
+   "country": "CHE",
+   "lat": 47.3769,
+   "lon": 8.5417,
+   "precision": "city",
+   "x": 519.5,
+   "y": 119.3
+  },
+  "odense": {
+   "label": "Odense",
+   "country": "DNK",
+   "lat": 55.4038,
+   "lon": 10.4024,
+   "precision": "city",
+   "x": 522.6,
+   "y": 96.4
+  },
+  "brande": {
+   "label": "Brande",
+   "country": "DNK",
+   "lat": 55.943,
+   "lon": 9.129,
+   "precision": "city",
+   "x": 519.7,
+   "y": 94.9
+  },
+  "bordeaux": {
+   "label": "Bordeaux",
+   "country": "FRA",
+   "lat": 44.8378,
+   "lon": -0.5792,
+   "precision": "city",
+   "x": 498.7,
+   "y": 126.7
+  },
+  "yokneam": {
+   "label": "Yokneam",
+   "country": "ISR",
+   "lat": 32.659,
+   "lon": 35.105,
+   "precision": "city",
+   "x": 585.4,
+   "y": 162.8
+  },
+  "uae": {
+   "label": "United Arab Emirates",
+   "country": "ARE",
+   "lat": 24.4539,
+   "lon": 54.3773,
+   "precision": "country",
+   "x": 635.5,
+   "y": 187.3
+  },
+  "karur": {
+   "label": "Karur, Tamil Nadu",
+   "country": "IND",
+   "lat": 10.9601,
+   "lon": 78.0766,
+   "precision": "city",
+   "x": 699.1,
+   "y": 227.5
+  },
+  "gurugram": {
+   "label": "Gurugram",
+   "country": "IND",
+   "lat": 28.4595,
+   "lon": 77.0266,
+   "precision": "city",
+   "x": 689.9,
+   "y": 175.3
+  },
+  "delhi": {
+   "label": "Delhi NCR",
+   "country": "IND",
+   "lat": 28.6139,
+   "lon": 77.209,
+   "precision": "city",
+   "x": 690.3,
+   "y": 174.9
+  },
+  "bengaluru": {
+   "label": "Bengaluru",
+   "country": "IND",
+   "lat": 12.9716,
+   "lon": 77.5946,
+   "precision": "city",
+   "x": 697.4,
+   "y": 221.5
+  },
+  "india": {
+   "label": "India",
+   "country": "IND",
+   "lat": 21,
+   "lon": 78,
+   "precision": "country",
+   "x": 695.9,
+   "y": 197.6
+  },
+  "hanoi": {
+   "label": "Hanoi",
+   "country": "VNM",
+   "lat": 21.0278,
+   "lon": 105.8342,
+   "precision": "city",
+   "x": 765.8,
+   "y": 197.5
+  },
+  "tokyo": {
+   "label": "Tokyo",
+   "country": "JPN",
+   "lat": 35.6762,
+   "lon": 139.6503,
+   "precision": "city",
+   "x": 836.2,
+   "y": 153.8
+  },
+  "japan": {
+   "label": "Japan",
+   "country": "JPN",
+   "lat": 36.2,
+   "lon": 138.25,
+   "precision": "country",
+   "x": 832.2,
+   "y": 152.2
+  },
+  "seoul": {
+   "label": "Seoul",
+   "country": "KOR",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "precision": "city",
+   "x": 803.4,
+   "y": 148.1
+  },
+  "suwon": {
+   "label": "Suwon",
+   "country": "KOR",
+   "lat": 37.2636,
+   "lon": 127.0286,
+   "precision": "city",
+   "x": 803.9,
+   "y": 149
+  },
+  "korea": {
+   "label": "South Korea",
+   "country": "KOR",
+   "lat": 36.5,
+   "lon": 127.9,
+   "precision": "country",
+   "x": 806.9,
+   "y": 151.3
+  },
+  "shanghai": {
+   "label": "Shanghai",
+   "country": "CHN",
+   "lat": 31.2304,
+   "lon": 121.4737,
+   "precision": "city",
+   "x": 797,
+   "y": 167
+  },
+  "beijing": {
+   "label": "Beijing",
+   "country": "CHN",
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "precision": "city",
+   "x": 775.5,
+   "y": 141.2
+  },
+  "shenzhen": {
+   "label": "Shenzhen",
+   "country": "CHN",
+   "lat": 22.5431,
+   "lon": 114.0579,
+   "precision": "city",
+   "x": 785.5,
+   "y": 193
+  },
+  "guangzhou": {
+   "label": "Guangzhou",
+   "country": "CHN",
+   "lat": 23.1291,
+   "lon": 113.2644,
+   "precision": "city",
+   "x": 783.1,
+   "y": 191.2
+  },
+  "suzhou": {
+   "label": "Suzhou",
+   "country": "CHN",
+   "lat": 31.299,
+   "lon": 120.5853,
+   "precision": "city",
+   "x": 794.8,
+   "y": 166.8
+  },
+  "wuxi": {
+   "label": "Wuxi",
+   "country": "CHN",
+   "lat": 31.4912,
+   "lon": 120.3119,
+   "precision": "city",
+   "x": 793.9,
+   "y": 166.3
+  },
+  "suqian": {
+   "label": "Suqian",
+   "country": "CHN",
+   "lat": 33.963,
+   "lon": 118.2752,
+   "precision": "city",
+   "x": 786.5,
+   "y": 158.9
+  },
+  "jiangsu": {
+   "label": "Jiangsu",
+   "country": "CHN",
+   "lat": 32.0603,
+   "lon": 118.7969,
+   "precision": "region",
+   "x": 789.7,
+   "y": 164.6
+  },
+  "zigong": {
+   "label": "Zigong, Sichuan",
+   "country": "CHN",
+   "lat": 29.3392,
+   "lon": 104.7784,
+   "precision": "city",
+   "x": 757.7,
+   "y": 172.7
+  },
+  "xinzheng": {
+   "label": "Xinzheng, Henan",
+   "country": "CHN",
+   "lat": 34.3955,
+   "lon": 113.7406,
+   "precision": "city",
+   "x": 775.1,
+   "y": 157.6
+  },
+  "wuhan": {
+   "label": "Wuhan",
+   "country": "CHN",
+   "lat": 30.5928,
+   "lon": 114.3055,
+   "precision": "city",
+   "x": 780.1,
+   "y": 168.9
+  },
+  "fuzhou": {
+   "label": "Fuzhou",
+   "country": "CHN",
+   "lat": 26.0745,
+   "lon": 119.2965,
+   "precision": "city",
+   "x": 796.1,
+   "y": 182.4
+  },
+  "hangzhou": {
+   "label": "Hangzhou",
+   "country": "CHN",
+   "lat": 30.2741,
+   "lon": 120.1551,
+   "precision": "city",
+   "x": 794.7,
+   "y": 169.9
+  },
+  "taizhou": {
+   "label": "Taizhou, Zhejiang",
+   "country": "CHN",
+   "lat": 28.6564,
+   "lon": 121.4208,
+   "precision": "city",
+   "x": 799.2,
+   "y": 174.7
+  },
+  "china": {
+   "label": "China",
+   "country": "CHN",
+   "lat": 35,
+   "lon": 104,
+   "precision": "country",
+   "x": 751,
+   "y": 155.8
+  },
+  "melbourne": {
+   "label": "Melbourne",
+   "country": "AUS",
+   "lat": -37.8136,
+   "lon": 144.9631,
+   "precision": "city",
+   "x": 846.1,
+   "y": 372.6
+  },
+  "chile": {
+   "label": "Chile",
+   "country": "CHL",
+   "lat": -33.4489,
+   "lon": -70.6693,
+   "precision": "country",
+   "x": 328.5,
+   "y": 359.6
+  },
+  "colombia": {
+   "label": "Colombia",
+   "country": "COL",
+   "lat": 4.5709,
+   "lon": -74.2973,
+   "precision": "country",
+   "x": 309.7,
+   "y": 246.4
+  },
+  "venezuela": {
+   "label": "Venezuela",
+   "country": "VEN",
+   "lat": 6.4238,
+   "lon": -66.5897,
+   "precision": "country",
+   "x": 329.6,
+   "y": 240.9
+  },
+  "spain": {
+   "label": "Spain",
+   "country": "ESP",
+   "lat": 40.4637,
+   "lon": -3.7492,
+   "precision": "country",
+   "x": 491.2,
+   "y": 139.5
+  },
+  "indonesia": {
+   "label": "Indonesia",
+   "country": "IDN",
+   "lat": -2.5,
+   "lon": 118,
+   "precision": "country",
+   "x": 802.5,
+   "y": 267.4
+  },
+  "canada": {
+   "label": "Canada",
+   "country": "CAN",
+   "lat": 56.1,
+   "lon": -106.3,
+   "precision": "country",
+   "x": 270.4,
+   "y": 94.4
+  }
+ },
+ "records": [
+  {
+   "id": "B01",
+   "group": "case",
+   "title": "Scale AI / Physical Intelligence",
+   "evidence": "Commercial data relationship",
+   "when": "2025-09",
+   "documents": "Robot data collection and annotation; vendor names customer. Terms, capture sites and specific datasets undisclosed.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "sf"
+   ],
+   "to": [
+    "sf"
+   ],
+   "basis": "hq",
+   "placeNote": "Both companies are Bay Area based; capture sites undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://scale.com/blog/physical-ai"
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "group": "case",
+   "title": "Scale AI / Generalist AI",
+   "evidence": "Commercial data relationship",
+   "when": "2025-09",
+   "documents": "Named customer with attributed statement. Not proof that any specific factory data went to the buyer.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "sf"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Scale AI head office; buyer location not given in the source.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://scale.com/blog/physical-ai"
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "group": "case",
+   "title": "Scale AI / Cobot",
+   "evidence": "Commercial data relationship",
+   "when": "2025-09",
+   "documents": "Named customer with attributed statement. Terms and sites undisclosed.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "sf"
+   ],
+   "to": [
+    "santa-clara"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices; capture sites undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://scale.com/blog/physical-ai"
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "group": "case",
+   "title": "Mercor host businesses / Mercor",
+   "evidence": "Posted intake offer",
+   "when": "Current offer",
+   "documents": "USD 12–18 per accepted hour to host businesses; Mercor says it licenses approved footage. Not worker pay, final license price or a specific signed factory deal.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [],
+   "to": [
+    "sf"
+   ],
+   "basis": "hq",
+   "placeNote": "Host businesses are not located in the source.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.mercor.com/robotics/"
+    }
+   ]
+  },
+  {
+   "id": "B05",
+   "group": "case",
+   "title": "Mercor / Undisclosed robotics companies",
+   "evidence": "Seller-disclosed licensing channel",
+   "when": "Current offer",
+   "documents": "Company says it licenses videos of physical work. No buyer names, volume, price or South Asian site confirmed here.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "sf"
+   ],
+   "to": [],
+   "basis": "hq",
+   "placeNote": "Buyers undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.mercor.com/robotics/"
+    }
+   ]
+  },
+  {
+   "id": "B06",
+   "group": "case",
+   "title": "Texworth in Karur / Objectways / downstream buyer undisclosed",
+   "evidence": "Field-reported capture",
+   "when": "2026-10",
+   "documents": "Firsthand reporting observed headcam apron folding and packing. One worker reported about USD 2.60 per hour to record. No evidence of ultimate buyer or deployment.",
+   "unknown": null,
+   "stage": "output",
+   "from": [
+    "karur"
+   ],
+   "to": [
+    "karur"
+   ],
+   "basis": "site",
+   "placeNote": "Field reporting names the Karur factory.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.tpr.org/science-technology/2026-10-14/these-workers-help-train-robots-who-could-one-day-steal-their-jobs"
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "group": "case",
+   "title": "Pearl Global facility / Egolab / Build AI",
+   "evidence": "Reported capture relationship",
+   "when": "2026",
+   "documents": "Reporting ties collection to a Gurugram garment facility and raises worker notice/consent questions. No brand or robot lab named as purchaser of that footage.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "gurugram"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "site",
+   "placeNote": "Reporting names the Gurugram garment facility.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://scroll.in/article/1092960/how-big-tech-is-harnessing-the-data-of-indian-factory-workers-to-train-robots"
+    }
+   ]
+  },
+  {
+   "id": "B08",
+   "group": "case",
+   "title": "Egolab / Build AI",
+   "evidence": "Reported acquisition",
+   "when": "2026-03",
+   "documents": "Reporting describes acquisition, distinct from a robot lab licensing a specific dataset. Terms and separate end-buyer not verified.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Acquisition; no capture site.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://scroll.in/article/1092960/how-big-tech-is-harnessing-the-data-of-indian-factory-workers-to-train-robots"
+    }
+   ]
+  },
+  {
+   "id": "B09",
+   "group": "case",
+   "title": "Objectways / Encord",
+   "evidence": "Public partnership",
+   "when": "Undisclosed",
+   "documents": "Partner listing; data operations and tooling in the value chain. Not evidence of an OEM purchasing Karur footage.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "karur"
+   ],
+   "to": [
+    "london"
+   ],
+   "basis": "hq",
+   "placeNote": "Objectways operates from Karur; Encord is London based.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://objectways.com/partners/encord/"
+    }
+   ]
+  },
+  {
+   "id": "B10",
+   "group": "case",
+   "title": "Brookfield environments / Figure AI",
+   "evidence": "Capture partnership and investment",
+   "when": "2025-09",
+   "documents": "Brookfield provides capture settings and separately invested in Figure. Not a disclosed per-hour data purchase.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [
+    "san-jose"
+   ],
+   "basis": "hq",
+   "placeNote": "Brookfield capture settings not located in the source.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.figure.ai/news/figure-announces-strategic-partnership-with-brookfield"
+    }
+   ]
+  },
+  {
+   "id": "B11",
+   "group": "case",
+   "title": "Index creators / Figure AI",
+   "evidence": "Direct paid capture",
+   "when": "2026-08",
+   "documents": "Figure says creators earned USD 15M; Index captures chores and business tasks. USD 1B-plus commitment includes future data and compute, not a data-only deal or verified payroll.",
+   "unknown": null,
+   "stage": "output",
+   "from": [],
+   "to": [
+    "san-jose"
+   ],
+   "basis": "hq",
+   "placeNote": "Index contributors are not located in the source.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.figure.ai/news/introducing-index"
+    }
+   ]
+  },
+  {
+   "id": "B12",
+   "group": "case",
+   "title": "Robo.ai subsidiary / DaBoss.AI",
+   "evidence": "Announced data order",
+   "when": "2026-02",
+   "documents": "30,000 hours over 12 months; RGB-D, pose and force/tactile data. Price not disclosed. Initial delivery does not mean whole order delivered.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "uae"
+   ],
+   "to": [],
+   "basis": "hq",
+   "placeNote": "Robo.ai is UAE based; buyer location not given.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.prnewswire.com/news-releases/roboai-subsidiary-secures-initial-order-for-embodied-ai-robot-data-collection-302685960.html"
+    }
+   ]
+  },
+  {
+   "id": "B13",
+   "group": "case",
+   "title": "Robo.ai subsidiary / DaBoss.AI",
+   "evidence": "Filed joint venture",
+   "when": "2026-02",
+   "documents": "Separate joint venture to build data collection capability. JV is distinct from purchase order; not a separate ultimate buyer.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "uae"
+   ],
+   "to": [],
+   "basis": "hq",
+   "placeNote": "Joint venture; no capture site named.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.sec.gov/Archives/edgar/data/1932737/000121390026013921/ea0276140-6k_robo.htm"
+    }
+   ]
+  },
+  {
+   "id": "B14",
+   "group": "case",
+   "title": "Hubei Humanoid Robot Innovation Center / AgiBot",
+   "evidence": "Government-reported data sale",
+   "when": "2026-01",
+   "documents": "Local government confirms sale of thousands of hours of tailored demonstrations. No disclosed price; unit is hours, not number of robots.",
+   "unknown": null,
+   "stage": "output",
+   "from": [
+    "wuhan"
+   ],
+   "to": [
+    "shanghai"
+   ],
+   "basis": "site",
+   "placeNote": "Wuhan government reports the sale.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://zrzyhcxjs.wuhan.gov.cn/dhxjskfqfj/dhxjskfqfj_xwdt/dhxjskfqfj_gzdt/202602/t20260205_2724947.shtml"
+    }
+   ]
+  },
+  {
+   "id": "B15",
+   "group": "case",
+   "title": "Jiangsu Zhujing Intelligent Technology / Undisclosed via Jiangsu Data Exchange",
+   "evidence": "Government-reported data sale",
+   "when": "2025-12",
+   "documents": "Government reports a transaction across multiple scenarios. Buyer, price and terms undisclosed.",
+   "unknown": null,
+   "stage": "output",
+   "from": [
+    "jiangsu"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": "Province-level report; buyer undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.nanjing.gov.cn/njxx/202608/t20260819_5895839.html"
+    }
+   ]
+  },
+  {
+   "id": "B16",
+   "group": "case",
+   "title": "Telexistence / Physical Intelligence",
+   "evidence": "Research and data partnership",
+   "when": "2025-06",
+   "documents": "Operating robots and teleoperation data paired with Physical Intelligence’s robot model. Not a disclosed sale price. Separate from FamilyMart deployment.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "tokyo"
+   ],
+   "to": [
+    "sf"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://tx-inc.com/en/blog/2025/06/25/12307/"
+    }
+   ]
+  },
+  {
+   "id": "B17",
+   "group": "case",
+   "title": "Apptronik / Google DeepMind",
+   "evidence": "Research and data partnership",
+   "when": "2026-06",
+   "documents": "Robot Park and customer-site robot data feed joint work on Gemini Robotics. Not a disclosed training-data purchase.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "austin"
+   ],
+   "to": [
+    "london"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://apptronik.com/news-collection/welcome-to-robot-park-where-apptroniks-apollo-goes-to-work"
+    }
+   ]
+  },
+  {
+   "id": "B18",
+   "group": "case",
+   "title": "Agile Robots / Google DeepMind",
+   "evidence": "Research and deployment partnership",
+   "when": "2026-03",
+   "documents": "Combines hardware, model and deployment-driven data loop. No independent price or footage vendor named.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "munich"
+   ],
+   "to": [
+    "london"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.agile-robots.com/en/news/detail/agile-robots-and-google-deepmind-partner-to-bring-intelligence-to-robotics/"
+    }
+   ]
+  },
+  {
+   "id": "B19",
+   "group": "case",
+   "title": "Bosch / NEURA Robotics",
+   "evidence": "Joint capture partnership",
+   "when": "2026-01",
+   "documents": "Bosch sites and sensor suits for joint capture. No sale price or separate South Asian supply mapping.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "stuttgart"
+   ],
+   "to": [
+    "metzingen"
+   ],
+   "basis": "hq",
+   "placeNote": "Bosch sites not named; head offices used.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://neura-robotics.com/neura-robotics-bosch-partnership/"
+    }
+   ]
+  },
+  {
+   "id": "B20",
+   "group": "case",
+   "title": "Schaeffler / Humanoid",
+   "evidence": "Industrial technology partnership",
+   "when": "2026-01",
+   "documents": "Includes robot-specific teleoperation and synthetic data alongside components and deployment. Bundled relationship, not a data-only contract.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "herzogenaurach"
+   ],
+   "to": [
+    "london"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://thehumanoid.ai/humanoid-and-schaeffler-announce-strategic-technology-partnership/"
+    }
+   ]
+  },
+  {
+   "id": "B21",
+   "group": "case",
+   "title": "Schaeffler / NEURA Robotics",
+   "evidence": "Industrial training partnership",
+   "when": "2026-10",
+   "documents": "Neuron AI release acknowledges training partnership. Terms and realized scale undisclosed.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "herzogenaurach"
+   ],
+   "to": [
+    "metzingen"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://neura-robotics.com/neura-robotics-introduces-neuron-ai/"
+    }
+   ]
+  },
+  {
+   "id": "B22",
+   "group": "case",
+   "title": "E.ON and enviaM with TUM RoboGym / NEURA Robotics",
+   "evidence": "Training and demonstration",
+   "when": "2026-11",
+   "documents": "Plans training and utility demonstrations. No confirmed fleet rollout or data purchase.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "munich"
+   ],
+   "to": [
+    "metzingen"
+   ],
+   "basis": "site",
+   "placeNote": "TUM RoboGym is in Munich.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://neura-robotics.com/physical-ai-energy-infrastructure-eon-enviam/"
+    }
+   ]
+  },
+  {
+   "id": "B23",
+   "group": "case",
+   "title": "Encord and NVIDIA / ANYbotics",
+   "evidence": "Research and use case",
+   "when": "2026-10",
+   "documents": "Production imagery plus synthetic anomalies. Not a paid human-demonstration deal.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "london"
+   ],
+   "to": [
+    "zurich"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://encord.com/data-labs/nvidia-anybotics-synthetic-data/"
+    }
+   ]
+  },
+  {
+   "id": "B24",
+   "group": "case",
+   "title": "MOVIN / ROBOTIS",
+   "evidence": "Memorandum of understanding",
+   "when": "2026-12",
+   "documents": "Plan LiDAR motion data collaboration. No booked delivery or price.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "seoul"
+   ],
+   "to": [
+    "seoul"
+   ],
+   "basis": "hq",
+   "placeNote": "Both Seoul based.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.movin3d.com/discover/movin-robotis-mou"
+    }
+   ]
+  },
+  {
+   "id": "B25",
+   "group": "case",
+   "title": "Scale AI / Universal Robots",
+   "evidence": "Joint capture product",
+   "when": "2026-03",
+   "documents": "Imitation-learning system captures motion, force and video. Future dataset announcement, not a named Generalist purchase.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "sf"
+   ],
+   "to": [
+    "odense"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.universal-robots.com/news-and-media/news-center/universal-robots-scale-ai-launch-imitation-learning-system-accelerate-ai-training-lab-to-factory/"
+    }
+   ]
+  },
+  {
+   "id": "B26",
+   "group": "case",
+   "title": "Cortex AI / Allen Institute for AI",
+   "evidence": "Evaluation engagement",
+   "when": "2026-05",
+   "documents": "Independent MolmoAct 2 benchmark and acknowledged dataset support. Not disclosed bulk procurement.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [
+    "seattle"
+   ],
+   "basis": "hq",
+   "placeNote": "Allen Institute for AI is in Seattle.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://allenai.org/blog/molmoact2"
+    }
+   ]
+  },
+  {
+   "id": "B27",
+   "group": "case",
+   "title": "Lightwheel / Google DeepMind; Figure; AgiBot; ByteDance; Geely; BYD",
+   "evidence": "Named tool or dataset uses",
+   "when": "Undisclosed",
+   "documents": "NVIDIA case study names users of assets, simulation or synthetic datasets. Not individually verified paid contracts; not headcam footage.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [],
+   "basis": null,
+   "placeNote": "Several named users across countries; no single place.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.nvidia.com/en-eu/case-studies/lightwheel/"
+    }
+   ]
+  },
+  {
+   "id": "B28",
+   "group": "case",
+   "title": "Lightwheel and NVIDIA / Samsung",
+   "evidence": "Synthetic workflow collaboration",
+   "when": "2026-03",
+   "documents": "Newton calibration for cable and hose work. Not a footage sale or production-volume confirmation.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [
+    "suwon"
+   ],
+   "basis": "hq",
+   "placeNote": "Samsung head office.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-and-global-robotics-leaders-take-physical-ai-to-the-real-world"
+    }
+   ]
+  },
+  {
+   "id": "B29",
+   "group": "case",
+   "title": "Claru contributors / Reka",
+   "evidence": "Internal platform and open release",
+   "when": "2026-08",
+   "documents": "RekaDaily 10K egocentric household dataset from paid contributor pipeline. Not independent third-party data buyer.",
+   "unknown": null,
+   "stage": "output",
+   "from": [],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Contributor locations not given.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://reka.ai/news/rekadaily-10k-egocentric-household-manipulation-data"
+    }
+   ]
+  },
+  {
+   "id": "B30",
+   "group": "case",
+   "title": "BitRobot and Unitree / Hugging Face publication",
+   "evidence": "Open research collaboration",
+   "when": "2026-06",
+   "documents": "HIW-500: 500-plus hours and 23,000 episodes across 12 Southeast Asian homes. Open release, not commercial order or adoption.",
+   "unknown": null,
+   "stage": "output",
+   "from": [],
+   "to": [],
+   "basis": null,
+   "placeNote": "12 homes across Southeast Asia; countries not given.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://huggingface.co/datasets/BitRobot/HIW-500"
+    }
+   ]
+  },
+  {
+   "id": "B31",
+   "group": "case",
+   "title": "Sunday Memory Developers / Sunday Robotics",
+   "evidence": "Captive worker capture",
+   "when": "Current program",
+   "documents": "Sensor glove combines camera, force and joint signals. No disclosed third-party buyer, rate or representative household output.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Contributor locations not given.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.sunday.ai/technology"
+    }
+   ]
+  },
+  {
+   "id": "B32",
+   "group": "case",
+   "title": "1X Expert operators / 1X",
+   "evidence": "Captive capture and teleoperation",
+   "when": "Current program",
+   "documents": "NEO Expert Mode uses scheduled human remote assistance. 1X describes mixed training sources. Not autonomous completion; worker geography and vendor not stated.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [],
+   "to": [],
+   "basis": null,
+   "placeNote": "Worker geography not stated by 1X.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.1x.tech/neo"
+    }
+   ]
+  },
+  {
+   "id": "B33",
+   "group": "case",
+   "title": "Dyna Robotics / Monster Laundry",
+   "evidence": "Production partnership",
+   "when": "Company announcement",
+   "documents": "Localized data and folding deployment with named operator. A defined workflow, not whole-house or whole-laundry replacement.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "usa"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "US companies; site not named.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.dyna.co/news/monster-laundry"
+    }
+   ]
+  },
+  {
+   "id": "B34",
+   "group": "case",
+   "title": "Telexistence / FamilyMart",
+   "evidence": "Deployment announcement",
+   "when": "2022-08",
+   "documents": "Announced rollout to 300 stores for beverage restocking; remote recovery. Announced target, not training-data purchase or verified current fleet size.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "tokyo"
+   ],
+   "to": [
+    "tokyo"
+   ],
+   "basis": "hq",
+   "placeNote": "Japanese convenience stores.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://tx-inc.com/en/blog/2022/08/10/11737/"
+    }
+   ]
+  },
+  {
+   "id": "B35",
+   "group": "case",
+   "title": "Agility Robotics / GXO",
+   "evidence": "Commercial RaaS",
+   "when": "2024",
+   "documents": "Multiyear Digit service deal for narrow handling work. Robot service purchase, not a data license.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "usa"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "US warehouses; sites not named here.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://investors.gxo.com/node/9401/pdf"
+    }
+   ]
+  },
+  {
+   "id": "B36",
+   "group": "case",
+   "title": "Apptronik / GXO",
+   "evidence": "Testing and scale LOI",
+   "when": "2026-11",
+   "documents": "Collection and autonomous testing across 50-plus tasks; plans to scale. LOI is not booked rollout or an hours/price disclosure.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "austin"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Letter of intent; sites not named.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://apptronik.com/news-collection/gxo-and-apptronik-expand-partnership-to-scale-humanoid-deployment"
+    }
+   ]
+  },
+  {
+   "id": "B37",
+   "group": "case",
+   "title": "Figure AI / BMW",
+   "evidence": "Measured factory pilot",
+   "when": "2025–26",
+   "documents": "Spartanburg pilot at an existing plant: BMW reports 90,000-plus components over about 1,250 operating hours. One sheet-metal task, not complete cars, headcount or relocation.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "san-jose"
+   ],
+   "to": [
+    "spartanburg"
+   ],
+   "basis": "site",
+   "placeNote": "BMW Plant Spartanburg is named.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.press.bmwgroup.com/global/article/detail/T0455864EN/bmw-group-to-deploy-humanoid-robots-in-production-in-germany-"
+    }
+   ]
+  },
+  {
+   "id": "B39",
+   "group": "case",
+   "title": "Siemens and Sewbo / Levi Strauss and Bluewater Defense consortium",
+   "evidence": "Factory-floor research pilot",
+   "when": "2026 preprint",
+   "documents": "Two cells worked selected pockets and seams on parallel floor line; uses stiffening and fixtures. Selected operations were ~32% of mapped operation types, not labor shares or savings.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "usa"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Factory floor location not named in this record.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://arxiv.org/html/2606.16078v1"
+    }
+   ]
+  },
+  {
+   "id": "B40",
+   "group": "case",
+   "title": "BESTSELLER / SoftWear Automation",
+   "evidence": "Strategic funding",
+   "when": "2025",
+   "documents": "Part of USD 20M financing round for completion and commercialization. Round size, not a data purchase or verified sustained output.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "brande"
+   ],
+   "to": [
+    "atlanta"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://softwearautomation.com/softwear-automation-secures-20-million-in-series-b1-funding-round-led-by-strategic-partnership-with-bestseller/"
+    }
+   ]
+  },
+  {
+   "id": "B41",
+   "group": "case",
+   "title": "Walmart and REI / unspun",
+   "evidence": "Support letters",
+   "when": "Company disclosure",
+   "documents": "Company says brands back plans for proposed US manufacturing hubs. Letters are not binding volume orders; woven shapes still need sewing.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "usa"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Proposed US manufacturing hubs.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.unspun.io/blog/post/leading-apparel-brands-back-unspuns-plans-to-build-domestic-manufacturing-hubs-in-the-u-s"
+    }
+   ]
+  },
+  {
+   "id": "B42",
+   "group": "case",
+   "title": "adidas pilot facilities / Existing Asian suppliers",
+   "evidence": "Technology redeployment",
+   "when": "2019",
+   "documents": "Speedfactory technology moved to Asian suppliers after German/US pilots. Footwear, distinct from textiles or modern humanoids, but strong location counterexample.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "germany"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": "German pilot moved to suppliers elsewhere in Asia.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://report.adidas-group.com/2019/en/group-management-report-our-company/global-operations.html"
+    }
+   ]
+  },
+  {
+   "id": "B43",
+   "group": "case",
+   "title": "Wearable Devices / Encord",
+   "evidence": "Open dataset collaboration",
+   "when": "2026",
+   "documents": "Open release pairs 307 hours of wrist EMG with video. Separate 10.4-hour lab set has optical motion capture. Research release, not per-hour data purchase.",
+   "unknown": null,
+   "stage": "output",
+   "from": [
+    "yokneam"
+   ],
+   "to": [
+    "london"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://encord.com/data-labs/introducing-emg-1/"
+    }
+   ]
+  },
+  {
+   "id": "B44",
+   "group": "case",
+   "title": "Claru (Reka) / Undisclosed humanoid developer",
+   "evidence": "Vendor-reported commercial delivery",
+   "when": "Vendor case study",
+   "documents": "344,000-plus accepted hours, 31,000-plus approved contributors, 220-plus tasks, 32 countries claimed, licensed for training. Buyer, prices and contributor rates undisclosed. Do not infer Reka is the unnamed buyer.",
+   "unknown": null,
+   "stage": "output",
+   "from": [],
+   "to": [],
+   "basis": null,
+   "placeNote": "Contributors in 32 countries; buyer undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://claru.ai/case-studies/household-egocentric-video-humanoid-robots"
+    }
+   ]
+  },
+  {
+   "id": "B45",
+   "group": "case",
+   "title": "Maxinsights / Genesis AI",
+   "evidence": "Vendor-disclosed data supply",
+   "when": "2026-10",
+   "documents": "Corrected issuer release reports 200,000 hours for GENE-26.5, its largest egocentric contributor. Not exclusive or all data. Glove testing not co-development.",
+   "unknown": null,
+   "stage": "output",
+   "from": [],
+   "to": [],
+   "basis": null,
+   "placeNote": "Supplier and buyer locations not given.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.businesswire.com/news/home/20261022672609/en/"
+    }
+   ]
+  },
+  {
+   "id": "B46",
+   "group": "case",
+   "title": "Maxinsights / Dyna Robotics",
+   "evidence": "Vendor-disclosed data supply",
+   "when": "2026-10",
+   "documents": "Issuer names itself largest Dyna-2 data provider. Dyna reports over one million aggregate human-video hours. No direct pricing, site provenance or supplier share.",
+   "unknown": null,
+   "stage": "output",
+   "from": [],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Dyna is US based.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.businesswire.com/news/home/20261022672609/en/"
+    }
+   ]
+  },
+  {
+   "id": "B47",
+   "group": "case",
+   "title": "Ropedia / Allen Institute for AI",
+   "evidence": "Research data access",
+   "when": "2026",
+   "documents": "Ai2 names Xperience footage in MolmoMotion dataset card. No disclosed license price or independent proof of claimed share.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [
+    "seattle"
+   ],
+   "basis": "hq",
+   "placeNote": "Ai2 is in Seattle.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://huggingface.co/datasets/allenai/molmo-motion-1m/blob/main/README.md"
+    }
+   ]
+  },
+  {
+   "id": "B48",
+   "group": "case",
+   "title": "Wearable Devices / Encord",
+   "evidence": "Signed capture framework",
+   "when": "2026-10",
+   "documents": "Agreement covers device sales and usage-based compensation for capture. No guaranteed value/volume. Separate from open EMG-1 release.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "yokneam"
+   ],
+   "to": [
+    "london"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.globenewswire.com/news-release/2026/10/22/3386395/0/en/wearable-devices-and-encord-sign-strategic-collaboration-agreement-to-advance-neural-enhanced-data-for-physical-ai.html"
+    }
+   ]
+  },
+  {
+   "id": "B49",
+   "group": "case",
+   "title": "Lightwheel / Riemann Dynamics",
+   "evidence": "Government-reported data partnership",
+   "when": "2026-08",
+   "documents": "Custom human video and other data for task gaps and model validation. No units delivered or price confirmed.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [
+    "china"
+   ],
+   "basis": "hq",
+   "placeNote": "Government-reported; Chinese counterparties.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://kw.beijing.gov.cn/xwdt/kcyx/xwdtyqqy/202608/t20260807_4812762.html"
+    }
+   ]
+  },
+  {
+   "id": "B50",
+   "group": "case",
+   "title": "Noitom Robotics / Riemann Dynamics",
+   "evidence": "Filed collaboration target",
+   "when": "2026-08",
+   "documents": "Filing reports target of one million hours of multimodal data. Target is not delivered volume.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "beijing"
+   ],
+   "to": [
+    "china"
+   ],
+   "basis": "hq",
+   "placeNote": "Noitom head office; target only.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-20/3ccf1ec2-1be3-4321-afaf-976a3fa16a01.PDF#page=21"
+    }
+   ]
+  },
+  {
+   "id": "B51",
+   "group": "case",
+   "title": "Wuwen Zhike / SynapX",
+   "evidence": "Buyer-disclosed partnership",
+   "when": "2026-04",
+   "documents": "Dataset, simulation and testing collaboration. No price or commitment size.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "china"
+   ],
+   "to": [
+    "china"
+   ],
+   "basis": "hq",
+   "placeNote": "Chinese companies; cities not given.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://synapxdynamics.ai/news/15"
+    }
+   ]
+  },
+  {
+   "id": "B52",
+   "group": "case",
+   "title": "Wuwen Zhike / ByteDance and Wujie Dongli",
+   "evidence": "Press-reported orders",
+   "when": "2026-04",
+   "documents": "Chinese outlet reports signed orders, and additional customer relationships. Distinct from primary-verified SynapX pairing. No contract documents here.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "china"
+   ],
+   "to": [
+    "beijing"
+   ],
+   "basis": "hq",
+   "placeNote": "ByteDance head office.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.bjnews.com.cn/detail/1777036463129487.html"
+    }
+   ]
+  },
+  {
+   "id": "B53",
+   "group": "case",
+   "title": "Innodata / Undisclosed",
+   "evidence": "Issuer-disclosed pilots",
+   "when": "2026-Q2",
+   "documents": "Public issuer reports egocentric pilots. No public end buyers or data-sale economics.",
+   "unknown": null,
+   "stage": "output",
+   "from": [
+    "usa"
+   ],
+   "to": [],
+   "basis": "hq",
+   "placeNote": "Buyers undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://investor.innodata.com/news/news-details/2026/Innodata-Reports-Record-Second-Quarter-2026-Results/default.aspx"
+    }
+   ]
+  },
+  {
+   "id": "B54",
+   "group": "case",
+   "title": "Vicon / Innodata",
+   "evidence": "Capture technology partnership",
+   "when": "2026",
+   "documents": "Vicon supports purpose-built motion lab. Equipment and expertise linkage, not a dataset order.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "oxford"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://investor.innodata.com/news/news-details/2026/Innodata-Opens-Motion-Capture-AI-Lab-to-Help-Humanoids-Move-Like-Humans/default.aspx"
+    }
+   ]
+  },
+  {
+   "id": "B55",
+   "group": "case",
+   "title": "OneRobotics, 58.com and HHKX / Joint initiative",
+   "evidence": "Strategic access partnership",
+   "when": "2026-08",
+   "documents": "Home-service network and egocentric/robot data capabilities. Access agreement, not verified hours sold or jobs displaced.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "beijing"
+   ],
+   "to": [
+    "beijing"
+   ],
+   "basis": "hq",
+   "placeNote": "58.com head office.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.onerobot.com/news/34"
+    }
+   ]
+  },
+  {
+   "id": "B56",
+   "group": "case",
+   "title": "Dashers / DoorDash Tasks",
+   "evidence": "Paid platform capture",
+   "when": "2026-03",
+   "documents": "DoorDash announced paid assignments to record tasks used in AI development. End buyers not disclosed. No link to a specific robot model established.",
+   "unknown": null,
+   "stage": "output",
+   "from": [
+    "usa"
+   ],
+   "to": [
+    "sf"
+   ],
+   "basis": "hq",
+   "placeNote": "US Dashers; DoorDash head office.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://about.doordash.com/en-us/news/introducing-doordash-tasks"
+    }
+   ]
+  },
+  {
+   "id": "B57",
+   "group": "case",
+   "title": "PaXini / Undisclosed overseas buyer",
+   "evidence": "Press-reported tactile data sale",
+   "when": "2026",
+   "documents": "Trade outlet reports a first cross-border commercial tactile deal. Buyer, pricing and supporting primary contract unavailable.",
+   "unknown": null,
+   "stage": "output",
+   "from": [
+    "shenzhen"
+   ],
+   "to": [],
+   "basis": "hq",
+   "placeNote": "Overseas buyer undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://autonews.gasgoo.com/articles/icv/embodied-intelligence-data-export-breaks-the-ice-paxini-secures-first-deal-2061439506564325377"
+    }
+   ]
+  },
+  {
+   "id": "B58",
+   "group": "case",
+   "title": "Telexistence / AEON Global SCM",
+   "evidence": "Signed deployment partnership",
+   "when": "2026-09 signed",
+   "documents": "Operational data included in model improvement loop; announced Dec 10. No standalone headcam license.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "tokyo"
+   ],
+   "to": [
+    "japan"
+   ],
+   "basis": "hq",
+   "placeNote": "Japanese retail logistics.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://tx-inc.com/en/blog/2026/12/10/12912/"
+    }
+   ]
+  },
+  {
+   "id": "B59",
+   "group": "case",
+   "title": "Telexistence / 7-Eleven Japan",
+   "evidence": "Development partnership",
+   "when": "2025-09",
+   "documents": "Named humanoid development relationship. Not proven store rollout.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "tokyo"
+   ],
+   "to": [
+    "tokyo"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://tx-inc.com/en/blog/2025/09/30/12542/"
+    }
+   ]
+  },
+  {
+   "id": "B60",
+   "group": "case",
+   "title": "Brain Corp and Tennant / Sam’s Club",
+   "evidence": "National deployment",
+   "when": "2022-10",
+   "documents": "Inventory sensors added to robotic floor scrubbers. Operational use, not a humanoid or a headcam training purchase.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "usa"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "US stores.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://corporate.walmart.com/about/samsclub/news/2022/10/20/sams-club-finalizes-national-deployment-of-inventory-scan-brain-corp-becomes-the-worlds-largest-supplier-of-robotic-inventory-scanners"
+    }
+   ]
+  },
+  {
+   "id": "B61",
+   "group": "case",
+   "title": "Encord and Cove Data / Undisclosed buyers",
+   "evidence": "Capture partnership and intake",
+   "when": "Current offer",
+   "documents": "Public partner page recruits footage and other data types including UMI, teleop, EMG and force. No named end buyer or disclosed signed intake contract on page.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "london"
+   ],
+   "to": [],
+   "basis": "hq",
+   "placeNote": "Buyers undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://encord.com/data-partners/"
+    }
+   ]
+  },
+  {
+   "id": "B62",
+   "group": "case",
+   "title": "Encord / Weave Robotics",
+   "evidence": "Buyer case study",
+   "when": "Undisclosed",
+   "documents": "Annotation and curation of Weave’s robot rollouts. Not sale of footage from worker headcams.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "london"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Head offices.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://encord.com/customers/weave-robotics/"
+    }
+   ]
+  },
+  {
+   "id": "B63",
+   "group": "case",
+   "title": "Weave Robotics / Undisclosed households",
+   "evidence": "First units announced",
+   "when": "2026",
+   "documents": "Isaac 0 stationary folding product uses human remote assistance for exceptions. First customer units claimed, not autonomous housework or named buyers.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "usa"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "US households; buyers unnamed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.weaverobotics.com/stories/isaac-0-announcement"
+    }
+   ]
+  },
+  {
+   "id": "B64",
+   "group": "case",
+   "title": "Diligent Robotics / Northwestern Medicine; ChristianaCare; Rochester General",
+   "evidence": "Named operating customers",
+   "when": "2026 source",
+   "documents": "Moxi transports items within hospitals, not nursing or personal care. No training-data license or nurse headcount claim.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "austin"
+   ],
+   "to": [
+    "chicago",
+    "wilmington",
+    "rochester"
+   ],
+   "basis": "site",
+   "placeNote": "Named hospital systems.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.diligentrobots.com/blog/serve-robotics-to-acquire-diligent-robotics-expandingphysical-ai-platform-beyond-the-sidewalk"
+    }
+   ]
+  },
+  {
+   "id": "B65",
+   "group": "case",
+   "title": "Diligent Robotics / Serve Robotics",
+   "evidence": "Closed acquisition",
+   "when": "2026-01",
+   "documents": "SEC reports USD 25.7M aggregate acquisition-date fair value; different basis from announced headline amount. Acquires operating business, not separately priced data.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "austin"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "hq",
+   "placeNote": "Acquisition.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000035/R10.htm"
+    }
+   ]
+  },
+  {
+   "id": "B66",
+   "group": "case",
+   "title": "Human Archive / Undisclosed buyers",
+   "evidence": "Field-reported collection",
+   "when": "2026-05",
+   "documents": "Reported pilot collection through service channels; USD 1/hr base reported by publication. Do not list unconfirmed startup talks as signed partnerships or infer final wage.",
+   "unknown": null,
+   "stage": "output",
+   "from": [],
+   "to": [],
+   "basis": null,
+   "placeNote": "Location not given in the record.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://techcrunch.com/2026/05/26/human-archive-taps-into-indias-services-startups-to-collect-data-for-physical-ai/"
+    }
+   ]
+  },
+  {
+   "id": "B67",
+   "group": "case",
+   "title": "Shift / MicroAGI / Undisclosed",
+   "evidence": "Historical reported pilot",
+   "when": "2026-05",
+   "documents": "Reports of free house-cleaning capture pilot. Current US operator terms exclude cleaning work. Do not report as live.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "usa"
+   ],
+   "to": [],
+   "basis": "hq",
+   "placeNote": "Historical pilot; US terms.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://arstechnica.com/ai/2026/05/robot-training-startup-will-send-humans-wearing-cameras-to-clean-your-home/"
+    }
+   ]
+  },
+  {
+   "id": "B68",
+   "group": "case",
+   "title": "Astro Robotics (Manila) / Telexistence",
+   "evidence": "Named offshore teleoperation",
+   "when": "2025",
+   "documents": "Manila staff supervise exceptions for Japanese robots; local field reporting and partner confirmation. Does not mean each operator intervenes in 50 robots at once or the jobs persist.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "manila"
+   ],
+   "to": [
+    "tokyo"
+   ],
+   "basis": "site",
+   "placeNote": "Manila operators, Japanese robots.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://restofworld.org/2025/philippines-offshoring-automation-tech-jobs/"
+    }
+   ]
+  },
+  {
+   "id": "B69",
+   "group": "case",
+   "title": "iMerit / Carbon Robotics",
+   "evidence": "Named labeling relationship",
+   "when": "Company case",
+   "documents": "Supplies annotated agricultural imagery for plant recognition. Not wearable footage or automated strawberry picking.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "india"
+   ],
+   "to": [
+    "seattle"
+   ],
+   "basis": "hq",
+   "placeNote": "iMerit annotation teams; Carbon Robotics in Seattle.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://imerit.ai/resources/blog/how-laser-weeding-ai-learned-to-see-every-crop-and-weed/"
+    }
+   ]
+  },
+  {
+   "id": "B70",
+   "group": "case",
+   "title": "Config and Skild AI / LG CNS",
+   "evidence": "Industrial adaptation partnerships",
+   "when": "2026",
+   "documents": "LG CNS names partners working on industrial robot intelligence. Not license of Hanoi data or named worksite provenance.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "hanoi"
+   ],
+   "to": [
+    "seoul"
+   ],
+   "basis": "site",
+   "placeNote": "Config captures in Hanoi; LG CNS is in Seoul.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.lgcns.com/kr/newsroom/press/detail.rx-2604-1"
+    }
+   ]
+  },
+  {
+   "id": "B71",
+   "group": "case",
+   "title": "Boston Dynamics / Hyundai",
+   "evidence": "Training and industrial application site",
+   "when": "2026-09",
+   "documents": "Application center for task training and validation at Hyundai Metaplant America. A local industrial partnership, not purchase of low-wage human footage.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [
+    "bedford"
+   ],
+   "to": [
+    "ellabell"
+   ],
+   "basis": "site",
+   "placeNote": "Hyundai Metaplant America is named.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks"
+    }
+   ]
+  },
+  {
+   "id": "B72",
+   "group": "case",
+   "title": "Siemens / Jack Technology",
+   "evidence": "Industrial software relationship",
+   "when": "2026-06",
+   "documents": "Digital engineering adopted by Asian sewing-machine producer. Not a headcam or license deal; relevant to supplier competitiveness.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [
+    "germany"
+   ],
+   "to": [
+    "taizhou"
+   ],
+   "basis": "hq",
+   "placeNote": "Jack Technology head office.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://news.siemens.com/es-es/siemens-jack-technology/"
+    }
+   ]
+  },
+  {
+   "id": "B73",
+   "group": "case",
+   "title": "Hugging Face / Pollen Robotics",
+   "evidence": "Acquisition",
+   "when": "2025-04",
+   "documents": "Reachy hardware, LeRobot and teleop ecosystem. Terms not disclosed, not a data-only deal.",
+   "unknown": null,
+   "stage": "deal",
+   "from": [],
+   "to": [
+    "bordeaux"
+   ],
+   "basis": "hq",
+   "placeNote": "Pollen Robotics is in Bordeaux.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition"
+    }
+   ]
+  },
+  {
+   "id": "B74",
+   "group": "case",
+   "title": "Avatar Robotics / Undisclosed warehouse operator",
+   "evidence": "Vendor-reported pilot expansion",
+   "when": "2026-08",
+   "documents": "Distributed human remote operators; vendor reports expansion after pilot. No named buyer, deployment count or durable labor savings established.",
+   "unknown": null,
+   "stage": "operating",
+   "from": [],
+   "to": [],
+   "basis": null,
+   "placeNote": "Warehouse operator undisclosed.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.prnewswire.com/news-releases/avatar-robotics-raises-6-5-million-seed-to-build-the-unlimited-industrial-workforce-302843349.html"
+    }
+   ]
+  },
+  {
+   "id": "B75",
+   "group": "case",
+   "title": "iRobot via Scale AI / Venezuelan annotation contractors",
+   "evidence": "Field-reported historical chain",
+   "when": "2022–23",
+   "documents": "Research reporting tracks sensitive prototype footage through annotation and a privacy incident. Not a claim about all consumer vacuums. iRobot said disclosure violated NDA; provider contract later terminated.",
+   "unknown": null,
+   "stage": "outcomes",
+   "from": [
+    "venezuela"
+   ],
+   "to": [
+    "bedford"
+   ],
+   "basis": "site",
+   "placeNote": "Annotation contractors in Venezuela; iRobot head office.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.technologyreview.com/2022/12/19/1065306/roomba-irobot-robot-vacuums-artificial-intelligence-training-data-privacy/"
+    }
+   ]
+  },
+  {
+   "id": "B76",
+   "group": "case",
+   "title": "Unnamed California grower / Synphony",
+   "evidence": "Reported agricultural pilot",
+   "when": "2026-08",
+   "documents": "YC profile reports grower relationships. Separate press reporting describes glove-based collection. No named payer or deployment claim; separate from Carbon Robotics.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "california"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": "Unnamed California grower.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://www.ycombinator.com/companies/synphony"
+    }
+   ]
+  },
+  {
+   "id": "B77",
+   "group": "case",
+   "title": "Pronto; Verified; Snabbit; Urban Company / Downstream labs unverified",
+   "evidence": "Press-reported pilots and responses",
+   "when": "2026",
+   "documents": "Press reports Pronto/Verified capture pilots; Snabbit described controlled test, Urban Company declined home capture. No blanket Indian home-platform partnership or PI procurement confirmation.",
+   "unknown": null,
+   "stage": "offer",
+   "from": [
+    "india"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": "Indian home-service platforms.",
+   "sources": [
+    {
+     "label": "Source",
+     "url": "https://inc42.com/buzz/meity-reviews-house-help-platforms-data-collection-process-for-physical-ai-training/"
+    }
+   ]
+  },
+  {
+   "id": "A01",
+   "group": "case",
+   "title": "Flipside / Nexscient / Undisclosed US robotics AI customer",
+   "evidence": "Accepted and paid, issuer-reported",
+   "when": "Jan–Aug 2026",
+   "documents": "28,000+ hours of first-person household video collected and annotated. Two-person pilot became a network of 600+ contributors.",
+   "unknown": "No name, fees, worker pay, full-time jobs or downstream rollout verified.",
+   "stage": "output",
+   "from": [
+    "manila"
+   ],
+   "to": [
+    "usa"
+   ],
+   "basis": "site",
+   "placeNote": "Metro Manila homes; US buyer undisclosed.",
+   "sources": [
+    {
+     "label": "SEC exhibit",
+     "url": "https://www.sec.gov/Archives/edgar/data/1976663/000147793226007366/nexscient_ex991.htm"
+    },
+    {
+     "label": "Business history",
+     "url": "https://flipside.ai/our-story"
+    }
+   ],
+   "supplier": "Flipside / Nexscient",
+   "buyer": "Undisclosed US robotics AI customer",
+   "geography": "Philippines → US"
+  },
+  {
+   "id": "A02",
+   "group": "case",
+   "title": "Henan Zhongcheng Information Technology / Xinzheng Guangying Intelligent Industry Development",
+   "evidence": "Signed capture-center contract, issuer filing",
+   "when": "Jul 2026",
+   "documents": "36 months from actual first order. Raw capture, video and reviewed/annotated data. Monthly costs and management fees plus incentive tied to quarterly accepted data.",
+   "unknown": "Earlier bid was CNY 83.123m per year. Signed disclosure describes settlement on actuals, not a guaranteed amount paid or a dataset-only price.",
+   "stage": "deal",
+   "from": [
+    "xinzheng"
+   ],
+   "to": [
+    "xinzheng"
+   ],
+   "basis": "site",
+   "placeNote": "Xinzheng capture centre.",
+   "sources": [
+    {
+     "label": "Signed disclosure",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-07-16/1225428006.PDF"
+    },
+    {
+     "label": "Earlier award",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225267068.PDF"
+    }
+   ],
+   "supplier": "Henan Zhongcheng Information Technology",
+   "buyer": "Xinzheng Guangying Intelligent Industry Development",
+   "geography": "China / Henan"
+  },
+  {
+   "id": "A03",
+   "group": "case",
+   "title": "Shenzhen Huayun Zhongsheng Technology / Greater Bay Area Digital Economy Research Institute (IDEA)",
+   "evidence": "Published buyer award",
+   "when": "Jul 2026",
+   "documents": "CNY 2,946,240 awarded for one year of embodied-intelligence data collection services. CNY 3.36m tender ceiling.",
+   "unknown": "No public count of hours, payment, modality, worker wages or downstream lab.",
+   "stage": "deal",
+   "from": [
+    "shenzhen"
+   ],
+   "to": [
+    "shenzhen"
+   ],
+   "basis": "site",
+   "placeNote": "Shenzhen buyer award.",
+   "sources": [
+    {
+     "label": "Buyer award",
+     "url": "https://www.idea.edu.cn/news/11549.html"
+    },
+    {
+     "label": "Original tender",
+     "url": "https://www.idea.edu.cn/news/11545.html"
+    }
+   ],
+   "supplier": "Shenzhen Huayun Zhongsheng Technology",
+   "buyer": "Greater Bay Area Digital Economy Research Institute (IDEA)",
+   "geography": "China / Shenzhen"
+  },
+  {
+   "id": "A04",
+   "group": "case",
+   "title": "Suzhou Heshujü Information Technology / Suzhou Intelligent Robot Technology Development",
+   "evidence": "Published service award (mirror)",
+   "when": "May 2026",
+   "documents": "CNY 5,097,204 for 365 days of on-site staffing, capture and quality monitoring.",
+   "unknown": "No hours or worker pay. A separately co-registered inspection dataset is not established as the contract deliverable.",
+   "stage": "deal",
+   "from": [
+    "suzhou"
+   ],
+   "to": [
+    "suzhou"
+   ],
+   "basis": "site",
+   "placeNote": "Suzhou on-site service.",
+   "sources": [
+    {
+     "label": "Award notice",
+     "url": "https://www.yfbzb.com/winbid/detail/20260506_594484076.html"
+    },
+    {
+     "label": "City cross-check",
+     "url": "https://www.suzhou.gov.cn/szsrmzf/qxkx/202604/47cf11b77cea464b8f0958ab00da36a0.shtml"
+    }
+   ],
+   "supplier": "Suzhou Heshujü Information Technology",
+   "buyer": "Suzhou Intelligent Robot Technology Development",
+   "geography": "China / Suzhou"
+  },
+  {
+   "id": "A05",
+   "group": "case",
+   "title": "AGIBOT / Omnipresent Robotics (Hyperscale Data)",
+   "evidence": "Filed hardware and collection agreement",
+   "when": "May 2026",
+   "documents": "Up to 143 products and US$13.4m subject to purchase orders. Omnipresent owns US operating data from creation and can sublicense; AGIBOT has no automatic data access, training rights or revenue share.",
+   "unknown": "Hardware ceiling, not money spent or a data license. No downstream buyer or worker outcome.",
+   "stage": "deal",
+   "from": [
+    "shanghai"
+   ],
+   "to": [
+    "michigan"
+   ],
+   "basis": "site",
+   "placeNote": "US operation in Michigan; AGIBOT head office.",
+   "sources": [
+    {
+     "label": "SEC appendix §3",
+     "url": "https://www.sec.gov/Archives/edgar/data/896493/000121465926005936/ex10_1.htm"
+    },
+    {
+     "label": "8-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/896493/000121465926005936/hd5112608k.htm"
+    }
+   ],
+   "supplier": "AGIBOT",
+   "buyer": "Omnipresent Robotics (Hyperscale Data)",
+   "geography": "US / Michigan"
+  },
+  {
+   "id": "A06",
+   "group": "case",
+   "title": "Supplier not verified / Guangzhou Urban Investment Low-Altitude Technology",
+   "evidence": "Tender, no award verified",
+   "when": "Dec 2026",
+   "documents": "10,000 accepted handheld-gripper data hours. CNY 1.5m ceiling implies CNY 150 per accepted hour for bundled production, capture and labeling.",
+   "unknown": "A budget ceiling, not a sale, observed price, or worker wage.",
+   "stage": "offer",
+   "from": [
+    "guangzhou"
+   ],
+   "to": [
+    "guangzhou"
+   ],
+   "basis": "site",
+   "placeNote": "Guangzhou tender.",
+   "sources": [
+    {
+     "label": "Tender §§IV–VI",
+     "url": "https://www.yfbzb.com/inviteBid/detail/20261211_656280485.html"
+    }
+   ],
+   "supplier": "Supplier not verified",
+   "buyer": "Guangzhou Urban Investment Low-Altitude Technology",
+   "geography": "China / Guangzhou"
+  },
+  {
+   "id": "A07",
+   "group": "case",
+   "title": "Zigong Data Co. / Wuxi Youqi Intelligent",
+   "evidence": "Data order, regional reporting",
+   "when": "Jul 2026",
+   "documents": "300 records of robotic trimming of blow-molded automotive parts. Vision, trajectories, force control and annotations.",
+   "unknown": "No price or acceptance receipt; facility's fleet is not buyer deployment.",
+   "stage": "output",
+   "from": [
+    "zigong"
+   ],
+   "to": [
+    "wuxi"
+   ],
+   "basis": "site",
+   "placeNote": "Sichuan supplier, Jiangsu buyer.",
+   "sources": [
+    {
+     "label": "Original report",
+     "url": "https://finance.sina.com.cn/jjxw/2026-07-31/doc-iniktkaz4358158.shtml"
+    },
+    {
+     "label": "Site follow-up",
+     "url": "https://sichuan.scol.com.cn/ggxw/202608/83311275.html"
+    }
+   ],
+   "supplier": "Zigong Data Co.",
+   "buyer": "Wuxi Youqi Intelligent",
+   "geography": "China / Sichuan → Jiangsu"
+  },
+  {
+   "id": "A08",
+   "group": "case",
+   "title": "SpeechOcean / AgiBot",
+   "evidence": "Named order, supplier Q&A",
+   "when": "2026",
+   "documents": "Real-robot teleoperation. Supplier says scale rose from over 100 bodies to several hundred; 1,000 is a target.",
+   "unknown": "Scale of capture hardware is not deliveries, FTEs or contract value. Distinct from Hubei→AgiBot sale.",
+   "stage": "deal",
+   "from": [
+    "beijing"
+   ],
+   "to": [
+    "shanghai"
+   ],
+   "basis": "hq",
+   "placeNote": "SpeechOcean and AgiBot head offices.",
+   "sources": [
+    {
+     "label": "Investor Q&A",
+     "url": "https://basic.10jqka.com.cn/688787/event.html"
+    },
+    {
+     "label": "Issuer Q3 report",
+     "url": "https://static.cninfo.com.cn/finalpage/2026-10-31/1225646615.PDF#page=4"
+    }
+   ],
+   "supplier": "SpeechOcean",
+   "buyer": "AgiBot",
+   "geography": "China"
+  },
+  {
+   "id": "A09",
+   "group": "case",
+   "title": "SpeechOcean / Jijia Shijie",
+   "evidence": "Named collaboration, supplier Q&A",
+   "when": "2026",
+   "documents": "Real-robot teleoperation collaboration reported; first-person video expansion discussed.",
+   "unknown": "No verified commercial terms, pay, accepted volume or deployment.",
+   "stage": "deal",
+   "from": [
+    "beijing"
+   ],
+   "to": [
+    "china"
+   ],
+   "basis": "hq",
+   "placeNote": "SpeechOcean head office.",
+   "sources": [
+    {
+     "label": "Investor Q&A",
+     "url": "https://basic.10jqka.com.cn/688787/event.html"
+    }
+   ],
+   "supplier": "SpeechOcean",
+   "buyer": "极佳视界",
+   "geography": "China"
+  },
+  {
+   "id": "A10",
+   "group": "case",
+   "title": "coScene / Unitree / Shanghai Technology Exchange / Undisclosed overseas buyer (coScene relationship)",
+   "evidence": "Site confirmed; overseas contract reported",
+   "when": "Aug–Oct 2026",
+   "documents": "Media report over CNY 200m and roughly 300,000 real-robot data hours; separate report describes earliest tranche of 1,000+ accepted hours.",
+   "unknown": "Not a paid/delivered total, unit rate or named buyer. Unitree is a collection-site partner.",
+   "stage": "deal",
+   "from": [
+    "shanghai"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": "Shanghai collection site; overseas buyer undisclosed.",
+   "sources": [
+    {
+     "label": "District site report",
+     "url": "https://yptimes.shyp.gov.cn/html/2026-08/18/content_9399_19794503.htm"
+    },
+    {
+     "label": "Contract reporting",
+     "url": "https://www.jiemian.com/article/15189340.html"
+    }
+   ],
+   "supplier": "coScene / Unitree / Shanghai Technology Exchange",
+   "buyer": "Undisclosed overseas buyer (coScene relationship)",
+   "geography": "China / Shanghai → overseas"
+  },
+  {
+   "id": "A11",
+   "group": "case",
+   "title": "Jiangsu Mobile Information System Integration / Suzhou Intelligent Robot Technology Development",
+   "evidence": "Published equipment award",
+   "when": "Sep 2026",
+   "documents": "CNY 7,165,115 for capture infrastructure and computing network, including 30 non-robot capture setups and two validation arms.",
+   "unknown": "Equipment award, not output hours, dataset license, wages or May staffing award.",
+   "stage": "deal",
+   "from": [
+    "suzhou"
+   ],
+   "to": [
+    "suzhou"
+   ],
+   "basis": "site",
+   "placeNote": "Suzhou equipment award.",
+   "sources": [
+    {
+     "label": "City award",
+     "url": "https://ggzy.suzhou.gov.cn/jyxx/003034/003034003/20260918/9ba39658-5bb0-40ac-afd0-69ef8a673daa.html"
+    }
+   ],
+   "supplier": "Jiangsu Mobile Information System Integration",
+   "buyer": "Suzhou Intelligent Robot Technology Development",
+   "geography": "China / Suzhou"
+  },
+  {
+   "id": "A12",
+   "group": "case",
+   "title": "Supplier not verified / Fujian Special Equipment Inspection and Research Institute",
+   "evidence": "Tender, no award verified",
+   "when": "Dec 2026",
+   "documents": "Robot-arm, simulation and public-source data for industrial control tasks. Tender asks for episode provenance, raw materials and project IP.",
+   "unknown": "Proposed terms, not executed transfer; no title to third-party inputs inferred.",
+   "stage": "offer",
+   "from": [
+    "fuzhou"
+   ],
+   "to": [
+    "fuzhou"
+   ],
+   "basis": "site",
+   "placeNote": "Fuzhou tender.",
+   "sources": [
+    {
+     "label": "Tender §§V–IX",
+     "url": "https://www.yfbzb.com/inviteBid/detail/20261207_654868517.html"
+    }
+   ],
+   "supplier": "Supplier not verified",
+   "buyer": "Fujian Special Equipment Inspection and Research Institute",
+   "geography": "China / Fuzhou"
+  },
+  {
+   "id": "A13",
+   "group": "case",
+   "title": "JD.com and Suqian partners / Domestic collection program",
+   "evidence": "Public target",
+   "when": "2026",
+   "documents": "Two-year goal of 10m first-person hours; public plan cites internal and external participants.",
+   "unknown": "Targets, not deliveries, employment, fees or a third-party sale.",
+   "stage": "offer",
+   "from": [
+    "suqian"
+   ],
+   "to": [
+    "suqian"
+   ],
+   "basis": "site",
+   "placeNote": "Suqian programme.",
+   "sources": [
+    {
+     "label": "Government report",
+     "url": "https://zjic.zj.gov.cn/ywdh/cyfz/202606/t20260617_24122915.shtml"
+    },
+    {
+     "label": "People’s Daily",
+     "url": "https://paper.people.com.cn/rmrb/pc/content/202609/09/content_30180018.html"
+    }
+   ],
+   "supplier": "JD.com and Suqian partners",
+   "buyer": "Domestic collection program",
+   "geography": "China / Jiangsu"
+  },
+  {
+   "id": "A14",
+   "group": "case",
+   "title": "LG Electronics and research partners / M.AX Alliance robotics participants",
+   "evidence": "Government-backed factory opened",
+   "when": "Dec 2026",
+   "documents": "60,000 robot-motion hours targeted by 2030. Nine sectors and 30 processes; data intended free to participating organizations.",
+   "unknown": "Targets and intended availability, not deliveries, cash sales or promised labor growth. Separate from LG CNS projects.",
+   "stage": "offer",
+   "from": [
+    "seoul"
+   ],
+   "to": [
+    "korea"
+   ],
+   "basis": "site",
+   "placeNote": "Seoul factory; alliance members across Korea.",
+   "sources": [
+    {
+     "label": "Industry ministry",
+     "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172489/view"
+    }
+   ],
+   "supplier": "LG Electronics and research partners",
+   "buyer": "M.AX Alliance robotics participants",
+   "geography": "South Korea / Seoul"
+  },
+  {
+   "id": "A15",
+   "group": "case",
+   "title": "Manufacturer and AI consortia / South Korea industry ministry / KEIT",
+   "evidence": "Public research program",
+   "when": "Apr–Oct 2026",
+   "documents": "Ministry reports KRW 48bn across 30 projects and 78 master technicians. Research allowances budgeted; model and data supplied for possible reuse with separate consent forms.",
+   "unknown": "Funding is not individual disbursement, paid royalties or a purchase of workers’ rights.",
+   "stage": "offer",
+   "from": [
+    "korea"
+   ],
+   "to": [
+    "korea"
+   ],
+   "basis": "site",
+   "placeNote": "National programme.",
+   "sources": [
+    {
+     "label": "Ministry response",
+     "url": "https://www.motir.go.kr/kor/article/ATCLe0854704d/172279/view?mno=&pageIndex=1"
+    },
+    {
+     "label": "Public call",
+     "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=021075"
+    }
+   ],
+   "supplier": "Manufacturer and AI consortia",
+   "buyer": "South Korea industry ministry / KEIT",
+   "geography": "South Korea"
+  },
+  {
+   "id": "A16",
+   "group": "case",
+   "title": "Lotte Hotels & Resorts / RLWRLD",
+   "evidence": "Observed capture / partner case",
+   "when": "May 2026",
+   "documents": "Banquet workers demonstrate napkin folding and glassware handling. AWS describes a dedicated on-site lab.",
+   "unknown": "No paid license, multi-year signing, staff cuts or downstream production verified.",
+   "stage": "output",
+   "from": [
+    "seoul"
+   ],
+   "to": [
+    "seoul"
+   ],
+   "basis": "site",
+   "placeNote": "Lotte Hotel Seoul.",
+   "sources": [
+    {
+     "label": "Field reporting",
+     "url": "https://apnews.com/article/south-korea-ai-robots-rlwrld-c3e00f5264e109b8b767559e9e09c3dc"
+    },
+    {
+     "label": "AWS case",
+     "url": "https://aws.amazon.com/blogs/physical-ai/putting-dexterous-robots-to-work-how-rlwrld-builds-physical-ai-with-aws/"
+    }
+   ],
+   "supplier": "Lotte Hotels & Resorts",
+   "buyer": "RLWRLD",
+   "geography": "South Korea / Seoul"
+  },
+  {
+   "id": "A17",
+   "group": "case",
+   "title": "CJ Logistics / RLWRLD",
+   "evidence": "MoU and joint development",
+   "when": "Nov 2025–Sep 2026",
+   "documents": "Operating sites and data for robot model. Latest expansion describes grasping, handling, and parcel sorting.",
+   "unknown": "No fee, paid hours or labor impact. Separate operating filler robots are not credited to this model.",
+   "stage": "deal",
+   "from": [
+    "korea"
+   ],
+   "to": [
+    "seoul"
+   ],
+   "basis": "site",
+   "placeNote": "CJ Logistics sites in Korea.",
+   "sources": [
+    {
+     "label": "CJ expansion",
+     "url": "https://cjlogistics.com/ko/newsroom/news/NR_00001393"
+    },
+    {
+     "label": "CJ original",
+     "url": "https://cjlogistics.com/ko/newsroom/news/NR_00001303"
+    }
+   ],
+   "supplier": "CJ Logistics",
+   "buyer": "RLWRLD",
+   "geography": "South Korea"
+  },
+  {
+   "id": "A18",
+   "group": "case",
+   "title": "Lawson staff / RLWRLD",
+   "evidence": "Capture reported",
+   "when": "May 2026",
+   "documents": "Shelf and food-display motions recorded according to field reporting; similar applications in partner case.",
+   "unknown": "No signed Lawson data terms or deployment, and not the FamilyMart project.",
+   "stage": "output",
+   "from": [
+    "japan"
+   ],
+   "to": [
+    "seoul"
+   ],
+   "basis": "site",
+   "placeNote": "Lawson stores in Japan; RLWRLD in Seoul.",
+   "sources": [
+    {
+     "label": "Field reporting",
+     "url": "https://apnews.com/article/south-korea-ai-robots-rlwrld-c3e00f5264e109b8b767559e9e09c3dc"
+    },
+    {
+     "label": "AWS case",
+     "url": "https://aws.amazon.com/blogs/physical-ai/putting-dexterous-robots-to-work-how-rlwrld-builds-physical-ai-with-aws/"
+    }
+   ],
+   "supplier": "Lawson staff",
+   "buyer": "RLWRLD",
+   "geography": "Japan"
+  },
+  {
+   "id": "A19",
+   "group": "case",
+   "title": "Instawork / market vendors / Ultimate buyer not disclosed",
+   "evidence": "Field capture; directory update",
+   "when": "Jun 2026",
+   "documents": "Vendors wore cameras during their daily work; workers reported pay changed quickly and Instawork confirmed the program.",
+   "unknown": "No validated average rate, downstream buyer or job loss. Extends an existing supplier listing, not another supplier.",
+   "stage": "output",
+   "from": [
+    "bengaluru"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": "Bengaluru market vendors.",
+   "sources": [
+    {
+     "label": "Field reporting",
+     "url": "https://www.thenewsminute.com/karnataka/bengaluru-market-vendors-hired-to-train-ai-robots-that-could-replace-them"
+    }
+   ],
+   "supplier": "Instawork / market vendors",
+   "buyer": "Ultimate buyer not disclosed",
+   "geography": "India / Bengaluru"
+  },
+  {
+   "id": "A20",
+   "group": "case",
+   "title": "Unitree / MindForge",
+   "evidence": "Hardware negative control",
+   "when": "Nov 2026",
+   "documents": "Issuer reports buying equipment and testing lab demonstrations; it describes a distinct plan for commercial asset licensing.",
+   "unknown": "Issuer reported no such licenses or continuous production deployments. Hardware purchase is not data procurement.",
+   "stage": "deal",
+   "from": [
+    "hangzhou"
+   ],
+   "to": [],
+   "basis": "hq",
+   "placeNote": "Unitree head office; hardware only.",
+   "sources": [
+    {
+     "label": "SEC 20-F Item 4.B",
+     "url": "https://www.sec.gov/Archives/edgar/data/1888525/000121390026112533/ea0306456-20f_mindforge.htm"
+    }
+   ],
+   "supplier": "Unitree",
+   "buyer": "MindForge",
+   "geography": "China"
+  },
+  {
+   "id": "L01",
+   "group": "labor",
+   "title": "Project Robotina",
+   "evidence": "Worker's firsthand report",
+   "when": null,
+   "where": "Chile / household recording",
+   "documents": "Advertised pay fell from US$3 to US$2 per accepted hour. Setup, retakes and uploads consumed unpaid time in the author’s account.",
+   "unknown": "One account, not a representative rate. No evidence that rejected footage was resold.",
+   "stage": "outcomes",
+   "from": [
+    "chile"
+   ],
+   "to": [],
+   "basis": "study",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Worker report, p. 17",
+     "url": "https://data-workers.org/wp-content/uploads/2026/11/Translation_Gana-dinero-grabando-tu-rutina-diaria_-Proyecto-Robotina-y-el-trabajo-de-datos-para-la-IA-de-robotica-domestica_ANNEX.pdf#page=17"
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "group": "labor",
+   "title": "Chhina and Kapoor",
+   "evidence": "Randomized disclosure experiment",
+   "when": null,
+   "where": "India / Delhi NCR manufacturing",
+   "documents": "Workers asked for ₹209/day more above a ₹229/day baseline for a hypothetical employer offer when told the recordings would train automation.",
+   "unknown": "Stated compensation, not cash paid. Sample is not nationally representative; refusal and anticipated retaliation are not observed firings.",
+   "stage": "outcomes",
+   "from": [
+    "delhi"
+   ],
+   "to": [],
+   "basis": "study",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Paper, Table 2",
+     "url": "https://varun-kz.github.io/assets/papers/automation_bargain.pdf"
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "group": "labor",
+   "title": "Telexistence / Astro / FamilyMart",
+   "evidence": "Deployment and groundwork for rollout",
+   "when": null,
+   "where": "Philippines → Japan / convenience retail",
+   "documents": "Manila operators recover exceptions. Telexistence says interventions generate training data. FamilyMart plans broader rollout starting January 2027.",
+   "unknown": "Existing case, updated. No published paid hours per 1,000 successes, Manila time series or store-level payroll change.",
+   "stage": "outcomes",
+   "from": [
+    "manila"
+   ],
+   "to": [
+    "tokyo"
+   ],
+   "basis": "site",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Japanese issuer release",
+     "url": "https://tx-inc.com/en/blog/2026/11/19/12836/"
+    },
+    {
+     "label": "Manila field reporting",
+     "url": "https://restofworld.org/2025/philippines-offshoring-automation-tech-jobs/"
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "group": "labor",
+   "title": "Kroger / Ocado",
+   "evidence": "Actual site closures",
+   "when": null,
+   "where": "US / automated grocery fulfillment",
+   "documents": "Groveland employer notice lists 943, including 452 delivery drivers and 332 personal shoppers. Filing reports about US$350m payment to terminate some Ocado agreements.",
+   "unknown": "Loss of complementary jobs when a site closes. Not displacement at installation or a data purchase. Notice count is not final payroll.",
+   "stage": "outcomes",
+   "from": [
+    "groveland"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Kroger 10-K note 19",
+     "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926037723/R28.htm"
+    },
+    {
+     "label": "City notice packet",
+     "url": "https://groveland-fl.gov/AgendaCenter/ViewFile/Agenda/_01202026-1400#page=70"
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "group": "labor",
+   "title": "Woolworths / Vanderlande",
+   "evidence": "Worker follow-up survey",
+   "when": null,
+   "where": "Australia / fulfillment",
+   "documents": "Mean take-home pay for employed respondents fell from A$2,064 to A$840/fortnight after old-site closure. No follow-up respondent worked at the new location.",
+   "unknown": "About 680 affected; 160 initially surveyed and 64 follow-up responses. Selection, work hours and pandemic matter. Do not infer net job loss from headcounts across sites.",
+   "stage": "outcomes",
+   "from": [
+    "melbourne"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Worker study, pp. 21–22",
+     "url": "https://media.unitedworkers.org.au/uploads/2021/07/Automation-Job-Loss-Insecure-Work-report-UWU-and-ACU.pdf"
+    },
+    {
+     "label": "ASX notice p. 2",
+     "url": "https://announcements.asx.com.au/asxpdf/20150610/pdf/42z3fd655hkx75.pdf#page=2"
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "group": "labor",
+   "title": "Stapleton and Webb",
+   "evidence": "Historical firm study",
+   "when": null,
+   "where": "Spain / manufacturing trade, 1990–2016",
+   "documents": "Robot adopters expanded production and sourced more from lower-income countries, mainly by entering offshoring.",
+   "unknown": "Contrary to inevitable reshoring. Own-firm employment effects were weak and not robust; no humanoid or migration forecast.",
+   "stage": "outcomes",
+   "from": [
+    "spain"
+   ],
+   "to": [],
+   "basis": "study",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Research Policy",
+     "url": "https://doi.org/10.1016/j.respol.2026.105472"
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "group": "labor",
+   "title": "Kugler, Kugler and Rodrigo",
+   "evidence": "Historical worker study",
+   "when": null,
+   "where": "Colombia / export exposure, 2008–2016",
+   "documents": "US robot exposure lowered Colombian formal workers’ cumulative earnings; high-versus-low exposure gap roughly 10% of initial annual pay cumulatively.",
+   "unknown": "Not an annual 10% wage cut. Foreign demand effect, not domestic adoption or modern cross-border training.",
+   "stage": "outcomes",
+   "from": [
+    "colombia"
+   ],
+   "to": [],
+   "basis": "study",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "European Economic Review",
+     "url": "https://doi.org/10.1016/j.euroecorev.2026.105373"
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "group": "labor",
+   "title": "Calì and Presidente",
+   "evidence": "Historical domestic-adoption study",
+   "when": null,
+   "where": "Indonesia / manufacturing, 2008–2015",
+   "documents": "Domestic robot adoption was associated with employment gains in the study period.",
+   "unknown": "Not a finding about export jobs exposed to adoption abroad or projected humanoid effects.",
+   "stage": "outcomes",
+   "from": [
+    "indonesia"
+   ],
+   "to": [],
+   "basis": "study",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Labour Economics",
+     "url": "https://doi.org/10.1016/j.labeco.2025.102731"
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "group": "labor",
+   "title": "Galassi and MacKenzie",
+   "evidence": "Matched owner-worker-firm study",
+   "when": null,
+   "where": "Canada / private manufacturing, 2002–2018",
+   "documents": "Adopting firms grew non-owner jobs and payroll. Non-owner labor share rose an estimated 1.4 pp, while owner share fell 1.7 pp. Owners mainly gained via salary.",
+   "unknown": "Within-adopter outcomes, not economy-wide jobs or royalties. Conventional payroll includes owner wages.",
+   "stage": "outcomes",
+   "from": [
+    "canada"
+   ],
+   "to": [],
+   "basis": "study",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Bank of Canada staff paper",
+     "url": "https://www.bankofcanada.ca/2026/09/staff-working-paper-2026-34/"
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "group": "labor",
+   "title": "USDA ERS",
+   "evidence": "Cross-sectional unit labor cost",
+   "when": null,
+   "where": "US / dairy, 2021 survey",
+   "documents": "For 50–149 cows, unpaid labor expense per cwt was US$5.30 for adopters versus US$9.22 otherwise; paid cost difference not statistically significant. At 150–499 cows, paid cost was US$1.17 versus US$2.10.",
+   "unknown": "Unpaid time is valued, not wages owed. Selection confounds causality; output denominator is milk, not jobs.",
+   "stage": "outcomes",
+   "from": [
+    "usa"
+   ],
+   "to": [],
+   "basis": "study",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "USDA comparison",
+     "url": "https://www.ers.usda.gov/data-products/charts-of-note/114160"
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "group": "labor",
+   "title": "Lee, Iizuka and Eggleston",
+   "evidence": "Facility panel",
+   "when": null,
+   "where": "Japan / care, 2020–2022",
+   "documents": "Robot adoption associated with more retention and employment, especially monitoring robots and non-regular carers; time reallocated to human-facing tasks.",
+   "unknown": "Observational two-wave panel, not a causal effect or reduced migration.",
+   "stage": "outcomes",
+   "from": [
+    "japan"
+   ],
+   "to": [],
+   "basis": "study",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "Labour Economics paper",
+     "url": "https://www.sciencedirect.com/science/article/pii/S0927537124001623"
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "group": "labor",
+   "title": "Las Vegas Culinary Union",
+   "evidence": "Worker-data governance comparator",
+   "when": null,
+   "where": "US / hotel housekeeping",
+   "documents": "Union used backend routing records to test workload caps. Contract included protections around third-party data sharing and technology displacement.",
+   "unknown": "Algorithmic management, not a robot-training deal. Shows what worker access to records can enable.",
+   "stage": "outcomes",
+   "from": [
+    "las-vegas"
+   ],
+   "to": [],
+   "basis": "site",
+   "placeNote": null,
+   "sources": [
+    {
+     "label": "ILO working paper, p. 54",
+     "url": "https://www.ilo.org/sites/default/files/2025-07/wp144_web.pdf#page=54"
+    }
+   ]
+  }
+ ],
+ "rights": [
+  {
+   "id": "P01",
+   "title": "Shift",
+   "relation": "Clarifies original Pay and terms row",
+   "documents": "Direct seller grant begins after purchase. Partner-linked workers grant a 10-year sublicensable license at upload through their partner. Already trained models can survive the licence.",
+   "unknown": "The partner determines worker-facing pay; rejected clips do not count toward reporting to the partner. Do not infer that rejected footage is resold.",
+   "sources": [
+    {
+     "label": "Operator terms §§5–7",
+     "url": "https://joinshift.com/en-US/operator-terms/"
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "title": "Claru",
+   "relation": "Clarifies original Pay and terms row",
+   "documents": "Broad rights on accepted footage include sublicensing and model training. §4A.7 limits external licensing of rejected/unpaid footage except specified narrow purposes.",
+   "unknown": "Contract wording is not proof of compliance or royalties; do not equate accepted and rejected rights.",
+   "sources": [
+    {
+     "label": "Terms §4A",
+     "url": "https://claru.ai/terms"
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "title": "Wearable Devices / Encord",
+   "relation": "Extends existing Deal map row",
+   "documents": "SEC exhibit specifies processed-output rights and per-qualifying-hour revenue sharing for the device supplier.",
+   "unknown": "The device partner’s share is not worker pay, headline hardware revenue, or proof of license volumes.",
+   "sources": [
+    {
+     "label": "SEC Form 6-K",
+     "url": "https://www.sec.gov/Archives/edgar/data/1887673/000121390026111505/ea0309360-6k_wearable.htm"
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "title": "Flipside / TaskAlpha Orion",
+   "relation": "Separate from the 28,000-hour contract",
+   "documents": "An October listing offered US$3.60 per approved hour. Contributors supplied their own phones and the client decided acceptance. No contributor annotation for Orion.",
+   "unknown": "Recruiting quote, not effective pay, the earlier order’s rate, or a buyer price.",
+   "sources": [
+    {
+     "label": "Project registry",
+     "url": "https://taskalpha.io/projects"
+    },
+    {
+     "label": "Recruitment listing",
+     "url": "https://www.glassdoor.co.in/job-listing/data-collector-flipside-philippines-JV_KO0%2C14_KE15%2C35.htm?jl=1010301982010"
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "title": "TaskAlpha Vega",
+   "relation": "Catalogue, not sold footage",
+   "documents": "Project registry describes capture for a supplier-owned video catalogue offered for licensing.",
+   "unknown": "Don’t merge with client-specific Orion or with the finished, issuer-reported Flipside household order.",
+   "sources": [
+    {
+     "label": "Project registry",
+     "url": "https://taskalpha.io/projects"
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "title": "SpeechOcean",
+   "relation": "Throughput denominator",
+   "documents": "Supplier says an eight-hour equipment shift yields 3–4 valid ego hours, around three or more handheld-gripper hours, or around two or more real-robot teleoperation hours.",
+   "unknown": "These are modality-specific equipment outputs, not paid person-hours, rejection rate or worker wages.",
+   "sources": [
+    {
+     "label": "Investor Q&A",
+     "url": "https://basic.10jqka.com.cn/688787/event.html"
+    }
+   ]
+  }
+ ],
+ "readout": [
+  {
+   "finding": "A new Philippine service export",
+   "supports": "Flipside says a US lab paid for 28,000+ hours of annotated household video. Separately, Manila operators already support Japanese retail robots. One business sells examples; the other supplies live intervention.",
+   "notShown": "Neither case measures how many existing domestic jobs or migrant placements went away."
+  },
+  {
+   "finding": "Named local buyers and public investment",
+   "supports": "Shenzhen’s IDEA awarded CNY 2.95m for one year of collection services. The Xinzheng operator signed an actual-cost and performance-based capture-center contract. Korean policy also supports domestic collection and reuse.",
+   "notShown": "An award, hardware ceiling, signed contract, delivered dataset and worker wage are different evidence."
+  },
+  {
+   "finding": "Pay and rights are different measures",
+   "supports": "The amount per accepted hour is not the amount per hour worked. Rejected time, equipment, supervision, contract duration and reuse rights change who gets paid for what.",
+   "notShown": "No representative wage series or like-for-like geographic cost ratio. One-time payments do not establish whether downstream gains are shared."
+  },
+  {
+   "finding": "The direction is not universal",
+   "supports": "Historical manufacturing evidence includes more foreign sourcing by Spanish adopters, weaker earnings among foreign-exposed Colombian workers, and increased jobs/payroll inside Canadian adopters.",
+   "notShown": "These studies address different settings. None tracks whether today's recorders lose their original jobs or predicts a migration decline."
+  },
+  {
+   "finding": "How to test the next shift",
+   "supports": "Follow accepted and rejected capture hours, paid remote minutes per 1,000 successful tasks, total paid remote hours, local staffing by task and order volume. Compare like-for-like sites before and after rollout.",
+   "notShown": "Fewer minutes per unit can coexist with rising total hours if the network grows. Count affected people separately from hours per unit."
+  },
+  {
+   "finding": "Relationship to the original",
+   "supports": "This companion preserves the 77-case base workbook. The Cases tab adds contract, procurement and program evidence and one directory update. Labor and Pay & rights separate outcomes and corrections from deals.",
+   "notShown": "Do not add all rows to a paid-deal count. A named partner is not necessarily a buyer. Evidence reviewed through 13 Dec 2026."
+  }
+ ],
+ "arcs": {
+  "sf>usa": "M207.7,147.5Q235.9,132.7 266.6,141.5",
+  "sf>santa-clara": "M207.7,147.5Q208.3,148.0 208.3,148.8",
+  "gurugram>usa": "M689.9,175.3Q483.0,98.6 266.6,141.5",
+  "karur>london": "M699.1,227.5Q623.4,127.5 499.7,107.4",
+  "wuhan>shanghai": "M780.1,168.9Q788.2,164.6 797.0,167.0",
+  "tokyo>sf": "M836.2,153.8Q883.7,141.0 931.9,151.2M68.1,151.2Q137.5,132.6 207.7,147.5",
+  "austin>london": "M260.3,169.9Q367.5,90.8 499.7,107.4",
+  "munich>london": "M526.3,117.1Q514.9,106.9 499.7,107.4",
+  "stuttgart>metzingen": "M520.8,115.2Q521.0,115.5 521.0,115.9",
+  "herzogenaurach>london": "M524.5,112.9Q513.2,105.2 499.7,107.4",
+  "herzogenaurach>metzingen": "M524.5,112.9Q522.2,113.7 521.0,115.9",
+  "munich>metzingen": "M526.3,117.1Q523.9,115.4 521.0,115.9",
+  "london>zurich": "M499.7,107.4Q512.0,109.4 519.5,119.3",
+  "sf>odense": "M207.7,147.5Q355.5,62.7 522.6,96.4",
+  "austin>usa": "M260.3,169.9Q257.7,154.5 266.6,141.5",
+  "san-jose>spartanburg": "M208.5,148.8Q256.8,133.6 302.2,155.9",
+  "brande>atlanta": "M519.7,94.9Q394.6,82.3 295.4,159.5",
+  "yokneam>london": "M585.4,162.8Q553.7,117.9 499.7,107.4",
+  "beijing>china": "M775.5,141.2Q760.3,143.6 751.0,155.8",
+  "china>beijing": "M751.0,155.8Q760.3,143.6 775.5,141.2",
+  "oxford>usa": "M497.2,106.7Q374.9,78.0 266.6,141.5",
+  "usa>sf": "M266.6,141.5Q235.9,132.7 207.7,147.5",
+  "tokyo>japan": "M836.2,153.8Q834.5,152.2 832.2,152.2",
+  "london>usa": "M499.7,107.4Q376.3,77.8 266.6,141.5",
+  "austin>chicago": "M260.3,169.9Q270.5,145.8 294.5,135.4",
+  "austin>wilmington": "M260.3,169.9Q285.1,143.6 321.1,141.7",
+  "austin>rochester": "M260.3,169.9Q282.0,139.0 319.1,131.6",
+  "manila>tokyo": "M807.1,216.7Q809.1,179.4 836.2,153.8",
+  "india>seattle": "M695.9,197.6Q806.5,144.2 929.4,146.9M70.6,146.9Q142.6,114.6 221.4,118.6",
+  "hanoi>seoul": "M765.8,197.5Q774.7,165.3 803.4,148.1",
+  "bedford>ellabell": "M333.3,133.6Q311.2,142.6 301.4,164.4",
+  "germany>taizhou": "M523.3,108.3Q674.5,86.4 799.2,174.7",
+  "venezuela>bedford": "M329.6,240.9Q310.0,186.5 333.3,133.6",
+  "manila>usa": "M807.1,216.7Q873.7,184.0 947.7,185.1M52.3,185.1Q154.2,137.6 266.6,141.5",
+  "shanghai>michigan": "M797.0,167.0Q863.7,144.1 933.5,154.0M66.5,154.0Q182.0,115.1 302.5,132.8",
+  "zigong>wuxi": "M757.7,172.7Q774.5,162.2 793.9,166.3",
+  "beijing>shanghai": "M775.5,141.2Q791.4,149.8 797.0,167.0",
+  "seoul>korea": "M803.4,148.1Q805.8,149.0 806.9,151.3",
+  "korea>seoul": "M806.9,151.3Q805.8,149.0 803.4,148.1",
+  "japan>seoul": "M832.2,152.2Q818.6,144.4 803.4,148.1"
+ }
+}
