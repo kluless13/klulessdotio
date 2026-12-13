@@ -1,0 +1,141 @@
+/* The news box, the signatures table and the address chain. */
+
+/* News box */
+.bitcoin .bq-news {
+  display: flex;
+  gap: 40px;
+  padding: 28px 36px;
+  border: 1px solid var(--bq-alarm-border);
+  border-radius: 28px;
+  background: var(--bq-alarm);
+  scroll-margin-top: 24px;
+}
+.bitcoin .bq-news h2 {
+  width: 250px;
+  flex-shrink: 0;
+  font-size: 24px;
+  line-height: 30px;
+}
+.bitcoin .bq-news-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 25px;
+}
+.bitcoin .bq-news-body strong {
+  font-weight: 600;
+}
+
+/* Signatures, hashes, encryption */
+.bitcoin .bq-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.bitcoin .bq-table thead th {
+  padding: 0 16px 2px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--bq-soft);
+}
+.bitcoin .bq-table tbody th,
+.bitcoin .bq-table td {
+  padding: 14px 16px;
+  background: var(--bq-tile);
+  text-align: left;
+  vertical-align: top;
+}
+.bitcoin .bq-table tbody th {
+  border-radius: 14px 0 0 14px;
+  font-weight: 600;
+}
+.bitcoin .bq-table td:last-child {
+  border-radius: 0 14px 14px 0;
+}
+.bitcoin .bq-table td.bq-num {
+  font-size: 13px;
+}
+
+/* Public key to address */
+.bitcoin .bq-chain {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  list-style: none;
+}
+.bitcoin .bq-chain-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--bq-tile);
+}
+.bitcoin .bq-chain-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bq-b);
+}
+.bitcoin .bq-chain code {
+  font-size: 12px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.bitcoin .bq-chain-end code + .bq-small {
+  margin-bottom: 8px;
+}
+
+/* Tablet and phone overrides live here, after the base rules above, so they win the cascade. */
+@media (max-width: 1100px) {
+  .bitcoin .bq-chain {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .bitcoin .bq-news {
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 20px;
+    border-radius: 24px;
+  }
+  .bitcoin .bq-news h2 {
+    width: auto;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .bitcoin .bq-news-body {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .bitcoin .bq-table thead {
+    display: none;
+  }
+  .bitcoin .bq-table tr {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    background: var(--bq-tile);
+  }
+  .bitcoin .bq-table tbody th,
+  .bitcoin .bq-table td {
+    padding: 4px 14px;
+    border-radius: 0;
+    background: none;
+  }
+  .bitcoin .bq-table tbody th {
+    padding-top: 12px;
+  }
+  .bitcoin .bq-table td:last-child {
+    padding-bottom: 12px;
+  }
+  .bitcoin .bq-chain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
