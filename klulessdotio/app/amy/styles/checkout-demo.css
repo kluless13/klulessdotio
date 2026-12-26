@@ -1,0 +1,74 @@
+/* Amy Demure concept: the demo card helper above the card box. Demo only: nothing is charged. */
+
+.amy-co-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 14px;
+  border-radius: 12px;
+  border: 1px dashed #c9b6f247;
+  background: #c9b6f20d;
+}
+
+.amy-co-demo-note {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.amy-demo-chip {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 17px;
+  border: 1px solid #c9b6f266;
+  background: #c9b6f214;
+  color: #e3d6fb;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.amy-demo-chip:not(:disabled):hover {
+  background: #c9b6f22e;
+  border-color: #c9b6f2a6;
+}
+
+.amy-demo-chip:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.amy-demo-chip.is-filled {
+  border-color: transparent;
+  background: #c9b6f224;
+}
+
+.amy-demo-chip:disabled {
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .amy-co-demo {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .amy-demo-chip {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-demo-chip {
+    transition: none;
+  }
+}

@@ -1,0 +1,255 @@
+/* Amy Demure concept: the square "add to bag" toggle and the orb that flies to the header bag.
+   Paper: "Button states · cart, book, remove" and "Adding to cart · states".
+   Transitions only run once the button is live (a frame after it first paints), so an item that was
+   already in the bag shows its in-bag look on page load with nothing replaying. */
+
+.amy-add {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1px solid #fff8ee80;
+  background-color: #fff8ee24;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ivory);
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* The lilac fill lives on its own layer so it can fade in rather than switch */
+.amy-add::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: var(--lilac-fill);
+  box-shadow: #ffffffb3 0 1px 0 inset;
+  opacity: 0;
+}
+
+.amy-add-live {
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.26s var(--ease),
+    color 0.26s var(--ease),
+    box-shadow 0.32s var(--ease),
+    transform 0.09s var(--ease);
+}
+
+.amy-add-live::before {
+  transition: opacity 0.3s var(--ease);
+}
+
+/* Press: a soft squish. The spring back is a Web Animation started on click. */
+.amy-add:active {
+  transform: scale(0.92);
+}
+
+.amy-add-out:hover {
+  background-color: #fff8ee38;
+  border-color: #fff8eeb3;
+  box-shadow: #e3dcef40 0 0 16px;
+}
+
+.amy-add-out:active {
+  background-color: #fff8ee1a;
+  border-color: #fff8ee66;
+  box-shadow: #00000066 0 2px 6px inset;
+  color: var(--text);
+}
+
+/* In the bag: soft lilac with a dark bag-check, so it reads as done at a glance */
+.amy-add-in {
+  border-color: #f1e9ff;
+  color: #241b33;
+  box-shadow: #b49bea80 0 0 22px;
+}
+
+.amy-add-in::before {
+  opacity: 1;
+}
+
+.amy-add:focus-visible {
+  outline: none;
+  box-shadow:
+    #1c1724 0 0 0 3px,
+    var(--lilac) 0 0 0 5px;
+}
+
+.amy-add-in:focus-visible {
+  box-shadow:
+    #1c1724 0 0 0 3px,
+    var(--lilac) 0 0 0 5px,
+    #b49bea80 0 0 22px;
+}
+
+/* ---------- Icons: plus, check and minus stacked, cross-fading ---------- */
+
+.amy-add-icons {
+  display: grid;
+  place-items: center;
+}
+
+.amy-add-icon {
+  grid-area: 1 / 1;
+}
+
+.amy-add-live .amy-add-icon {
+  transition:
+    opacity 0.22s var(--ease),
+    transform 0.28s var(--ease);
+}
+
+.amy-add-icon-check,
+.amy-add-icon-minus {
+  opacity: 0;
+  transform: translateY(3px) scale(0.8);
+}
+
+/* The bag lifts away as the orb leaves... */
+.amy-add-in .amy-add-icon-plus {
+  opacity: 0;
+  transform: translateY(-5px) scale(0.85);
+}
+
+/* ...and the check settles in its place */
+.amy-add-in .amy-add-icon-check {
+  opacity: 1;
+  transform: none;
+}
+
+/* When the orb flies, the morph waits for it to leave the button */
+.amy-add-launch.amy-add-in,
+.amy-add-launch.amy-add-in::before,
+.amy-add-launch.amy-add-in .amy-add-icon {
+  transition-delay: var(--launch-delay, 70ms);
+}
+
+.amy-add-launch.amy-add-in:active {
+  transition-delay: 0s;
+}
+
+/* On pointers, hovering an item in the bag hints that a click takes it out.
+   Not straight after adding: the pointer has to leave first. */
+@media (hover: hover) {
+  .amy-add-in:not(.amy-add-fresh):hover::before {
+    opacity: 0.8;
+  }
+
+  .amy-add-in:not(.amy-add-fresh):hover .amy-add-icon-check {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  .amy-add-in:not(.amy-add-fresh):hover .amy-add-icon-minus {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- The small hint above on hover ---------- */
+
+.amy-add-tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #fff8ee1f;
+  background: #2a2335;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+@media (hover: hover) {
+  .amy-add:hover .amy-add-tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* ---------- Ink: outlined dark bag for ivory cards (Paper "Glow window" buy row) ---------- */
+
+.amy-add-ink {
+  border-color: #19161f2e;
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: var(--ink);
+}
+
+.amy-add-ink.amy-add-out:hover {
+  background-color: #19161f0f;
+  border-color: #19161f52;
+  box-shadow: none;
+}
+
+.amy-add-ink.amy-add-out:active {
+  background-color: #19161f1a;
+  color: var(--ink);
+}
+
+.amy-add-ink.amy-add-in {
+  border-color: #ae93e6;
+  color: var(--ink);
+  box-shadow: #b49bea59 0 0 16px;
+}
+
+/* ---------- The orb and its trailing sparkles (appended to <body> while flying) ---------- */
+
+.amy-orb,
+.amy-orb-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.amy-orb {
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8ee 0%, #ede4ff 40%, #c9b6f2 72%, #c9b6f200 100%);
+  box-shadow:
+    #fff8eecc 0 0 6px 1px,
+    #c9b6f2b3 0 0 14px 4px,
+    #d9c8ff59 0 0 28px 8px;
+}
+
+/* A four-point star, cut from a square */
+.amy-orb-trail {
+  background: #fff8ee;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-add,
+  .amy-add::before,
+  .amy-add .amy-add-icon,
+  .amy-add-tip {
+    transition: none;
+  }
+
+  .amy-add:active {
+    transform: none;
+  }
+
+  .amy-orb,
+  .amy-orb-trail {
+    display: none;
+  }
+}

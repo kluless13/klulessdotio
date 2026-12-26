@@ -1,0 +1,443 @@
+/* Amy Demure concept: header, menu sheet, bag button and footer */
+
+.amy-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.amy-main {
+  flex: 1;
+}
+
+/* ---------- Header ---------- */
+
+.amy-header {
+  position: relative;
+  z-index: 5;
+}
+
+/*
+ * Floats at the top while the page scrolls, with no bar behind it: once the page moves, the name
+ * and "Book a reading" fade away and only the nav pill and the bag (the menu button on phones)
+ * stay, each floating on its own glass.
+ */
+.amy-header-float {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.amy-header-float .amy-header-row {
+  transition: padding 0.3s var(--ease);
+}
+
+.amy-header-float .amy-logo,
+.amy-header-float .amy-header-book {
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.3s var(--ease),
+    max-width 0.35s var(--ease),
+    padding 0.35s var(--ease),
+    border-width 0.35s var(--ease);
+}
+
+.amy-header-float .amy-header-actions {
+  transition: gap 0.35s var(--ease);
+}
+
+/* A start width for the fold below to ease from. Kept to the button's own width (169px) so the
+   fold starts moving at once and the bag, with its open dropdown, glides in step with it. */
+.amy-header-float .amy-header-book {
+  max-width: 170px;
+  white-space: nowrap;
+}
+
+.amy-header-float .amy-nav,
+.amy-header-float .amy-icon-btn {
+  transition:
+    background-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+/* The band itself lets clicks through to the page; only the floating pieces take them */
+.amy-header-float.is-floating .amy-header-row {
+  padding-block: 14px;
+  pointer-events: none;
+}
+
+.amy-header-float.is-floating .amy-nav,
+.amy-header-float.is-floating .amy-header-actions > * {
+  pointer-events: auto;
+}
+
+.amy-header-float.is-floating .amy-logo {
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.25s var(--ease),
+    transform 0.3s var(--ease),
+    visibility 0s 0.3s;
+}
+
+/* Book a reading folds away so the bag slides over to the right edge */
+.amy-header-float.is-floating .amy-header-book {
+  max-width: 0;
+  padding-inline: 0;
+  border-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none !important;
+}
+
+.amy-header-float.is-floating .amy-header-actions {
+  gap: 0;
+}
+
+.amy-header-float.is-floating .amy-nav,
+.amy-header-float.is-floating .amy-icon-btn {
+  background-color: #17131ed9;
+  border-color: #ede6da29;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 10px 30px #0b091073;
+}
+
+@media (max-width: 980px) {
+  .amy-header-float.is-floating .amy-header-row {
+    padding-block: 10px;
+  }
+
+  .amy-header-float.is-floating .amy-header-actions {
+    gap: 8px;
+  }
+}
+
+.amy-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 24px;
+}
+
+.amy-logo {
+  flex-shrink: 0;
+  width: 240px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 32px;
+  color: var(--text);
+}
+
+.amy-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #17131e99;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.amy-nav-link {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-inline: 20px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+  transition: background-color 0.2s var(--ease);
+}
+
+.amy-nav-link:hover {
+  background-color: #ede6da14;
+}
+
+.amy-nav-link[aria-current="page"] {
+  background-color: #ede6da24;
+}
+
+.amy-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 240px;
+  flex-shrink: 0;
+}
+
+.amy-header-book {
+  height: 50px;
+}
+
+.amy-menu-btn {
+  display: none;
+}
+
+/* ---------- Bag button ---------- */
+
+.amy-bag-wrap {
+  position: relative;
+}
+
+.amy-bag.has-items {
+  color: var(--ivory);
+  border-color: #fff8ee66;
+  background-image: linear-gradient(#17131e38, #17131e38), url("/amy/nebula.webp");
+  background-origin: border-box;
+  background-position: 50%;
+  background-size: cover;
+  box-shadow:
+    #ffffff59 0 1px 0 inset,
+    #9a7ad873 0 0 26px;
+}
+
+.amy-bag-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background: linear-gradient(115deg, #fff8ee 0%, #f6e2d2 100%);
+  box-shadow: #17131e 0 0 0 2px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14px;
+}
+
+.amy-bag-spark {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Arriving: the orb lands, the bag glows a little brighter for a moment (Paper "Bag · arriving").
+   The bump and the count tick are Web Animations started in components/amy/cart/arrival.ts,
+   so they can replay for each landing. */
+.amy-bag.has-items {
+  transition:
+    box-shadow 0.32s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.amy-bag.is-arriving {
+  box-shadow:
+    #ffffff80 0 1px 0 inset,
+    #d9c8ffb3 0 0 34px;
+}
+
+.amy-bag.is-arriving .amy-bag-count {
+  box-shadow:
+    #17131e 0 0 0 2px,
+    #fff8ee99 0 0 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-bag.has-items {
+    transition: none;
+  }
+}
+
+.amy-bag-spark-1 {
+  left: -9px;
+  top: 4px;
+}
+
+.amy-bag-spark-2 {
+  left: 6px;
+  bottom: -8px;
+}
+
+.amy-bag-spark-3 {
+  right: -10px;
+  bottom: 10px;
+}
+
+@media (max-width: 980px) {
+  .amy-nav,
+  .amy-header-book {
+    display: none;
+  }
+
+  .amy-menu-btn {
+    display: inline-flex;
+  }
+
+  .amy-logo,
+  .amy-header-actions {
+    width: auto;
+  }
+
+  .amy-header-row {
+    padding-block: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .amy-logo {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .amy-header .amy-icon-btn {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.amy-footer {
+  overflow: clip;
+  min-height: 440px;
+  display: flex;
+}
+
+.amy-footer-sky {
+  position: absolute;
+  inset: -120px 0 0 0;
+  background: url("/amy/sky-footer.webp") 50% 100% / cover no-repeat;
+  pointer-events: none;
+  /* A long soft top edge so the stars rise out of the page instead of starting at a line */
+  -webkit-mask-image: linear-gradient(180deg, #0000 0%, #0000 12%, #000 70%);
+  mask-image: linear-gradient(180deg, #0000 0%, #0000 12%, #000 70%);
+}
+
+.amy-footer-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #17131e40 0%, #17131e99 35%, #17131edb 60%, #17131e 82%, #17131e 100%);
+}
+
+.amy-footer-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 64px;
+  padding-top: 64px;
+  padding-bottom: 40px;
+}
+
+.amy-footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.amy-footer-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.amy-footer-heading {
+  font-family: var(--serif);
+  font-size: clamp(40px, 3.9vw, 56px);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  max-width: 560px;
+  color: var(--text);
+}
+
+.amy-footer-cols {
+  display: flex;
+  gap: 72px;
+}
+
+.amy-footer-links,
+.amy-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.amy-footer-links a:hover,
+.amy-footer-contact a:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.amy-footer-muted {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.amy-socials {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 6px;
+}
+
+.amy-socials a {
+  display: flex;
+  color: var(--text);
+}
+
+.amy-socials a:hover {
+  color: var(--ivory);
+}
+
+.amy-footer-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.amy-footer-bottom .amy-footer-muted {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.amy-credit {
+  max-width: 620px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.amy-credit a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .amy-footer-cols {
+    gap: 48px;
+  }
+
+  .amy-footer-inner {
+    padding-top: 48px;
+  }
+}

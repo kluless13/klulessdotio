@@ -1,0 +1,68 @@
+/* About page ("Page · About (picked, was About 3)"). Values from Paper; gutters follow the rest of the site. */
+
+.about-intro {
+  padding-top: 16px;
+  padding-bottom: 88px;
+}
+
+.about-story {
+  display: flex;
+  gap: 80px;
+  padding-bottom: 96px;
+}
+
+.about-story-title {
+  width: 380px;
+  flex-shrink: 0;
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.about-story-body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.about-story-body > p {
+  font-size: 19px;
+  line-height: 31px;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.about-story-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.about-work .reading-list {
+  padding-bottom: 96px;
+}
+
+@media (max-width: 1100px) {
+  .about-story {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about-story-title {
+    width: auto;
+  }
+}
+
+/* Phones (Paper "Phone · About"): the two buttons stack at full width */
+@media (max-width: 720px) {
+  .about-story-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

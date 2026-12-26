@@ -1,0 +1,334 @@
+/* Sign cards: full glow (Home, Guides), glow window (Readings) and planet ticket (Guide page). Values from Paper. */
+
+/* ---------- Full glow ---------- */
+
+.sign-card {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  height: 460px;
+  padding: 24px;
+  border-radius: 20px;
+  overflow: clip;
+  background-image: linear-gradient(180deg, #14101c00 40%, #14101c61 100%), var(--glow);
+  background-position: 50%;
+  background-size: cover;
+  color: var(--ivory);
+}
+
+.sign-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.sign-card-price {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.02em;
+}
+
+.sign-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sign-card-name {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sign-card-name h3 {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 42px;
+  letter-spacing: -0.01em;
+}
+
+.sign-card-facts {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ivory-soft);
+}
+
+.sign-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.sign-card-get {
+  flex: 1 1 0;
+  height: 48px;
+  padding-inline: 12px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 18px;
+  box-shadow: #ffffffe6 0 1px 0 inset;
+}
+
+.sign-card-get:hover {
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #fff8ee40 0 0 24px;
+}
+
+/* ---------- Glow window ---------- */
+
+.sign-window {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 22px;
+  background: #f3eee6;
+  color: var(--ink);
+}
+
+.sign-window-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 168px;
+  border-radius: 14px;
+  background: var(--glow) 50% 30% / cover no-repeat;
+}
+
+.sign-window-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline: 10px;
+}
+
+.sign-window-name h3,
+.planet-ticket-name h3 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 34px;
+  color: var(--ink);
+}
+
+.sign-window-facts,
+.planet-ticket-facts {
+  font-size: 14px;
+  line-height: 20px;
+  color: #5c5664;
+}
+
+.sign-window-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px 10px;
+}
+
+.sign-price-ink {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+/* The small ink "Get guide" on ivory cards */
+.sign-get-ink {
+  height: 40px;
+  padding-inline: 18px 16px;
+  gap: 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 18px;
+  color: #f3eee6;
+  background: linear-gradient(115deg, #2e2639 0%, #19161f 55%, #262033 100%);
+  box-shadow: #ffffff24 0 1px 0 inset;
+}
+
+.sign-get-ink:hover {
+  filter: brightness(1.25);
+}
+
+/* ---------- Planet ticket ---------- */
+
+.planet-ticket {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 20px;
+  background: #f3eee6;
+  color: var(--ink);
+}
+
+/* The two punched notches between the art and the words */
+.planet-ticket::before,
+.planet-ticket::after {
+  content: "";
+  position: absolute;
+  left: 126px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--ground);
+}
+
+.planet-ticket::before {
+  top: -12px;
+}
+
+.planet-ticket::after {
+  bottom: -12px;
+}
+
+.planet-ticket-art {
+  position: relative;
+  flex-shrink: 0;
+  width: 112px;
+  height: 112px;
+  border-radius: 14px;
+  overflow: clip;
+  background: var(--glow) var(--glow-pos, 50% 25%) / cover no-repeat;
+}
+
+.planet-ticket-art svg {
+  position: absolute;
+  left: 30px;
+  top: 30px;
+}
+
+.planet-ticket-name {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.planet-ticket-buy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 8px;
+}
+
+@media (max-width: 560px) {
+  .planet-ticket {
+    flex-wrap: wrap;
+  }
+
+  .planet-ticket-buy {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0 4px 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-card-get,
+  .sign-get-ink {
+    transition: none;
+  }
+}
+
+/* ---------- Glow window buy row ---------- */
+
+.sign-window-buy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sign-window-buy .amy-add {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px;
+}
+
+/* The price joins the button label only when the cards are narrow */
+.sign-window-price {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .sign-window {
+    gap: 12px;
+    padding: 10px;
+    border-radius: 20px;
+  }
+
+  .sign-window-art {
+    height: 110px;
+    border-radius: 12px;
+  }
+
+  .sign-window-art svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .sign-window-name {
+    gap: 2px;
+    padding-inline: 6px;
+  }
+
+  .sign-window-name h3 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .sign-window-facts {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .sign-window-foot {
+    padding: 0 2px 4px;
+  }
+
+  .sign-window-foot > .sign-price-ink {
+    display: none;
+  }
+
+  .sign-window .sign-window-buy {
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sign-window .sign-window-buy .amy-add {
+    width: 100% !important;
+  }
+
+  .sign-window .sign-window-buy .sign-get-ink {
+    height: 42px;
+    padding-inline: 8px;
+    gap: 0;
+  }
+
+  .sign-window .sign-window-buy .sign-get-ink .amy-arrow {
+    display: none;
+  }
+
+  .sign-window-price {
+    display: inline;
+    white-space: pre;
+  }
+}
+
+/* Keep the buy rows lined up when a sign's facts wrap to two lines */
+.sign-window-name {
+  flex-grow: 1;
+}

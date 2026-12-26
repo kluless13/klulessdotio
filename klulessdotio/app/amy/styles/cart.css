@@ -1,0 +1,688 @@
+/* Amy Demure concept: the bag dropdown, item rows, undo line and the note under the header bag. Paper: "Cart dropdown", "Button states · cart, book, remove" */
+
+/* ---------- Thumb ---------- */
+
+.amy-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-position: 50%;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Dropdown ---------- */
+
+.amy-bag-panel {
+  position: absolute;
+  top: calc(100% + 16px);
+  /* Centred under the bag: the caret's tip sits 216px in, right under the bag's middle.
+     Held by its right edge so it can glide to the floating spot below instead of jumping. */
+  right: calc(50% - 204px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 420px;
+  padding: 20px 24px 24px;
+  border-radius: 20px;
+  border: 1px solid #fff8ee24;
+  background: var(--panel);
+  box-shadow:
+    #ffffff14 0 1px 0 inset,
+    #00000080 0 24px 60px,
+    #9a7ad826 0 0 40px;
+  animation: amy-panel-in 0.2s var(--ease);
+  /* Same timing as the header folding away Book a reading, so the bag moves with its button */
+  transition: right 0.35s var(--ease);
+}
+
+.amy-bag-caret {
+  position: absolute;
+  top: -10px;
+  right: 193px;
+  transition: right 0.35s var(--ease);
+}
+
+/* A long bag never runs off the screen: the panel stops short of the bottom edge and only the
+   item list scrolls, so the total and Checkout always stay in view */
+.amy-bag-panel {
+  max-height: calc(100dvh - 120px);
+}
+
+.amy-bag-panel > * {
+  flex-shrink: 0;
+}
+
+.amy-bag-panel > .amy-rows {
+  flex-shrink: 1;
+  min-height: 96px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for a row's glow inside the scroll area, without moving the rows */
+  margin: -6px -10px;
+  padding: 6px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #c9b6f259 transparent;
+}
+
+/* Soft fades at whichever edge still has items past it, driven by the list's own scroll */
+@property --rows-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --rows-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .amy-bag-panel > .amy-rows {
+    mask-image: linear-gradient(#0000 0, #000 var(--rows-fade-top), #000 calc(100% - var(--rows-fade-bottom)), #0000 100%);
+    animation: amy-rows-fade linear both;
+    animation-timeline: scroll(self);
+  }
+}
+
+@keyframes amy-rows-fade {
+  0% {
+    --rows-fade-top: 0px;
+    --rows-fade-bottom: 36px;
+  }
+  10% {
+    --rows-fade-top: 36px;
+  }
+  90% {
+    --rows-fade-bottom: 36px;
+  }
+  100% {
+    --rows-fade-top: 36px;
+    --rows-fade-bottom: 0px;
+  }
+}
+
+/* Once the header floats, the bag sits at the screen's right edge: open inward from it instead */
+@media (min-width: 981px) {
+  .amy-header-float.is-floating .amy-bag-panel {
+    right: 0;
+  }
+
+  .amy-header-float.is-floating .amy-bag-caret {
+    right: 14px;
+  }
+}
+
+@keyframes amy-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Phones and tablets: the Book button is hidden, so the bag sits near the edge */
+@media (max-width: 980px) {
+  .amy-bag-panel {
+    left: auto;
+    right: -60px;
+  }
+
+  .amy-bag-caret {
+    left: auto;
+    right: 74px;
+  }
+}
+
+@media (max-width: 520px) {
+  .amy-bag-panel {
+    width: calc(100vw - 2 * var(--gutter));
+    padding-inline: 18px;
+  }
+}
+
+/* ---------- Rows ---------- */
+
+.amy-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.amy-rows-order {
+  gap: 14px;
+}
+
+.amy-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 14px;
+  transition: box-shadow 0.4s var(--ease);
+}
+
+.amy-item.is-back {
+  animation: amy-item-back 1.2s var(--ease);
+}
+
+@keyframes amy-item-back {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px);
+    box-shadow:
+      #c9b6f2 0 0 0 1px,
+      #c9b6f259 0 0 24px;
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    box-shadow:
+      #c9b6f200 0 0 0 1px,
+      #c9b6f200 0 0 24px;
+  }
+}
+
+.amy-item-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.amy-item-order .amy-item-text {
+  gap: 2px;
+}
+
+.amy-item-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text);
+  width: fit-content;
+}
+
+.amy-item-title:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.amy-item-line {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.amy-item-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.amy-item-order .amy-item-side {
+  gap: 6px;
+}
+
+.amy-item-price {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.amy-item-order .amy-item-price {
+  font-size: 16px;
+}
+
+/* ---------- Remove: a plain muted glyph, the word fades in on hover ---------- */
+
+.amy-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 20px;
+  margin: -2px -2px 0 0;
+  padding: 2px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 16px;
+  transition: color 0.2s var(--ease);
+}
+
+.amy-remove-word {
+  opacity: 0;
+  transform: translateX(4px);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.amy-remove:hover {
+  color: var(--text);
+}
+
+.amy-remove:hover .amy-remove-word,
+.amy-remove:focus-visible .amy-remove-word {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.amy-remove:active {
+  color: var(--rose);
+}
+
+.amy-remove:focus-visible {
+  outline: 2px solid var(--lilac);
+  outline-offset: 2px;
+}
+
+/* ---------- Removed, with ten seconds to undo ---------- */
+
+.amy-removed {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 66px;
+  padding: 0 12px 6px 16px;
+  border-radius: 14px;
+  border: 1px solid #ede6da1f;
+  background: #ede6da08;
+  overflow: clip;
+  animation: amy-fold 0.25s var(--ease);
+}
+
+.amy-removed:focus {
+  outline: none;
+}
+
+@keyframes amy-fold {
+  from {
+    opacity: 0;
+    transform: scaleY(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.amy-removed-text {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--body);
+}
+
+.amy-removed-side {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.amy-removed-secs {
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.amy-undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 10px;
+  border: 1px solid #fff8ee80;
+  background: #fff8ee24;
+  color: var(--ivory);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.amy-undo:hover {
+  background: #fff8ee38;
+  border-color: #fff8eeb3;
+}
+
+.amy-removed-track {
+  position: absolute;
+  left: 16px;
+  right: 12px;
+  bottom: 9px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ede6da14;
+}
+
+.amy-removed-bar {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #e3dcef 0%, #c9b6f2 100%);
+  box-shadow: #c9b6f299 0 0 6px;
+  transform-origin: 0 50%;
+  transition: transform 0.1s linear;
+}
+
+/* ---------- Pairs well ---------- */
+
+.amy-pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #fff8ee14;
+  background: #0b0f1a;
+}
+
+.amy-pair-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.amy-pair-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text);
+}
+
+.amy-pair-line {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.amy-pair-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #fff8ee80;
+  background: #fff8ee24;
+  color: var(--ivory);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.amy-pair-add:hover {
+  background: #fff8ee38;
+  border-color: #fff8eeb3;
+  box-shadow: #e3dcef40 0 0 16px;
+}
+
+.amy-pair-add:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Total and actions ---------- */
+
+.amy-cart-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--body);
+}
+
+.amy-cart-total-sum {
+  font-size: 26px;
+  line-height: 30px;
+  color: var(--text);
+}
+
+.amy-cart-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.amy-cart-link {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--lilac);
+  border-radius: 4px;
+}
+
+.amy-cart-link:hover {
+  color: #e3d6fb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Empty ---------- */
+
+.amy-cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0 4px;
+  text-align: center;
+}
+
+.amy-cart-empty-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 28px;
+  color: var(--text);
+}
+
+/* ---------- Note under the header bag ---------- */
+
+.amy-bag-note {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #17131ecc;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: amy-note-in 0.25s var(--ease);
+}
+
+.amy-bag-note-action {
+  color: var(--ivory);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+}
+
+.amy-bag-note-action:hover {
+  color: #ffffff;
+}
+
+@keyframes amy-note-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 980px) {
+  .amy-bag-note {
+    left: auto;
+    right: -60px;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-bag-panel,
+  .amy-item.is-back,
+  .amy-removed,
+  .amy-bag-note {
+    animation: none;
+  }
+
+  .amy-bag-panel,
+  .amy-bag-caret,
+  .amy-remove,
+  .amy-remove-word,
+  .amy-undo,
+  .amy-removed-bar,
+  .amy-pair-add {
+    transition: none;
+  }
+}
+
+/* ---------- Phones: bottom sheet over a full-screen dim (Paper "Phone · Bag open") ---------- */
+
+.amy-bag-scrim,
+.amy-bag-handle {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  /* Covers the header too, so the sky is dimmed evenly from top to bottom */
+  .amy-bag-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 19;
+    background: #0b0910b3;
+    animation: amy-scrim-in 0.25s var(--ease);
+  }
+
+  .amy-bag-panel {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 86dvh;
+    gap: 20px;
+    padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+    border-bottom: 0;
+    animation: amy-sheet-up 0.3s var(--ease);
+  }
+
+  .amy-bag-caret {
+    display: none;
+  }
+
+  .amy-bag-handle {
+    display: block;
+    align-self: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 5px;
+    border-radius: 999px;
+    background: #ede6da38;
+  }
+
+  .amy-bag-note {
+    right: 0;
+  }
+}
+
+@keyframes amy-scrim-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes amy-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-bag-scrim {
+    animation: none;
+  }
+}
+
+/* ---------- Closing: ease out instead of vanishing ---------- */
+
+.amy-bag-panel.is-closing {
+  pointer-events: none;
+  animation: amy-panel-out 0.18s var(--ease) forwards;
+}
+
+@keyframes amy-panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 720px) {
+  .amy-bag-panel.is-closing {
+    animation: amy-sheet-down 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .amy-bag-scrim.is-closing {
+    pointer-events: none;
+    animation: amy-scrim-out 0.18s var(--ease) forwards;
+  }
+}
+
+@keyframes amy-sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes amy-scrim-out {
+  to {
+    opacity: 0;
+  }
+}

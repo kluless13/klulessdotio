@@ -1,0 +1,312 @@
+/* Amy Demure concept: the thank-you page. Paper: "Page · Thank you" */
+
+.amy-ty-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: calc(640px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 56px var(--gutter) 96px;
+  text-align: center;
+}
+
+.amy-ty-tick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background: var(--lilac-fill);
+  box-shadow:
+    #ffffffb3 0 1px 0 inset,
+    #b49bea80 0 0 32px;
+  animation: amy-ty-tick 0.6s var(--ease);
+}
+
+@keyframes amy-ty-tick {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.amy-ty-title {
+  font-family: var(--serif);
+  font-size: clamp(44px, 4.5vw, 64px);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.amy-ty-lede {
+  max-width: 520px;
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--body);
+}
+
+.amy-ty-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-top: 20px;
+  padding: 28px;
+  border-radius: 20px;
+  border: 1px solid #fff8ee1f;
+  background: var(--panel);
+  text-align: left;
+}
+
+.amy-ty-guides {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.amy-ty-guide {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.amy-ty-guide-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.amy-ty-guide-title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.amy-ty-download {
+  gap: 8px;
+  padding-inline: 16px 18px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.amy-ty-readings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid #ede6da14;
+  background: #fff8ee08;
+}
+
+.amy-ty-readings-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.amy-ty-readings-head svg {
+  flex-shrink: 0;
+}
+
+.amy-ty-readings-text {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--body);
+}
+
+.amy-ty-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.amy-ty-notes-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.amy-ty-notes-title {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.amy-ty-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.amy-note-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #ede6da14;
+  background: #221c2a;
+}
+
+.amy-note-row.is-editing {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.amy-note-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.amy-note-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+
+.amy-note-title {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.amy-note-quote {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.amy-note-input {
+  height: auto;
+  min-height: 84px;
+  padding-block: 12px;
+  resize: vertical;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.amy-note-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.amy-note-save {
+  height: 40px;
+  padding-inline: 18px;
+  font-size: 14px;
+}
+
+.amy-text-btn-muted {
+  color: var(--muted);
+}
+
+.amy-ty-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.amy-ty-foot a:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.amy-ty-back {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--lilac);
+}
+
+.amy-ty-foot .amy-ty-back:hover,
+.amy-ty-back:hover {
+  color: #e3d6fb;
+}
+
+@media (max-width: 640px) {
+  .amy-ty-card {
+    padding: 20px;
+  }
+
+  .amy-ty-guide {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-ty-tick {
+    animation: none;
+  }
+}
+
+/* The page settles in line by line under the check */
+.amy-ty-col > :not(.amy-ty-tick) {
+  animation: amy-ty-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.amy-ty-col > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.amy-ty-col > :nth-child(3) {
+  animation-delay: 0.22s;
+}
+
+.amy-ty-col > :nth-child(4) {
+  animation-delay: 0.34s;
+}
+
+.amy-ty-col > :nth-child(5) {
+  animation-delay: 0.46s;
+}
+
+@keyframes amy-ty-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Coming straight from payment, the check glides in from the payment screen instead of popping */
+.amy-from-pay .amy-ty-tick {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-ty-col > * {
+    animation: none !important;
+  }
+}

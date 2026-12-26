@@ -1,0 +1,370 @@
+/* Amy Demure concept: the birth date calendar and the birth place suggestions at checkout. Both float in the same dark glass. */
+
+.amy-pick {
+  position: relative;
+}
+
+/* ---------- The glass popover ---------- */
+
+.amy-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  margin: 0;
+  border-radius: 16px;
+  border: 1px solid #ede6da1f;
+  background: #1c1724f5;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    #ffffff0d 0 1px 0 inset,
+    #0000008c 0 18px 48px,
+    #00000059 0 2px 8px;
+  transform-origin: top left;
+  animation: amy-pop-in 0.18s var(--ease) both;
+}
+
+.amy-pop.is-closing {
+  pointer-events: none;
+  animation: amy-pop-out 0.18s var(--ease) both;
+}
+
+@keyframes amy-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes amy-pop-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.985);
+  }
+}
+
+/* ---------- The field that opens the calendar ---------- */
+
+.amy-pick-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.amy-pick-placeholder,
+.amy-pick-value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.amy-pick-placeholder {
+  color: #f0e6cf73;
+}
+
+.amy-pick-value {
+  color: var(--ivory);
+}
+
+.amy-date-icon {
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: color 0.2s var(--ease);
+}
+
+.amy-pick-trigger:hover .amy-date-icon,
+.amy-pick-trigger.is-open .amy-date-icon {
+  color: var(--lilac);
+}
+
+.amy-pick-trigger.is-open {
+  border-color: #c9b6f2b3;
+  box-shadow: #c9b6f226 0 0 0 3px;
+}
+
+/* ---------- Calendar ---------- */
+
+.amy-cal {
+  width: 320px;
+  padding: 14px;
+}
+
+.amy-cal-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.amy-cal-arrow,
+.amy-cal-caption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--body);
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease);
+}
+
+.amy-cal-arrow {
+  flex-shrink: 0;
+  width: 36px;
+}
+
+.amy-cal-caption {
+  flex: 1;
+  gap: 6px;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.amy-cal-arrow:not(:disabled):hover,
+.amy-cal-caption:hover {
+  background: #f0e6cf14;
+  color: var(--ivory);
+}
+
+.amy-cal-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.amy-cal-caret {
+  display: inline-flex;
+  color: var(--muted);
+  transition: transform 0.2s var(--ease);
+}
+
+.amy-cal-caret.is-up {
+  transform: rotate(180deg);
+}
+
+.amy-cal-days {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.amy-cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.amy-cal-weekdays span {
+  height: 28px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 28px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.amy-cal-day,
+.amy-cal-choice {
+  height: 38px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  transition:
+    background-color 0.15s var(--ease),
+    color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+.amy-cal-day:not(:disabled):hover,
+.amy-cal-choice:not(:disabled):hover {
+  background: #f0e6cf17;
+  color: var(--ivory);
+}
+
+.amy-cal-day.is-today,
+.amy-cal-choice.is-near {
+  box-shadow: #c9b6f273 0 0 0 1px inset;
+  color: #e3d6fb;
+}
+
+.amy-cal-day.is-selected,
+.amy-cal-choice.is-selected,
+.amy-cal-day.is-selected:hover,
+.amy-cal-choice.is-selected:hover {
+  background: var(--lilac-fill);
+  box-shadow: #9a7ad859 0 0 14px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.amy-cal-day:disabled,
+.amy-cal-choice:disabled {
+  color: #a69fb352;
+  cursor: default;
+}
+
+.amy-cal-choices {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 2px;
+}
+
+.amy-cal-years {
+  max-height: 272px;
+  -webkit-mask-image: linear-gradient(#0000 0, #000 20px, #000 calc(100% - 28px), #0000 100%);
+  mask-image: linear-gradient(#0000 0, #000 20px, #000 calc(100% - 28px), #0000 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ede6da33 transparent;
+}
+
+.amy-cal-months .amy-cal-choice {
+  height: 52px;
+}
+
+/* ---------- Birth place suggestions ---------- */
+
+.amy-places {
+  right: 0;
+  min-width: 340px;
+  max-height: 360px;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.amy-place {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.12s var(--ease);
+}
+
+.amy-place.is-active {
+  background: #f0e6cf14;
+}
+
+.amy-place-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.amy-place-city {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.amy-place-mark {
+  background: none;
+  color: var(--ivory);
+  text-decoration: underline;
+  text-decoration-color: #c9b6f2b3;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.amy-place-area {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.amy-place-coords {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.amy-place-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.amy-place-pin {
+  flex-shrink: 0;
+  color: var(--lilac);
+}
+
+/* The partner's date sits in the right-hand column: open its calendar towards the left */
+.amy-co-partner .amy-co-pair > :last-child .amy-pop {
+  left: auto;
+  right: 0;
+  transform-origin: top right;
+}
+
+/* ---------- Phones: the popovers take the field's full width ---------- */
+
+@media (max-width: 720px) {
+  .amy-pop,
+  .amy-co-partner .amy-co-pair > :last-child .amy-pop {
+    left: 0;
+    right: 0;
+  }
+
+  .amy-cal {
+    width: auto;
+  }
+
+  .amy-places {
+    min-width: 0;
+  }
+
+  .amy-cal-day {
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-pop,
+  .amy-pop.is-closing {
+    animation: none;
+  }
+
+  .amy-cal-caret,
+  .amy-cal-day,
+  .amy-cal-choice,
+  .amy-place,
+  .amy-date-icon {
+    transition: none;
+  }
+}

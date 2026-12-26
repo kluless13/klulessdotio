@@ -1,0 +1,270 @@
+/* Phone menu sheet. Paper "Phone · Menu open v2": the sky fills the whole sheet and is dimmed evenly,
+   fading fully into the ground before the bottom, so no part of it reads as a separate band. */
+
+.amy-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px var(--gutter) 36px;
+  background:
+    linear-gradient(180deg, #17131e80 0%, #17131eb3 40%, #17131ef0 72%, #17131e 88%, #17131e 100%),
+    url("/amy/sky.webp") 70% 0 / cover no-repeat,
+    var(--ground);
+  animation: amy-sheet-in 0.25s var(--ease);
+}
+
+@keyframes amy-sheet-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.amy-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.amy-sheet-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.amy-sheet .amy-icon-btn {
+  width: 46px;
+  height: 46px;
+}
+
+.amy-sheet .amy-sheet-close {
+  background: #ede6da1f;
+  border-color: #ede6da52;
+}
+
+/* ---------- Links ---------- */
+
+.amy-sheet-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 28px;
+}
+
+.amy-sheet-links a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-inline: -10px;
+  padding: 10px;
+  border-radius: 18px;
+  transition: background-color 0.2s var(--ease);
+}
+
+.amy-sheet-links a:hover,
+.amy-sheet-links a[aria-current="page"] {
+  background: #ede6da0f;
+}
+
+.amy-sheet-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  overflow: clip;
+}
+
+.amy-sheet-thumb-reading {
+  background: url("/amy/glow-birth.webp") 50% / cover no-repeat;
+}
+
+.amy-sheet-thumb-reading img {
+  height: 82%;
+  width: auto;
+}
+
+.amy-sheet-thumb-sign {
+  background: var(--glow) 50% / cover no-repeat;
+}
+
+.amy-sheet-thumb-amy {
+  border-radius: 999px;
+  border: 2px solid #e8b4ae80;
+}
+
+.amy-sheet-thumb-amy img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.amy-sheet-link-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.amy-sheet-link-name {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.amy-sheet-links a[aria-current="page"] .amy-sheet-link-name {
+  color: var(--lilac);
+}
+
+.amy-sheet-link-line {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* ---------- 2027 feature ---------- */
+
+.amy-sheet-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+  margin-bottom: 20px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 1px solid #fff8ee1f;
+  background: #090e22;
+}
+
+.amy-sheet-feature > img {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.amy-sheet-feature-text {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.amy-sheet-feature-name {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--text);
+}
+
+.amy-sheet-feature-line {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+/* ---------- Bottom ---------- */
+
+.amy-sheet-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.amy-sheet-bottom .amy-btn {
+  height: 56px;
+}
+
+.amy-sheet-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.amy-sheet-contact p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.amy-sheet-contact p span {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.amy-sheet-contact p a {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.amy-sheet-contact ul {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.amy-sheet-contact ul a {
+  display: flex;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-sheet {
+    animation: none;
+  }
+}
+
+/* Closing: fades out, links slipping down a touch */
+.amy-sheet.is-closing {
+  pointer-events: none;
+  animation: amy-sheet-out 0.2s var(--ease) forwards;
+}
+
+@keyframes amy-sheet-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Opening: the links rise in one after another */
+.amy-sheet-links a {
+  animation: amy-sheet-link-in 0.4s var(--ease) backwards;
+}
+
+.amy-sheet-links a:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.amy-sheet-links a:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+@keyframes amy-sheet-link-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-sheet.is-closing,
+  .amy-sheet-links a {
+    animation: none;
+  }
+}
