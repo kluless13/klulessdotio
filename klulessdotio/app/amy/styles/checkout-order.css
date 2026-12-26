@@ -1,0 +1,130 @@
+/* Amy Demure concept: the "Your order" column at checkout. Paper: "Page · Checkout · one page" */
+
+/* ---------- Your order ---------- */
+
+.amy-co-order {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 22px;
+  width: 440px;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid #ede6da24;
+  background: var(--panel);
+}
+
+.amy-co-code-row {
+  display: flex;
+  gap: 8px;
+}
+
+.amy-co-code {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.amy-input-code {
+  flex: 1;
+  height: 46px;
+  border-color: #f0e6cf33;
+  background: #221c2a;
+  box-shadow: none;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.amy-co-apply {
+  flex-shrink: 0;
+  height: 46px;
+  padding-inline: 18px;
+  border-radius: 12px;
+  border: 1px solid #f0e6cf4d;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--text);
+  transition: background-color 0.2s var(--ease);
+}
+
+.amy-co-apply:hover {
+  background: #f0e6cf14;
+}
+
+.amy-co-totals {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.amy-co-subtotal,
+.amy-co-total {
+  display: flex;
+  justify-content: space-between;
+}
+
+.amy-co-subtotal {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.amy-co-subtotal span:last-child {
+  color: var(--body);
+}
+
+.amy-co-total {
+  align-items: baseline;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--text);
+}
+
+.amy-co-total-sum {
+  font-size: 28px;
+  line-height: 32px;
+}
+
+.amy-co-reassure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--body);
+}
+
+.amy-co-reassure li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.amy-co-reassure svg {
+  flex-shrink: 0;
+}
+
+.amy-co-reassure a:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .amy-co-order {
+    position: static;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .amy-co-order {
+    padding: 20px;
+  }
+}

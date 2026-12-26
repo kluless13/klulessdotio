@@ -1,0 +1,416 @@
+/* Amy Demure concept: payment, the Pay button and the order summary. Paper: "Page · Checkout · one page", "Payment · pay button states" */
+
+.amy-co-pay {
+  gap: 16px;
+}
+
+.amy-co-locknote {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #f2c28b40;
+  background: #f2c28b14;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--amber-text);
+}
+
+.amy-co-locknote svg {
+  flex-shrink: 0;
+}
+
+.amy-co-payfields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.amy-co-payfields.is-locked {
+  opacity: 0.4;
+}
+
+.amy-co-or {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Wallets, in their own brand looks ---------- */
+
+.amy-wallets {
+  display: flex;
+  gap: 10px;
+}
+
+.amy-wallet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 52px;
+  border-radius: 12px;
+  font-family: var(--sans);
+  line-height: 24px;
+  transition:
+    filter 0.2s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.amy-wallet:not(:disabled):hover {
+  filter: brightness(1.15);
+}
+
+.amy-wallet:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.amy-wallet:disabled {
+  cursor: not-allowed;
+}
+
+.amy-wallet-applepay {
+  gap: 5px;
+  border: 1px solid #ffffff33;
+  background: #000000;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.amy-wallet-apple {
+  margin-top: -3px;
+}
+
+.amy-wallet-gpay {
+  gap: 7px;
+  border: 1px solid #747775;
+  background: #000000;
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.amy-wallet-paypal {
+  gap: 6px;
+  background: #ffc439;
+  color: #003087;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.amy-wallet-paypal:not(:disabled):hover {
+  filter: brightness(1.04);
+}
+
+.amy-wallet-pal {
+  color: #009cde;
+}
+
+/* ---------- Card box ---------- */
+
+.amy-co-cardwrap {
+  gap: 16px;
+  padding: 24px;
+  border-color: #c9b6f259;
+  box-shadow: #c9b6f214 0 0 24px;
+}
+
+.amy-co-cardbox {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.amy-co-pair-wide > :first-child {
+  flex-grow: 2;
+}
+
+.amy-joined {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border-radius: 12px;
+  border: 1px solid var(--field-line);
+  background: var(--field);
+  transition:
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.amy-joined:focus-within {
+  border-color: #c9b6f2b3;
+  box-shadow: #c9b6f226 0 0 0 3px;
+}
+
+.amy-joined.is-amber {
+  border-color: #f2c28bb3;
+  box-shadow: #f2c28b26 0 0 0 3px;
+}
+
+.amy-joined.is-rose {
+  border-color: #e8b4aeb3;
+  box-shadow: #e8b4ae1f 0 0 0 3px;
+}
+
+.amy-joined-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 12px 0 0;
+  border-bottom: 1px solid #f0e6cf24;
+}
+
+.amy-joined-split {
+  display: flex;
+  height: 50px;
+}
+
+.amy-joined-split > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.amy-joined-split > input {
+  border-right: 1px solid #f0e6cf24;
+}
+
+.amy-joined-cvc {
+  display: flex;
+  align-items: center;
+  padding-right: 14px;
+}
+
+.amy-joined-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.amy-joined-input::placeholder {
+  color: #f0e6cf73;
+}
+
+.amy-joined-input:focus-visible {
+  outline: none;
+}
+
+.amy-card-number {
+  letter-spacing: 0.04em;
+}
+
+.amy-card-number.is-rose {
+  color: #f3d2cd;
+}
+
+.amy-joined-input.is-pulse {
+  animation: none;
+}
+
+.amy-brands {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.amy-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 22px;
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+}
+
+.amy-brand-visa {
+  background: #1a1f71;
+}
+
+.amy-brand-amex {
+  background: #2e77bc;
+}
+
+/* ---------- Pay ---------- */
+
+.amy-pay-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--amber-text);
+}
+
+.amy-pay-hint-center {
+  justify-content: center;
+}
+
+.amy-pay-hint.is-rose {
+  color: #f3d2cd;
+}
+
+.amy-pay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+  transition:
+    box-shadow 0.2s var(--ease),
+    filter 0.2s var(--ease),
+    transform 0.1s var(--ease);
+}
+
+.amy-pay-ready {
+  background: var(--ivory-fill);
+  color: var(--ink);
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #ede6da2e 0 0 28px;
+}
+
+.amy-pay-ready:hover {
+  filter: brightness(1.03);
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #ede6da52 0 0 36px;
+}
+
+.amy-pay-ready:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.amy-pay-locked {
+  border: 1px solid #f0e6cf1f;
+  background: var(--field);
+  color: var(--locked);
+  cursor: not-allowed;
+}
+
+.amy-pay-paying {
+  background: linear-gradient(115deg, #ede6da 0%, #e3dcef 100%);
+  color: var(--ink);
+  opacity: 0.85;
+  cursor: progress;
+}
+
+.amy-pay-paid {
+  background: var(--lilac-fill);
+  color: #241b33;
+  box-shadow: #b49bea80 0 0 24px;
+  cursor: default;
+}
+
+.amy-spin {
+  animation: amy-spin 0.8s linear infinite;
+}
+
+@keyframes amy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.amy-declined {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e8b4ae59;
+  background: #e8b4ae1a;
+  font-size: 13px;
+  line-height: 18px;
+  color: #f3d2cd;
+}
+
+.amy-alert-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.amy-co-promise {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #e3d6fb;
+  text-align: center;
+}
+
+.amy-co-secure {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--muted);
+}
+
+.amy-co-secure-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Phones: Apple Pay across the top, Google Pay and PayPal side by side under it, all full height */
+@media (max-width: 640px) {
+  .amy-wallets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .amy-wallet {
+    height: 52px;
+    border-radius: 14px;
+  }
+
+  .amy-wallet-applepay {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-pay,
+  .amy-wallet,
+  .amy-joined,
+  .amy-co-payfields {
+    transition: none;
+  }
+
+  .amy-spin {
+    animation-duration: 2.4s;
+  }
+}

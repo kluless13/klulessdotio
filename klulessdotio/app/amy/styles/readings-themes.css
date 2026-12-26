@@ -1,0 +1,68 @@
+/* Each reading page's own colour, used by the hero ticket and the "What Amy reads" cards. */
+
+/* ---------- Each reading's colour: birth chart is Paper's; the rest follow the same recipe ---------- */
+
+.amy [data-page="birth-chart"] {
+  --hero-base: #10302a;
+  --hero-shade: 12 26 23;
+  --hero-glow: url("/amy/glow-birth-hero.webp");
+  --hero-text: #d9e2da;
+  --cover-ground: #13231f;
+  --cover-warm: #c9a86a29;
+  --cover-from: #1f5a4a66;
+  --cover-to: #10302a33;
+  --cover-line: #c9a86a33;
+  --cover-body: #b9c6bd;
+}
+
+.amy [data-page="love"] {
+  --hero-base: #1f3a86;
+  --hero-shade: 14 19 48;
+  --hero-glow: url("/amy/glow-love.webp");
+  --hero-text: #dde0f0;
+  --cover-ground: #151a33;
+  --cover-warm: #e8b4ae29;
+  --cover-from: #2a3f8a66;
+  --cover-to: #141c4033;
+  --cover-line: #e8b4ae33;
+  --cover-body: #bcc2da;
+}
+
+.amy [data-page="questions"] {
+  --hero-base: #241a52;
+  --hero-shade: 18 13 42;
+  --hero-glow: url("/amy/glow-questions.webp");
+  --hero-text: #e2dcf2;
+  --cover-ground: #1a1433;
+  --cover-warm: #c9b6f229;
+  --cover-from: #3e2a7a66;
+  --cover-to: #21164a33;
+  --cover-line: #c9b6f233;
+  --cover-body: #c3bcda;
+}
+
+.amy [data-page="tarot"] {
+  --hero-base: #33284a;
+  --hero-shade: 23 18 42;
+  --hero-glow: url("/amy/glow-tarot.webp");
+  --hero-text: #e6deee;
+  --cover-ground: #1e1729;
+  --cover-warm: #f2c28b29;
+  --cover-from: #4a3a6a66;
+  --cover-to: #2a204033;
+  --cover-line: #f2c28b33;
+  --cover-body: #c9c0d6;
+}
+
+.amy [data-page="2027"] {
+  --hero-base: #0b1230;
+  --hero-shade: 8 10 24;
+  --hero-glow: url("/amy/glow-2027.webp");
+  --hero-text: #dce0ee;
+  --cover-ground: #0f1428;
+  --cover-warm: #cfc8d929;
+  --cover-from: #26346e66;
+  --cover-to: #0b123033;
+  --cover-line: #cfc8d933;
+  --cover-body: #bec3d6;
+}

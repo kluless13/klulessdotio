@@ -38,6 +38,11 @@ const nextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
+        // Amy Demure's redesign concept is shared by link only, never indexed
+        source: "/amy/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         // The unsubscribe link carries a token too
         source: "/unsubscribe",
         headers: PRIVATE_HEADERS,

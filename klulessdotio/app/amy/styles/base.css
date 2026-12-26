@@ -1,0 +1,494 @@
+/* Amy Demure concept: colours, type, page shell and buttons. Everything is scoped to .amy so 1tx.dev is untouched. */
+
+:root:has(.amy),
+:root.day:has(.amy) {
+  background: #17131e;
+  scrollbar-gutter: stable;
+  color-scheme: dark;
+}
+
+.amy {
+  --ground: #17131e;
+  --panel: #1c1724;
+  --text: #ede6da;
+  --body: #cfc8d9;
+  --muted: #a69fb3;
+  --faint: #6e6780;
+  --ivory: #fff8ee;
+  --ivory-soft: #fff1e2;
+  --label: #f0e6cf;
+  --ink: #19161f;
+  --lilac: #c9b6f2;
+  --rose: #e8b4ae;
+  --amber: #f2c28b;
+  --amber-text: #f7d9b5;
+  --field: #2a2433;
+  --field-line: #f0e6cf38;
+  --line: #ede6da29;
+  --locked: #8a8398;
+
+  --serif: var(--font-amy-serif), "EB Garamond", Georgia, serif;
+  --sans: var(--font-amy-sans), "Inter Tight", system-ui, sans-serif;
+
+  --gutter: 72px;
+  --wide: 1440px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ivory-fill: linear-gradient(115deg, #f6f1e8 0%, #ede6da 40%, #e3dcef 70%, #f1e7d6 100%);
+  --ink-fill: linear-gradient(115deg, #2a2433 0%, #1e1927 100%);
+  --lilac-fill: linear-gradient(135deg, #e6dafc 0%, #c9b6f2 55%, #ae93e6 100%);
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+
+@media (max-width: 1100px) {
+  .amy {
+    --gutter: 40px;
+  }
+}
+
+@media (max-width: 720px) {
+  .amy {
+    --gutter: 20px;
+  }
+}
+
+.amy *,
+.amy *::before,
+.amy *::after {
+  box-sizing: border-box;
+}
+
+.amy :where(h1, h2, h3, h4, p, ul, ol, figure, blockquote) {
+  margin: 0;
+}
+
+.amy :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.amy :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.amy :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.amy :where(img) {
+  display: block;
+  max-width: 100%;
+}
+
+.amy :focus-visible {
+  outline: 2px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+/* Everything sits above the sky and the shooting star */
+.amy-main,
+.amy-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.amy-wrap {
+  width: 100%;
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.amy-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Type ---------- */
+
+.amy-display {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(48px, 6.4vw, 92px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.amy-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(44px, 5.3vw, 76px);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.amy-h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 3.6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.amy-h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.amy-lede {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--body);
+  max-width: 560px;
+  text-wrap: pretty;
+}
+
+.amy-note {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Buttons ---------- */
+
+.amy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding-inline: 26px;
+  border-radius: 14px;
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: nowrap;
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    filter 0.2s var(--ease);
+}
+
+.amy-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.amy-btn svg {
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease);
+}
+
+.amy-btn:hover svg.amy-arrow {
+  transform: translateX(3px);
+}
+
+/* Moonlit ivory: the main button on dark grounds */
+.amy-btn-ivory {
+  background: var(--ivory-fill);
+  color: var(--ink);
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #ede6da2e 0 0 28px;
+}
+
+.amy-btn-ivory:hover {
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #ede6da52 0 0 36px;
+  filter: brightness(1.03);
+}
+
+/* Nebula glass: only "Book a reading" wears it. The nebula drifts slowly inside, with a soft light moving across it. */
+.amy-btn-nebula {
+  color: var(--ivory);
+  border: 1px solid #fff8ee66;
+  background-image:
+    linear-gradient(#17131e38, #17131e38), radial-gradient(60% 120% at 50% 50%, #e3dcef40 0%, #e3dcef00 70%), url("/amy/nebula.webp");
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-position:
+    0 0,
+    -60% 50%,
+    0% 50%;
+  background-size:
+    100% 100%,
+    70% 100%,
+    260% auto;
+  animation: amy-nebula-drift 11s ease-in-out infinite alternate;
+  box-shadow:
+    #ffffff59 0 1px 0 inset,
+    #9a7ad84d 0 0 30px;
+  padding-inline: 28px;
+}
+
+.amy-btn-nebula:hover {
+  box-shadow:
+    #ffffff59 0 1px 0 inset,
+    #9a7ad880 0 0 40px;
+}
+
+@keyframes amy-nebula-drift {
+  0% {
+    background-position:
+      0 0,
+      -60% 50%,
+      0% 40%;
+  }
+  50% {
+    background-position:
+      0 0,
+      160% 50%,
+      60% 60%;
+  }
+  100% {
+    background-position:
+      0 0,
+      -60% 50%,
+      100% 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-btn-nebula {
+    animation: none;
+    background-position:
+      0 0,
+      50% 50%,
+      50% 50%;
+  }
+}
+
+/* Ink: buttons that sit on ivory cards */
+.amy-btn-ink {
+  background: var(--ink-fill);
+  color: var(--ivory);
+  box-shadow: #ffffff1f 0 1px 0 inset;
+}
+
+/* Locked: payment can't happen yet */
+.amy-btn-locked,
+.amy-btn[aria-disabled="true"] {
+  background: var(--field);
+  color: var(--locked);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.amy-btn-sm {
+  height: 44px;
+  padding-inline: 20px 16px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.amy-btn-md {
+  height: 48px;
+  padding-inline: 24px;
+}
+
+.amy-btn-block {
+  width: 100%;
+}
+
+/* Glass square for icon buttons (the bag, add to bag) */
+.amy-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #17131e99;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text);
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.amy-icon-btn:hover {
+  background-color: #2a243399;
+  border-color: #ede6da47;
+}
+
+/* ---------- Sky ---------- */
+
+.amy-sky {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 480px;
+  z-index: 0;
+  pointer-events: none;
+  background: url("/amy/sky.webp") 50% 0 / cover no-repeat;
+}
+
+.amy-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #17131e33 0%, #17131eb3 50%, #17131e 100%);
+}
+
+/* Home keeps its taller hero sky */
+.amy-sky-home {
+  height: 780px;
+  background: url("/amy/sky-home.webp") 50% 0 / cover no-repeat;
+}
+
+.amy-sky-home::after {
+  background: linear-gradient(180deg, #17131e1a 0%, #17131e59 40%, #17131ecc 66%, #17131e 79%, #17131e 100%);
+}
+
+@media (max-width: 1440px) {
+  .amy-sky-home {
+    background-size: cover;
+    background-position: 50% 0;
+    height: 780px;
+  }
+
+  .amy-sky-home::after {
+    background: linear-gradient(180deg, #17131e1a 0%, #17131e59 40%, #17131ecc 66%, #17131e 82%, #17131e 100%);
+  }
+}
+
+/* ---------- Shooting star ---------- */
+
+.amy-star-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* A comet-like meteor: a thin, softly blurred tail that dissolves behind a hazy glow, with no
+   crisp edge and no sharp point of light. Its size, colour, speed and brightness change with every
+   flight (ShootingStar.tsx). The whole star is blurred together so tail and head melt into one. */
+.amy-star {
+  --tail: 180px;
+  --thick: 1.6;
+  --dur: 1.25s;
+  --peak: 0.9;
+  --tint: #fff4e2;
+  position: absolute;
+  width: var(--tail);
+  height: calc(var(--thick) * 4px);
+  margin-top: calc(var(--thick) * -2px);
+  transform-origin: 100% 50%;
+  opacity: 0;
+  filter: blur(calc(var(--thick) * 0.7px));
+}
+
+/* The tail: a thin, soft thread of light that fades out behind the head */
+.amy-star::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 34%, 100% 40%, 100% 60%, 0 66%);
+  background: linear-gradient(
+    90deg,
+    #fff8ee00 0%,
+    color-mix(in srgb, var(--tint) 6%, transparent) 30%,
+    color-mix(in srgb, var(--tint) 22%, transparent) 65%,
+    color-mix(in srgb, var(--tint) 48%, transparent) 92%,
+    color-mix(in srgb, var(--tint) 30%, transparent) 100%
+  );
+  -webkit-mask-image: linear-gradient(180deg, #0000 0%, #000 42%, #000 58%, #0000 100%);
+  mask-image: linear-gradient(180deg, #0000 0%, #000 42%, #000 58%, #0000 100%);
+}
+
+/* The head: a small haze rather than a sharp star */
+.amy-star::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(var(--thick) * -6px);
+  width: calc(var(--thick) * 13px);
+  height: calc(var(--thick) * 13px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, #fffaf2 55%, transparent) 0%,
+    color-mix(in srgb, var(--tint) 38%, transparent) 26%,
+    color-mix(in srgb, var(--tint) 14%, transparent) 52%,
+    transparent 72%
+  );
+  transform: translateY(-50%);
+  filter: blur(calc(var(--thick) * 1.8px));
+}
+
+.amy-star.is-flying {
+  animation: amy-star-fly var(--dur) cubic-bezier(0.3, 0.1, 0.4, 1) forwards;
+}
+
+@keyframes amy-star-fly {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(0) scaleX(0.25);
+  }
+  14% {
+    opacity: var(--peak);
+  }
+  65% {
+    opacity: calc(var(--peak) * 0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(var(--travel)) scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-star-sky {
+    display: none;
+  }
+
+  .amy-btn,
+  .amy-btn svg {
+    transition: none;
+  }
+}
+
+/* Placeholder for parts still being built */
+.amy-stub {
+  padding: 24px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  color: var(--muted);
+}

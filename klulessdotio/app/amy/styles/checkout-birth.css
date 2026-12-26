@@ -1,0 +1,279 @@
+/* Amy Demure concept: "Your birth details" at checkout, with the partner fields. Paper: "Checkout · section and payment states" */
+
+.amy-co-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid #ede6da1a;
+  background: #221c2a;
+}
+
+.amy-co-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.amy-co-summary-list > div {
+  display: flex;
+  gap: 12px;
+}
+
+.amy-co-summary-list dt {
+  flex-shrink: 0;
+  width: 96px;
+  color: var(--muted);
+}
+
+.amy-co-summary-list dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.amy-co-me {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.amy-co-me .amy-text-btn {
+  align-self: flex-end;
+}
+
+.amy-co-me-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+}
+
+.amy-co-wide {
+  grid-column: 1 / -1;
+}
+
+.amy-text-btn {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--lilac);
+  border-radius: 4px;
+}
+
+.amy-text-btn:hover {
+  color: #e3d6fb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.amy-co-used {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.amy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.amy-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px 0 6px;
+  border-radius: 10px;
+  border: 1px solid #c9b6f24d;
+  background: #fff8ee12;
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.amy-chip-tick {
+  color: var(--lilac);
+}
+
+.amy-co-about {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.amy-co-love {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.amy-co-love .amy-label {
+  margin-bottom: 1px;
+}
+
+.amy-co-love-note {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.amy-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid #f0e6cf2e;
+  background: #221c2a;
+}
+
+.amy-toggle-opt {
+  flex: 1 1 0;
+  height: 40px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--body);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.amy-toggle-opt:hover {
+  color: var(--ivory);
+  background: #f0e6cf14;
+}
+
+.amy-toggle-opt[aria-pressed="true"] {
+  background: #f0e6cf2e;
+  box-shadow: #ffffff26 0 1px 0 inset;
+  color: var(--ivory);
+}
+
+.amy-co-partner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+  min-width: 0;
+  border-radius: 14px;
+  border: 1px solid #ede6da14;
+  background: #fff8ee08;
+}
+
+.amy-co-partner-title {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.amy-co-partner .amy-co-pair {
+  gap: 12px;
+}
+
+/* ---------- Save: an obvious way to fold the details, or what's still needed ---------- */
+
+.amy-co-save {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #ede6da14;
+}
+
+.amy-co-save-note {
+  margin-right: auto;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+
+.amy-co-save-note.is-waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 0;
+  min-height: 40px;
+  font-size: 14px;
+  color: var(--body);
+}
+
+.amy-save-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px 0 14px;
+  border-radius: 11px;
+  background: var(--ivory-fill);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #ede6da2e 0 0 22px;
+  animation: amy-save-in 0.26s var(--ease) both;
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    filter 0.2s var(--ease);
+}
+
+.amy-save-btn:hover {
+  filter: brightness(1.03);
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #ede6da52 0 0 30px;
+}
+
+.amy-save-btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+@keyframes amy-save-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  /* This file loads after checkout.css, so the one-column phone layout has to be said here too */
+  .amy-co-me-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .amy-co-save {
+    flex-wrap: wrap;
+  }
+
+  .amy-save-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-save-btn {
+    animation: none;
+    transition: none;
+  }
+}

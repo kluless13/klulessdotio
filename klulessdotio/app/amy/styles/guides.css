@@ -1,0 +1,262 @@
+/* Guides page and each sign's guide page. Values from Paper ("Page · Guides", "Page · Guide" with hero C). */
+
+/* ---------- Guides page ---------- */
+
+.guides-title {
+  padding-top: 96px;
+  padding-bottom: 48px;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 120px;
+}
+
+@media (max-width: 1100px) {
+  .guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Phones (Paper "Phone · Guides"): two narrow cards per row, bag on top at full width and "Get guide" under it */
+@media (max-width: 560px) {
+  .guides-title {
+    padding-top: 56px;
+    padding-bottom: 40px;
+  }
+
+  .guides-grid {
+    gap: 12px;
+    padding-bottom: 72px;
+  }
+
+  .guides-grid .sign-card {
+    height: 330px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .guides-grid .sign-card-top svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .guides-grid .sign-card-body {
+    gap: 12px;
+  }
+
+  .guides-grid .sign-card-name h3 {
+    font-size: 28px;
+    line-height: 30px;
+  }
+
+  .guides-grid .sign-card-facts {
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .guides-grid .sign-card-actions {
+    flex-direction: column;
+  }
+
+  /* AddToBag sizes itself inline, so the stacked full-width bag needs to win over that */
+  .guides-grid .sign-card-actions .amy-add {
+    width: 100% !important;
+    height: 42px !important;
+    border-radius: 11px;
+  }
+
+  .guides-grid .sign-card-get {
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+}
+
+/* ---------- Guide page hero ---------- */
+
+.guide-hero {
+  padding-top: 8px;
+  padding-bottom: 96px;
+}
+
+.guide-hero-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 600px;
+  padding: 48px 24px;
+  border-radius: 28px;
+  overflow: clip;
+  text-align: center;
+  color: var(--ivory);
+  background:
+    var(--hero-shade),
+    var(--hero-image) 50% / cover no-repeat;
+}
+
+.guide-hero-name {
+  font-family: var(--serif);
+  font-size: clamp(72px, 8.4vw, 120px);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+}
+
+.guide-hero-facts {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--ivory-soft);
+}
+
+.guide-hero-intro {
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--ivory-soft);
+  text-wrap: pretty;
+}
+
+.guide-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* "Buy now · $25": warm ivory with a soft shadow on the glow */
+.guide-buy {
+  padding-inline: 28px;
+  background: linear-gradient(115deg, #fff8ee 0%, #fbefe2 50%, #f6e2d2 100%);
+  color: var(--ink);
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #50140a40 0 10px 30px;
+}
+
+.guide-buy:hover {
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #50140a59 0 12px 36px;
+  filter: brightness(1.02);
+}
+
+/* ---------- What's inside ---------- */
+
+.guide-inside {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 40px;
+  padding-bottom: 120px;
+}
+
+.guide-section-title {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.guide-chapters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.guide-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #211a2c;
+}
+
+.guide-chapter h3 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 30px;
+  color: var(--text);
+}
+
+.guide-chapter p {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+.guide-inside-note {
+  font-size: 14px;
+  line-height: 21px;
+  color: #6f6880;
+}
+
+/* ---------- Related ---------- */
+
+.guide-related {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+  padding-bottom: 120px;
+}
+
+.guide-related-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.guide-related-same {
+  flex: 1 1 0;
+}
+
+.guide-related-pairs {
+  width: 420px;
+  flex-shrink: 0;
+}
+
+.guide-related-title {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 40px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.guide-related-tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 1100px) {
+  .guide-chapters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-related {
+    flex-direction: column;
+  }
+
+  .guide-related-same,
+  .guide-related-pairs {
+    width: 100%;
+    flex: none;
+  }
+
+  .guide-related-pairs {
+    max-width: 420px;
+  }
+}

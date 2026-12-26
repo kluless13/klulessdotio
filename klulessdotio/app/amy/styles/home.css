@@ -1,0 +1,518 @@
+/* Home: hero, readings (2027 feature and cards), sign guides, Meet Amy. Values from Paper "Page · Home" and "Phone · Home". */
+
+/* ---------- Hero ---------- */
+
+.home-hero {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(780px - 98px);
+  padding-bottom: 96px;
+}
+
+.home-pitch {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 900px;
+}
+
+.home-title {
+  font-size: clamp(46px, 6.4vw, 92px);
+}
+
+.home-hero-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- Sections ---------- */
+
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 120px;
+}
+
+.home-guides {
+  gap: 40px;
+}
+
+.home-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 16px;
+}
+
+.home-guides .home-head {
+  padding-bottom: 0;
+}
+
+.home-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-head-title {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.home-guides .home-head-title {
+  font-size: 44px;
+  line-height: 48px;
+}
+
+.home-head-link {
+  flex-shrink: 0;
+}
+
+.home-see-all {
+  display: none;
+}
+
+/* ---------- 2027 feature ---------- */
+
+.home-report {
+  position: relative;
+  display: flex;
+  height: 480px;
+  border-radius: 28px;
+  overflow: clip;
+  background: var(--r-base);
+}
+
+.home-report::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(42% 70% at 77% 50%, #0b123066 0%, #0b123000 100%),
+    linear-gradient(90deg, #0b1230f2 0%, #0b1230cc 34%, #0b123059 52%, #0b123000 66%);
+  pointer-events: none;
+}
+
+.home-report-art {
+  position: absolute;
+  top: 0;
+  left: 58.6%;
+  width: 480px;
+  height: 480px;
+  padding-block: 48px;
+  object-fit: contain;
+}
+
+.home-report-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  width: 620px;
+  max-width: 100%;
+  padding-inline: 64px;
+}
+
+.home-report-title {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 58px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.home-report-line {
+  font-size: 17px;
+  line-height: 27px;
+  color: #bdb6cc;
+  text-wrap: pretty;
+}
+
+.home-report-buy {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  padding-top: 6px;
+}
+
+.home-report-price {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 26px;
+  color: var(--text);
+}
+
+.home-report-get {
+  height: 52px;
+}
+
+/* ---------- Card rows ---------- */
+
+.home-rail-list {
+  display: flex;
+  gap: 24px;
+}
+
+.home-rail-list > li {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.home-rail-foot {
+  display: none;
+}
+
+.home-rail-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.home-rail-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #ede6da38;
+  transition:
+    width 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.home-rail-dots span.is-on {
+  width: 18px;
+  background: var(--text);
+}
+
+.home-rail-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+/* ---------- Meet Amy ---------- */
+
+.home-meet {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+  padding-bottom: 96px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1100px) {
+  .home-report-art {
+    left: auto;
+    right: -60px;
+  }
+
+  .home-report-text {
+    width: 560px;
+    padding-inline: 48px;
+  }
+
+  .home-rail-readings .home-rail-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-rail-signs .home-rail-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Phone (Paper "Phone · Home") ---------- */
+
+@media (max-width: 720px) {
+  .home-hero {
+    min-height: calc(720px - 78px);
+    padding-bottom: 48px;
+  }
+
+  .home-pitch {
+    gap: 22px;
+  }
+
+  .home-hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-top: 6px;
+  }
+
+  .home-section {
+    gap: 24px;
+    padding-bottom: 72px;
+  }
+
+  .home-head {
+    padding-bottom: 0;
+  }
+
+  .home-head-text {
+    gap: 10px;
+  }
+
+  .home-head-title,
+  .home-guides .home-head-title {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .home-guides .home-head-title {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .home-head-link {
+    display: none;
+  }
+
+  .home-see-all {
+    display: inline-flex;
+    height: 50px;
+  }
+
+  .home-guides {
+    gap: 24px;
+  }
+
+  .home-report {
+    flex-direction: column;
+    height: auto;
+    border-radius: 24px;
+  }
+
+  .home-report::before {
+    display: none;
+  }
+
+  .home-report-art {
+    position: static;
+    width: 100%;
+    height: 250px;
+    padding-block: 28px 8px;
+  }
+
+  .home-report-text {
+    width: auto;
+    gap: 16px;
+    padding: 4px 20px 24px;
+  }
+
+  .home-report-title {
+    font-size: 34px;
+    line-height: 38px;
+  }
+
+  .home-report-line {
+    font-size: 15px;
+    line-height: 23px;
+  }
+
+  .home-report-buy {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .home-report-year {
+    display: none;
+  }
+
+  .home-report-get {
+    height: 44px;
+    padding-inline: 18px 16px;
+    font-size: 15px;
+  }
+
+  /* Cards scroll sideways, bleeding to the screen edge */
+  .home-rail-readings .home-rail-list,
+  .home-rail-signs .home-rail-list {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .home-rail-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-rail-readings .home-rail-list > li {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+  }
+
+  .home-rail-signs .home-rail-list > li {
+    flex: 0 0 250px;
+    scroll-snap-align: start;
+  }
+
+  .home-rail-signs .sign-card {
+    height: 340px;
+    padding: 18px;
+  }
+
+  .home-rail-signs .sign-card-name h3 {
+    font-size: 32px;
+    line-height: 34px;
+  }
+
+  .home-rail-readings .amy-rcard {
+    gap: 12px;
+  }
+
+  .home-rail-readings .amy-rcard-art {
+    height: 200px;
+  }
+
+  .home-rail-readings .amy-rc-notch {
+    top: 206px;
+  }
+
+  .home-rail-readings .amy-rcard .amy-rc-name {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .home-rail-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 16px;
+  }
+
+  .home-rail-signs .home-rail-foot {
+    display: none;
+  }
+
+  .home-meet {
+    padding-top: 0;
+    padding-bottom: 64px;
+  }
+}
+
+/* The 2027 reading's own glow, like every other reading card: deep navy on the left, its moonlight
+   curving in at the top right. Scoped past the shared .amy [data-reading] rule so it can be placed. */
+.amy .home-report[data-reading] {
+  /* Centre of the moon ring: the art is 480px wide from 58.6% */
+  --moon-x: calc(58.6% + 240px);
+  --moon-y: 50%;
+  --moon-r: 290px;
+  background:
+    /* A patch of night behind the moon ring, so the moons sit on dark sky with the light as a halo */
+    radial-gradient(circle var(--moon-r) at var(--moon-x) var(--moon-y), #080d24 0%, #080d24f2 58%, #0b123099 80%, #0b123000 100%),
+    linear-gradient(#0b123040, #0b123040),
+    var(--r-glow) 100% 12% / 100% auto no-repeat,
+    var(--r-base);
+}
+
+/* ---------- 2027 feature: a glowing rim that slowly circles the card ---------- */
+
+@property --rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.home-report {
+  isolation: isolate;
+  box-shadow:
+    #c9b6f21f 0 0 0 1px,
+    #9a7ad833 0 0 48px,
+    #e3dcef14 0 0 120px;
+}
+
+.home-report::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--rim-angle),
+    #fff8ee00 0deg,
+    #c9b6f2 40deg,
+    #fff8ee 70deg,
+    #e8b4ae 95deg,
+    #fff8ee00 140deg,
+    #fff8ee00 200deg,
+    #c9b6f299 240deg,
+    #fff8ee00 290deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: amy-rim-turn 9s linear infinite;
+}
+
+@keyframes amy-rim-turn {
+  to {
+    --rim-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-report::after {
+    animation: none;
+    --rim-angle: 30deg;
+  }
+}
+
+/* Meet Amy runs the full width of the page, edge to edge with the 2027 card above it */
+.home-meet .amy-panel {
+  width: 100%;
+  min-height: 560px;
+}
+
+/* Keep the patch of night under the moons as the art moves */
+@media (max-width: 1100px) {
+  .amy .home-report[data-reading] {
+    --moon-x: calc(100% - 180px);
+  }
+}
+
+@media (max-width: 720px) {
+  .amy .home-report[data-reading] {
+    --moon-x: 50%;
+    --moon-y: 135px;
+    --moon-r: 175px;
+    /* Moonlight stays up around the moons; the text below sits on deep navy */
+    background:
+      radial-gradient(circle var(--moon-r) at var(--moon-x) var(--moon-y), #080d24 0%, #080d24f2 58%, #0b123099 80%, #0b123000 100%),
+      linear-gradient(180deg, #0b123000 0px, #0b123000 230px, #0b1230d9 330px, #0b1230f5 100%),
+      var(--r-glow) 100% -40px / 190% auto no-repeat,
+      var(--r-base);
+  }
+}

@@ -1,0 +1,338 @@
+/* Reading cards: the Home glow card, the wide and compact tickets, and the list row. Values from Paper. */
+
+/* ---------- Each reading's own glow ---------- */
+
+.amy [data-reading] {
+  --r-shade: #14101c;
+  background-color: var(--r-base);
+  background-position: 50%;
+  background-size: cover;
+}
+
+.amy [data-reading="birth-chart"] {
+  --r-base: #123029;
+  --r-shade: #0e1816;
+  --r-glow: url("/amy/glow-birth.webp");
+}
+
+.amy [data-reading="love"] {
+  --r-base: #1f3a86;
+  --r-glow: url("/amy/glow-love.webp");
+}
+
+.amy [data-reading="questions"] {
+  --r-base: #241a52;
+  --r-glow: url("/amy/glow-questions.webp");
+}
+
+.amy [data-reading="tarot"] {
+  --r-base: #33284a;
+  --r-glow: url("/amy/glow-tarot.webp");
+}
+
+.amy [data-reading="2027"] {
+  --r-base: #0b1230;
+  --r-shade: #080a18;
+  --r-glow: url("/amy/glow-2027.webp");
+}
+
+/* ---------- Shared bits ---------- */
+
+.amy-rc-name {
+  font-family: var(--serif);
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+.amy-rc-price {
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+.amy-rc-thumb {
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.amy-rc-notch {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--ground);
+  pointer-events: none;
+}
+
+.amy-rc-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+/* Book on glow cards: moonlit ivory with only its top light */
+.amy-rc-book.amy-btn-ivory {
+  box-shadow: #ffffffe6 0 1px 0 inset;
+}
+
+.amy-rc-book.amy-btn-ivory:hover {
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #ede6da40 0 0 24px;
+}
+
+/* ---------- Home glow card (Paper Home "Reading cards") ---------- */
+
+.amy-rcard {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 28px;
+  background-image: linear-gradient(180deg, #14101c00 45%, #14101ca8 100%), var(--r-glow);
+}
+
+.amy-rcard[data-reading="birth-chart"] {
+  background-image:
+    radial-gradient(75% 40% at 0% 100%, #0c1e1a8c 0%, #0c1e1a00 100%), linear-gradient(180deg, #14101c00 45%, #14101c59 100%), var(--r-glow);
+}
+
+.amy-rcard[data-reading="love"] {
+  background-image: linear-gradient(180deg, #14101c00 45%, #14101c73 100%), var(--r-glow);
+}
+
+.amy-rcard[data-reading="questions"],
+.amy-rcard[data-reading="tarot"],
+.amy-rcard[data-reading="2027"] {
+  background-image: linear-gradient(180deg, #14101c00 45%, #14101c66 100%), var(--r-glow);
+}
+
+.amy-rcard-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 260px;
+  border-radius: 16px;
+  overflow: clip;
+}
+
+.amy-rcard-art img {
+  height: var(--art-size, 92%);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.amy-rcard[data-reading="birth-chart"] .amy-rcard-art {
+  --art-size: 88%;
+}
+.amy-rcard[data-reading="love"] .amy-rcard-art {
+  --art-size: 94%;
+}
+.amy-rcard[data-reading="tarot"] .amy-rcard-art {
+  --art-size: 96%;
+}
+
+.amy-rcard-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 14px;
+  padding: 4px 12px 12px;
+}
+
+.amy-rcard .amy-rc-name {
+  font-size: 28px;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.amy-rcard-line {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ivory-soft);
+}
+
+.amy-rcard-foot {
+  display: flex;
+  flex-grow: 1;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.amy-rcard .amy-rc-price {
+  font-size: 20px;
+  line-height: 38px;
+}
+
+.amy-rcard .amy-rc-notch {
+  top: 274px;
+  width: 28px;
+  height: 28px;
+}
+
+.amy-rcard .amy-rc-notch-a {
+  left: -14px;
+}
+.amy-rcard .amy-rc-notch-b {
+  right: -14px;
+}
+
+/* ---------- Wide ticket (Paper Readings "Ticket list") ---------- */
+
+.amy-rticket {
+  position: relative;
+  display: flex;
+  gap: 40px;
+  padding: 14px;
+  border-radius: 24px;
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--r-shade) 10%, transparent) 0%,
+      color-mix(in srgb, var(--r-shade) 50%, transparent) 100%
+    ),
+    var(--r-glow);
+}
+
+.amy-rticket[data-reading="2027"] {
+  background-image: linear-gradient(90deg, #080a181a 0%, #080a1866 100%), var(--r-glow);
+}
+
+.amy-rticket-art {
+  flex-shrink: 0;
+  width: 380px;
+  height: 340px;
+  border-radius: 14px;
+  object-fit: contain;
+}
+
+.amy-rticket-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 0;
+  padding: 24px 26px 14px 0;
+}
+
+.amy-rticket-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.amy-rticket .amy-rc-name {
+  font-size: 40px;
+  line-height: 44px;
+  letter-spacing: -0.01em;
+}
+
+.amy-rticket-desc {
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 26px;
+  color: #efe7ec;
+}
+
+.amy-rticket-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 56px;
+  padding-top: 10px;
+}
+
+.amy-rticket-facts div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.amy-rticket-facts dt {
+  font-size: 14px;
+  line-height: 18px;
+  color: #fff8eeb3;
+}
+
+.amy-rticket-facts dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--ivory);
+}
+
+.amy-rticket-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.amy-rticket .amy-rc-price {
+  font-size: 30px;
+  line-height: 34px;
+}
+
+.amy-rticket-book.amy-btn {
+  height: 52px;
+  padding-inline: 26px 22px;
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #00000033 0 8px 24px;
+}
+
+.amy-rticket .amy-rc-notch {
+  left: 404px;
+  width: 24px;
+  height: 24px;
+}
+
+.amy-rticket .amy-rc-notch-a {
+  top: -12px;
+}
+.amy-rticket .amy-rc-notch-b {
+  bottom: -12px;
+}
+
+/* ---------- Narrow screens: stack, never overflow sideways ---------- */
+
+@media (max-width: 1100px) {
+  .amy-rticket {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .amy-rticket-art {
+    width: 100%;
+    height: 280px;
+  }
+
+  .amy-rticket-body {
+    padding: 0 12px 12px;
+  }
+
+  .amy-rticket .amy-rc-notch {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .amy-rticket .amy-rc-name {
+    font-size: 32px;
+    line-height: 36px;
+  }
+}
+
+/* The ticket's bag matches the 52px Book beside it */
+.amy-rticket .amy-add {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 14px;
+}

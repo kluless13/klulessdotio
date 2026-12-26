@@ -1,0 +1,62 @@
+/* Heading on the left, reading rows on the right (Guides "Go deeper", About "Work with Amy"). Values from Paper. */
+
+.reading-list {
+  display: flex;
+  gap: 72px;
+  padding-bottom: 120px;
+}
+
+.reading-list-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 380px;
+  flex-shrink: 0;
+}
+
+.reading-list-title {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.reading-list-note {
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.reading-list-note a {
+  text-decoration: underline;
+  text-decoration-color: #a69fb366;
+  text-underline-offset: 3px;
+  transition: color 0.2s var(--ease);
+}
+
+.reading-list-note a:hover {
+  color: var(--text);
+}
+
+.reading-list-rows {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .reading-list {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .reading-list-head {
+    width: auto;
+    max-width: 560px;
+  }
+}

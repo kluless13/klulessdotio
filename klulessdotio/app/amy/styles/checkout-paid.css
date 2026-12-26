@@ -1,0 +1,114 @@
+/* Amy Demure concept: the moment after paying, between "Paid" and the thank-you page */
+
+.amy-paid {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(40% 36% at 50% 46%, #9a7ad833 0%, #9a7ad800 100%),
+    linear-gradient(180deg, #17131e4d 0%, #17131eb3 70%, #17131e 100%),
+    url("/amy/sky.webp") 50% 0 / cover no-repeat,
+    var(--ground);
+  /* Opens as a widening circle from the pressed button */
+  clip-path: circle(0 at var(--cx) var(--cy));
+  animation: amy-paid-open 0.85s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes amy-paid-open {
+  to {
+    clip-path: circle(150vmax at var(--cx) var(--cy));
+  }
+}
+
+.amy-paid-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+/* Same check as the thank-you page's, so one can glide into the other */
+.amy-paid-tick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background: var(--lilac-fill);
+  box-shadow:
+    #ffffffb3 0 1px 0 inset,
+    #b49bea80 0 0 32px;
+  position: relative;
+  margin-bottom: 10px;
+  animation: amy-paid-pop 0.55s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* One soft ring breathes out from the check as it lands */
+.amy-paid-tick::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid #c9b6f2;
+  opacity: 0;
+  animation: amy-paid-ring 1s 0.75s ease-out both;
+}
+
+.amy-paid-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: amy-paid-draw 0.45s 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.amy-paid-title {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: amy-paid-rise 0.6s 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.amy-paid-note {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+  animation: amy-paid-rise 0.6s 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes amy-paid-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes amy-paid-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes amy-paid-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes amy-paid-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

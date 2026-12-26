@@ -1,0 +1,430 @@
+/* A reading page's hero ticket and booking form (Paper "Page · Reading", Hero ticket), and each reading's own colour. */
+
+/* ---------- Hero ticket ---------- */
+
+.rh {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 40px;
+  padding-bottom: 96px;
+}
+
+.rh-crumbs {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.rh-crumbs a {
+  transition: color 0.2s var(--ease);
+}
+
+.rh-crumbs a:hover {
+  color: var(--text);
+}
+
+.rh-ticket {
+  --notch-x: calc(16px + 560px + 28px);
+  position: relative;
+  /* Above the sections that follow, so the calendar and the place suggestions can hang past the ticket's edge */
+  z-index: 2;
+  display: flex;
+  gap: 56px;
+  padding: 16px;
+  border-radius: 28px;
+}
+
+/* The glow sits on its own layer, so the notches cut the paper but never the popovers over it */
+.rh-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--hero-base);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgb(var(--hero-shade) / 0.05) 0%,
+      rgb(var(--hero-shade) / 0.35) 40%,
+      rgb(var(--hero-shade) / 0.82) 62%,
+      rgb(var(--hero-shade) / 0.86) 100%
+    ),
+    var(--hero-glow);
+  background-position: 50%;
+  background-size: cover;
+  /* Two bites, top and bottom, in the gap between the art and the form */
+  -webkit-mask-image:
+    radial-gradient(14px at var(--notch-x) 0%, transparent 13px, #000 14px),
+    radial-gradient(14px at var(--notch-x) 100%, transparent 13px, #000 14px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(14px at var(--notch-x) 0%, transparent 13px, #000 14px),
+    radial-gradient(14px at var(--notch-x) 100%, transparent 13px, #000 14px);
+  mask-composite: intersect;
+}
+
+.rh-art {
+  position: relative;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 560px;
+  min-height: 420px;
+  border: 1px solid #fff8ee73;
+  border-radius: 16px;
+  box-shadow: 0 16px 50px rgb(var(--hero-shade) / 0.45);
+}
+
+.rh-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.rh-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 18px;
+  min-width: 0;
+  padding: 36px 24px 28px 0;
+}
+
+.rh-text {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 12px;
+}
+
+.rh-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 56px;
+  letter-spacing: -0.025em;
+  color: var(--ivory);
+}
+
+.rh-desc {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--hero-text);
+}
+
+.rh-delivery {
+  padding-top: 2px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--label);
+}
+
+/* ---------- Form ---------- */
+
+.rh-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rh-fields {
+  display: flex;
+  gap: 12px;
+}
+
+.rh-fields > .rh-field {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.rh-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rh-label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--label);
+}
+
+.rh-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid #f0e6cf40;
+  border-radius: 12px;
+  background: #fff8ee12;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  transition:
+    border-color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.rh-input::placeholder {
+  color: #f0e6cf8c;
+  opacity: 1;
+}
+
+.rh-input:hover:not(:disabled) {
+  border-color: #f0e6cf66;
+}
+
+.rh-input:focus-visible {
+  outline: none;
+  border-color: #f0e6cfa6;
+  background-color: #fff8ee1a;
+  box-shadow: 0 0 0 3px #c9b6f233;
+}
+
+.rh-input:disabled {
+  cursor: not-allowed;
+  background-color: #fff8ee08;
+  border-color: #f0e6cf26;
+}
+
+.rh-textarea {
+  display: block;
+  height: 84px;
+  padding: 14px;
+  resize: none;
+}
+
+/* Error: a rose edge on the box and a short line under it (Paper "Card error") */
+.rh-input[aria-invalid="true"] {
+  border-color: #e8b4aeb3;
+  box-shadow: 0 0 0 3px #e8b4ae1f;
+}
+
+.rh-error {
+  font-size: 13px;
+  line-height: 18px;
+  color: #f3d2cd;
+}
+
+.rh-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* "I don't know my birth time", on the label's line */
+.rh-check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #f0e6cfcc;
+  cursor: pointer;
+}
+
+.rh-check input {
+  position: absolute;
+  opacity: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+
+.rh-check-box {
+  position: relative;
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #f0e6cf73;
+  border-radius: 5px;
+  background: #fff8ee12;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+
+.rh-check-box::after {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 1px;
+  width: 4px;
+  height: 7px;
+  border: solid #241b33;
+  border-width: 0 1.7px 1.7px 0;
+  transform: rotate(45deg) scale(0.6);
+  opacity: 0;
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.rh-check input:checked + .rh-check-box {
+  border-color: #f1e9ff;
+  background: var(--lilac-fill);
+}
+
+.rh-check input:checked + .rh-check-box::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.rh-check input:focus-visible + .rh-check-box {
+  outline: 2px solid var(--lilac);
+  outline-offset: 2px;
+}
+
+/* Said again above the buttons, so it's seen wherever you look */
+.rh-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  margin-bottom: -12px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #f3d2cd;
+}
+
+.rh-summary:empty {
+  display: none;
+}
+
+.rh-summary-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--rose);
+}
+
+.rh-buttons {
+  display: flex;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.rh-buttons > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* The bag keeps its square; Buy now takes the rest of the row, on phones too */
+.rh-buttons > .amy-add {
+  flex: 0 0 auto;
+  height: 56px !important;
+  width: 56px !important;
+}
+
+.amy-btn.rh-buy {
+  height: 56px;
+  background: linear-gradient(115deg, #f6f1e8 0%, #ede6da 40%, #e9e3cf 70%, #f1e7d6 100%);
+  color: var(--ink);
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #f0e6cf26 0 0 28px;
+}
+
+.amy-btn.rh-buy:hover {
+  filter: brightness(1.03);
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #f0e6cf4d 0 0 36px;
+}
+
+/* ---------- Birth date calendar and birth place suggestions (checkout's pickers, in the ticket's boxes) ---------- */
+
+.rh-pick .amy-pick-placeholder {
+  color: #f0e6cf8c;
+}
+
+.rh-pick .amy-date-icon {
+  color: #f0e6cfa6;
+}
+
+.rh-pick .amy-pick-trigger:hover .amy-date-icon,
+.rh-pick .amy-pick-trigger.is-open .amy-date-icon {
+  color: var(--ivory);
+}
+
+.rh-pick .amy-pick-trigger.is-open {
+  border-color: #f0e6cfa6;
+  background-color: #fff8ee1a;
+  box-shadow: 0 0 0 3px #c9b6f233;
+}
+
+.rh-pick .amy-place-hint {
+  color: #f0e6cfcc;
+}
+
+.rh-pick .amy-place-pin {
+  color: var(--ivory);
+}
+
+/* The glass reads as a card lifted off the glow */
+.rh-pick .amy-pop {
+  border-color: #f0e6cf2e;
+  background: #1c1724fa;
+  box-shadow:
+    #ffffff12 0 1px 0 inset,
+    #0000009e 0 22px 56px,
+    #00000066 0 2px 8px;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1100px) {
+  .rh-ticket {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .rh-ticket::before {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .rh-art {
+    width: 100%;
+    min-height: 0;
+    height: 360px;
+  }
+
+  .rh-body {
+    padding: 0 8px 12px;
+  }
+}
+
+@media (max-width: 720px) {
+  .rh-title {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .rh-fields {
+    flex-direction: column;
+  }
+
+  .rh-fields > .rh-field {
+    flex: none;
+    width: 100%;
+  }
+
+  .rh-art {
+    height: 280px;
+  }
+}
+
+.rh-input[aria-invalid="true"]:focus-visible {
+  border-color: #e8b4ae;
+  box-shadow: 0 0 0 3px #e8b4ae33;
+}

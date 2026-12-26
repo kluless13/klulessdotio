@@ -1,0 +1,263 @@
+/* Readings page and the sections under each reading page's hero. Values from Paper "Page · Readings" and "Page · Reading". */
+
+/* ---------- Title block ---------- */
+
+.rd-title {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 120px;
+  padding-bottom: 72px;
+}
+
+.rd-title .amy-title {
+  line-height: 78px;
+}
+
+.rd-title .amy-lede {
+  font-size: 18px;
+  line-height: 28px;
+}
+
+/* ---------- Sections ---------- */
+
+.rd-section {
+  padding-bottom: 120px;
+}
+
+.rd-h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 44px;
+  line-height: 48px;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.rd-tickets {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rd-row {
+  display: flex;
+  gap: 24px;
+}
+
+.rd-row > li {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.rd-row > li > * {
+  flex: 1 1 auto;
+}
+
+/* Section header with a link on the right */
+.rd-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.rd-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rd-head-text p {
+  font-size: 17px;
+  line-height: 26px;
+  color: var(--muted);
+}
+
+.rd-more {
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+  transition: color 0.2s var(--ease);
+}
+
+.rd-more:hover {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Before you book ---------- */
+
+.rd-faq {
+  display: flex;
+  gap: 72px;
+}
+
+.rd-faq-intro {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 16px;
+  width: 380px;
+}
+
+.rd-faq-intro p,
+.rd-faq-item p {
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--muted);
+}
+
+.rd-faq-intro a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #ede6da59;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s var(--ease);
+}
+
+.rd-faq-intro a:hover {
+  text-decoration-color: var(--text);
+}
+
+.rd-faq-list {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 12px;
+}
+
+.rd-faq-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: #211a2c;
+}
+
+.rd-faq-item h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--text);
+}
+
+/* ---------- What Amy reads in your chart ---------- */
+
+.rd-covers {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.rd-covers-list {
+  display: flex;
+  gap: 24px;
+}
+
+.rd-cover {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--cover-line);
+  border-radius: 18px;
+  background-color: var(--cover-ground);
+  background-image:
+    radial-gradient(80% 90% at 0% 0%, var(--cover-warm) 0%, transparent 100%),
+    linear-gradient(160deg, var(--cover-from) 0%, var(--cover-to) 100%);
+  background-origin: border-box;
+}
+
+.rd-cover h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--label);
+}
+
+.rd-cover p {
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--cover-body);
+}
+
+.rd-covers-note {
+  font-size: 14px;
+  line-height: 21px;
+  color: #6f6880;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1100px) {
+  .rd-faq {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .rd-faq-intro {
+    width: auto;
+  }
+
+  .rd-row,
+  .rd-covers-list {
+    flex-wrap: wrap;
+  }
+
+  .rd-row > li {
+    flex-basis: calc(50% - 12px);
+  }
+
+  .rd-covers-list > li {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .rd-title {
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+
+  .rd-title .amy-title {
+    line-height: 1.05;
+  }
+
+  .rd-h2 {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .rd-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rd-row > li {
+    flex-basis: 100%;
+  }
+
+  /* Sign guides stay two to a row on phones (Paper "Phone · Readings") */
+  .rd-row-signs {
+    gap: 12px;
+  }
+
+  .rd-row-signs > li {
+    flex-basis: calc(50% - 6px);
+  }
+
+  .rd-section {
+    padding-bottom: 88px;
+  }
+}

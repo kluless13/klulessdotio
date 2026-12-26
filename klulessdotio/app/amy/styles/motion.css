@@ -1,0 +1,49 @@
+/* Page-to-page motion for Amy's concept. Only plays when PageTransitions starts a view transition. */
+
+/* The art on a guide or reading page's hero: the clicked card's glyph or artwork glides into it */
+.amy [data-vt-hero-art] {
+  view-transition-name: amy-art;
+}
+
+/* After paying: the check on the payment screen glides up into the thank-you page's check */
+.amy [data-vt-tick] {
+  view-transition-name: amy-tick;
+}
+
+::view-transition-group(amy-tick) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * The page: one even crossfade, the same length both ways. The old and new pictures blend with
+ * plus-lighter (the browser's default), so whatever is the same on both pages, the sky and the
+ * header, stays perfectly still and only what changes dissolves.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+/* The art glides and grows along one smooth curve, crossfading from the card's look to the hero's */
+::view-transition-group(amy-art) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(amy-art),
+::view-transition-new(amy-art) {
+  height: 100%;
+  object-fit: contain;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

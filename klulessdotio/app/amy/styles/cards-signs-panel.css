@@ -1,0 +1,109 @@
+/* The Aries panel about Amy (Home "Meet Amy" and the About page). Values from Paper. */
+
+.amy-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 72px 24px;
+  border-radius: 28px;
+  overflow: clip;
+  text-align: center;
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse 45% 55% at 50% 50%, #6e1e1266 0%, #6e1e1200 100%),
+    url("/amy/panel-aries.webp") 50% / cover no-repeat;
+}
+
+.amy-panel-about {
+  min-height: 640px;
+}
+
+.amy-panel-photo {
+  flex-shrink: 0;
+  width: 200px;
+  height: 200px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: 60% 26%;
+  box-shadow:
+    #fff8ee2e 0 0 0 6px,
+    #fff8ee8c 0 0 0 7px,
+    #3c0c0666 0 20px 60px;
+}
+
+.amy-panel-sun {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--ivory-soft);
+}
+
+.amy-panel-name {
+  font-family: var(--serif);
+  font-size: clamp(56px, 7.2vw, 104px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+}
+
+.amy-panel-line {
+  max-width: 600px;
+  font-size: 19px;
+  line-height: 29px;
+  color: var(--ivory-soft);
+  text-wrap: pretty;
+}
+
+.amy-panel-follow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.amy-panel-socials {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.amy-panel-socials a {
+  display: inline-flex;
+  color: var(--ivory);
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.amy-panel-socials a:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.amy-panel-more {
+  margin-top: 8px;
+  height: 48px;
+  padding-inline: 22px;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 20px;
+  box-shadow:
+    #ffffffe6 0 1px 0 inset,
+    #3c0c0640 0 10px 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amy-panel-socials a {
+    transition: none;
+  }
+}
